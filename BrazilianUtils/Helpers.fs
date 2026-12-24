@@ -60,6 +60,16 @@ let internal digitosDoCodigo (tamanho: int) (value: obj) : string =
     let digitos = lerCodigo value |> String.filter Char.IsAsciiDigit
     if digitos.Length > tamanho then digitos.Substring(0, tamanho) else digitos
 
+/// Lê como número os dígitos de um código usado em consulta. O resto do texto é
+/// ignorado. Devolve None quando não há dígitos ou eles passam de `int`.
+///
+/// Examples:
+///     lerNumeroParaConsulta "DDD 11" = Some 11
+let internal lerNumeroParaConsulta (value: obj) : int option =
+    match Int32.TryParse(lerCodigo value |> String.filter Char.IsAsciiDigit) with
+    | true, numero -> Some numero
+    | false, _ -> None
+
 /// Interpreta um código para consulta: dígitos nus são preenchidos com zeros
 /// à esquerda até `tamanho`; um valor com máscara é lido como está escrito.
 /// Devolve só os dígitos, ou None quando o valor não segue `padrao`.

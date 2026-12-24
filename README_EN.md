@@ -272,6 +272,14 @@ Cep.GetState("01310-100").Value.Code;  // "SP"
 Cep.GetState("78900-000");             // None (outside every range)
 ```
 
+Address of a CEP and CEPs of a street (over the network). The exceptions are in the documentation of the functions.
+
+```csharp
+Cep.GetAddressInfo("01001-000").Street;  // "Praça da Sé"
+Cep.GetAddressInfoWithOptions("01001-000", Some ["viacep"], Some 5000, None).City;  // "São Paulo"
+Cep.GetInfoByAddress({ State = "SP"; City = "São Paulo"; Street = "Praça da Sé" });
+```
+
 ---
 
 ### Municipality

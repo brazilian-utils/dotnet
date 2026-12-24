@@ -19,6 +19,26 @@ The functions that already existed now follow the contract shared by every brazi
 | `Certidao.GetInfo` | `Type = "religiousMarriage"` | `Type = "religious-marriage"` |
 | `RegistroProfissional.IsValid` | CRO only as `12345/SP`; CRC transfer only as `/T-MG`; any case for the council | Also `CRO-SP 12345`, with category and suffix, and `T-MG` after any separator; the council in uppercase, and the state of the transfer must exist |
 
+## Places and phone numbers
+
+| Function | Before | Now |
+|---|---|---|
+| `Cep.IsValid` | Ignored any other character: `abc01310100` was valid | Only a space, `.`, `-` and `/`. Takes `obj`: a string or an integer |
+| `Cep.Format` | Left a `-` at the end (`01001-`) and kept what was over 8 digits | No `-` at the end; what is over 8 digits is dropped. Takes `obj` |
+| `Cep.Parse`, `Phone.Parse`, `Phone.Format` | Took `string` | Take `obj` |
+| `Cep.Generate` | Any 8 digits | Only a CEP inside the range of a state |
+| `Cep.GetAddressInfo` | Asked ViaCEP only; `Cep` came as `01001-000`; threw `ArgumentException`, `Exception` or `HttpRequestException` | Asks ViaCEP and BrasilAPI at once; `Cep` is `01001000`; throws `GetAddressInfoValidationException`, `...NotFoundException` or `...ServiceException`. `GetAddressInfoWithOptions` chooses the providers, a time limit and a cancellation token |
+| `Cep.GetInfoByAddress` | Returned `AddressInfo list`; an empty list when nothing was found | Returns `CepAddressInfo list`, with every field of ViaCEP; throws `GetInfoByAddressNotFoundException`. The city and the street need 3 characters |
+| `AreaCode.GetInfo`, `State.GetByIbgeCode` | A string needed to be only the number | Read the digits of the string: `(0xx11)`, `35/SP`. Accept `int64` |
+| `State.List`, `State.GetByIbgeCode`, `State.ListByRegion`, `Cep.GetState` | `StateInfo` had `Timezone` | Removed. Use `State.GetTimezone` |
+| `Municipality.List` | The state had to be uppercase | Ignores case and spaces around it |
+| `Phone.IsValid`, `Phone.IsValidMobile` | A mobile number could start with 6; other characters were ignored (`11 98765-4321x`) | It starts with 7, 8 or 9; only digits, spaces and `()+./-` |
+| `Phone.IsValid`, `Phone.IsValidLandline` | A landline number started with 2 to 5 | 2 to 6 |
+| `Phone.IsValid` | Rejected the country code | Accepts `+55`, `0055` and `55` |
+| `Phone.IsValidService` | Rejected the country code; knew 22 public service codes | Accepts it; knows the 65 codes of Anatel |
+| `Phone.Parse`, `Phone.Format` | Kept the country code of an incomplete number: `+55 11 9` became `55119` | `119` |
+| `Phone.Generate` | A mobile number started with 6 to 9; a service one never had 8 digits | It starts with 9; includes `300` and `400` numbers |
+
 # 2.2.0
 
 Adding new validators: 
