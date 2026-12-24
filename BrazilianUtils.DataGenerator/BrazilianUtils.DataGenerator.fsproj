@@ -14,6 +14,7 @@
     <Compile Include="Bank.fs" />
     <Compile Include="Cbo.fs" />
     <Compile Include="Cest.fs" />
+    <Compile Include="Cid10.fs" />
     <Compile Include="ClassTrib.fs" />
     <Compile Include="Nbs.fs" />
     <Compile Include="Ncm.fs" />
