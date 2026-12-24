@@ -79,11 +79,6 @@ let private ano i (args: JsonNode[]) : int =
     | :? JsonObject -> (inteiro "year" i args).Value
     | n -> n.GetValue<int>()
 
-let private tipoDeCertidao (nome: string) : int =
-    [ "birth"; "marriage"; "religious-marriage"; "death"; "stillbirth"; "banns"; "other"; "emancipation"; "interdiction" ]
-    |> List.findIndex ((=) nome)
-    |> (+) 1
-
 let registry: IDictionary<string, JsonNode[] -> obj> =
     dict [
         "areaCode.getByMunicipalityCode", fun a -> box (AreaCode.GetByMunicipalityCode (valor 0 a))
@@ -118,11 +113,11 @@ let registry: IDictionary<string, JsonNode[] -> obj> =
         "caepf.format",
             fun a ->
                 if a.Length < 2 then
-                    box (Caepf.Format (str 0 a))
+                    box (Caepf.Format (valor 0 a))
                 else
                     box (Caepf.FormatWithOptions (valor 0 a) (logico "pad" 1 a))
-        "caepf.isValid", fun a -> box (Caepf.IsValid (str 0 a))
-        "caepf.parse", fun a -> box (Caepf.Parse (str 0 a))
+        "caepf.isValid", fun a -> box (Caepf.IsValid (valor 0 a))
+        "caepf.parse", fun a -> box (Caepf.Parse (valor 0 a))
 
         "cbo.format", fun a -> box (Cbo.Format (valor 0 a) (logico "pad" 1 a))
         "cbo.get", fun a -> box (Cbo.Get (valor 0 a))
@@ -132,11 +127,11 @@ let registry: IDictionary<string, JsonNode[] -> obj> =
         "cei.format",
             fun a ->
                 if a.Length < 2 then
-                    box (Cei.Format (str 0 a))
+                    box (Cei.Format (valor 0 a))
                 else
                     box (Cei.FormatWithOptions (valor 0 a) (logico "pad" 1 a))
-        "cei.isValid", fun a -> box (Cei.IsValid (str 0 a))
-        "cei.parse", fun a -> box (Cei.Parse (str 0 a))
+        "cei.isValid", fun a -> box (Cei.IsValid (valor 0 a))
+        "cei.parse", fun a -> box (Cei.Parse (valor 0 a))
 
         "cep.format",
             fun a ->
@@ -165,9 +160,7 @@ let registry: IDictionary<string, JsonNode[] -> obj> =
                 else
                     box (Certidao.FormatWithOptions (valor 0 a) (logico "pad" 1 a))
         "certidao.getInfo", fun a -> box (Certidao.GetInfo (str 0 a))
-        "certidao.isValid",
-            fun a ->
-                box (Certidao.IsValid (str 0 a) (textos "accept" 1 a |> Option.map (List.map tipoDeCertidao)))
+        "certidao.isValid", fun a -> box (Certidao.IsValid (str 0 a) (textos "accept" 1 a))
         "certidao.parse", fun a -> box (Certidao.Parse (valor 0 a))
 
         "cest.format", fun a -> box (Cest.Format (valor 0 a) (logico "pad" 1 a))
@@ -211,16 +204,16 @@ let registry: IDictionary<string, JsonNode[] -> obj> =
         "cno.format",
             fun a ->
                 if a.Length < 2 then
-                    box (Cno.Format (str 0 a))
+                    box (Cno.Format (valor 0 a))
                 else
                     box (Cno.FormatWithOptions (valor 0 a) (logico "pad" 1 a))
-        "cno.isValid", fun a -> box (Cno.IsValid (str 0 a))
-        "cno.parse", fun a -> box (Cno.Parse (str 0 a))
+        "cno.isValid", fun a -> box (Cno.IsValid (valor 0 a))
+        "cno.parse", fun a -> box (Cno.Parse (valor 0 a))
 
         "cnpj.format",
             fun a ->
                 if a.Length < 2 then
-                    box (Cnpj.Format (str 0 a))
+                    box (Cnpj.Format (valor 0 a))
                 else
                     box (Cnpj.FormatWithOptions (valor 0 a) (logico "pad" 1 a) (inteiro "version" 1 a) (logico "obfuscate" 1 a))
         "cnpj.generate",
@@ -239,23 +232,23 @@ let registry: IDictionary<string, JsonNode[] -> obj> =
         "cnpj.parse",
             fun a ->
                 if a.Length < 2 then
-                    box (Cnpj.Parse (str 0 a))
+                    box (Cnpj.Parse (valor 0 a))
                 else
                     box (Cnpj.ParseWithOptions (valor 0 a) (inteiro "version" 1 a))
 
         "cns.format",
             fun a ->
                 if a.Length < 2 then
-                    box (Cns.Format (str 0 a))
+                    box (Cns.Format (valor 0 a))
                 else
                     box (Cns.FormatWithOptions (valor 0 a) (logico "pad" 1 a))
-        "cns.isValid", fun a -> box (Cns.IsValid (str 0 a))
-        "cns.parse", fun a -> box (Cns.Parse (str 0 a))
+        "cns.isValid", fun a -> box (Cns.IsValid (valor 0 a))
+        "cns.parse", fun a -> box (Cns.Parse (valor 0 a))
 
         "cpf.format",
             fun a ->
                 if a.Length < 2 then
-                    box (Cpf.Format (str 0 a))
+                    box (Cpf.Format (valor 0 a))
                 else
                     box (Cpf.FormatWithOptions (valor 0 a) (logico "pad" 1 a) (logico "obfuscate" 1 a))
         "cpf.generate",
@@ -266,7 +259,7 @@ let registry: IDictionary<string, JsonNode[] -> obj> =
                     box (Cpf.GenerateWithOptions (Some(str 0 a)))
         "cpf.getInfo", fun a -> box (Cpf.GetInfo (str 0 a))
         "cpf.isValid", fun a -> box (Cpf.IsValid (str 0 a))
-        "cpf.parse", fun a -> box (Cpf.Parse (str 0 a))
+        "cpf.parse", fun a -> box (Cpf.Parse (valor 0 a))
 
         "creditCard.isValid", fun a -> box (CreditCard.IsValid (valor 0 a))
 

@@ -52,7 +52,7 @@ let GetInfo (value: string) : NfseKeyInfo option =
             // Um CPF ocupa as 14 posições com "000" à esquerda.
             | "1" when inscricao.StartsWith("000", StringComparison.Ordinal) && Cpf.IsValid (inscricao.Substring(3)) ->
                 Some ("cpf", inscricao.Substring(3))
-            | "2" when Cnpj.IsValid inscricao -> Some ("cnpj", inscricao)
+            | "2" when Cnpj.IsValidWithOptions inscricao (Some 2) -> Some ("cnpj", inscricao)
             | _ -> None
 
         match emitente, State.GetByIbgeCode (municipio.Substring(0, 2)) with

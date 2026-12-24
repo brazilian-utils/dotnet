@@ -2,7 +2,6 @@ module BrazilianUtils.Cnpj
 
 open Helpers
 open System
-open System.Text
 
 let private cnpjLength = 14
 let private firstCheckDigitWeights = [ 5; 4; 3; 2; 9; 8; 7; 6; 5; 4; 3; 2 ]
@@ -32,8 +31,6 @@ let private isValidSecondCheckDigit (value : int list) =
     let checkDigitPos = 13
     let checkDigit = value.[checkDigitPos]
     validateCheckDigit value secondCheckDigitWeights checkDigit
-
-let private hasCnpjLength = hasLength cnpjLength
 
 // Alphanumeric CNPJ support (Instrução Normativa RFB nº 2.119)
 // Converts character to CNPJ value: ASCII code - 48
@@ -117,19 +114,9 @@ let ParseWithOptions (value: obj) (version: int option) : string =
     limparPorVersao version value |> cortar cnpjLength
 
 //  Visible members
-let IsValid cnpj =
-    let clearValue = stringToCnpjValues cnpj
-    [ hasValue; hasCnpjLength; isNotRepdigitCnpj; isValidFirstCheckDigit; isValidSecondCheckDigit ]
-    |> List.forall (fun validator -> validator clearValue)
+let IsValid (cnpj: string) : bool = IsValidWithOptions cnpj None
 
-let Format cnpj =
-    let clearValue = onlyAlphanumeric cnpj
-    let sb = StringBuilder(clearValue)
-    if sb.Length >= 2 then sb.Insert(2, ".") |> ignore
-    if sb.Length >= 6 then sb.Insert(6, ".") |> ignore
-    if sb.Length >= 10 then sb.Insert(10, "/") |> ignore
-    if sb.Length >= 15 then sb.Insert(15, "-") |> ignore
-    sb.ToString()
+let Format (value: obj) : string = FormatWithOptions value None None None
 
 let Generate () =
     let baseCnpj = generateRandomNumbers (cnpjLength - 2)
@@ -150,9 +137,7 @@ let RemoveSymbols (cnpj: string) : string =
 ///
 /// Examples:
 ///     Parse "46.843.485/0001-86" = "46843485000186"
-let Parse (value: string) : string =
-    let apenasDigitos = OnlyNumbers value
-    if apenasDigitos.Length > 14 then apenasDigitos.Substring(0, 14) else apenasDigitos
+let Parse (value: obj) : string = ParseWithOptions value None
 
 let GenerateAlphanumeric () =
     let rnd = Random()
@@ -211,15 +196,10 @@ type CnpjInfo =
 ///     (GetInfo "12.345.678/0001-95" None).Value.Root = "12345678"
 ///     (GetInfo "12.ABC.345/01DE-35" (Some 2)).Value.Branch = "01DE"
 let GetInfo (value: string) (version: int option) : CnpjInfo option =
-    let c = if version = Some 2 then "[0-9A-Za-z]" else "[0-9]"
-    let s = @"[\s.\-/]*"
-    let padrao = $@"\A{c}{{2}}{s}{c}{{3}}{s}{c}{{3}}{s}{c}{{4}}{s}[0-9]{{2}}\z"
-    if isNull value
-       || not (System.Text.RegularExpressions.Regex.IsMatch(value.Trim(), padrao))
-       || not (IsValid value) then
+    if not (IsValidWithOptions value version) then
         None
     else
-        let cnpj = (onlyAlphanumeric value).ToUpperInvariant()
+        let cnpj = apenasAlfanumericos value
         let ordem = cnpj.Substring(8, 4)
         Some
             { Root = cnpj.Substring(0, 8)
