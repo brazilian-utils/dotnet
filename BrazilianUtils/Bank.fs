@@ -481,20 +481,38 @@ let private paraTexto (value: obj) : string =
     | :? int64 as i -> string i
     | _ -> ""
 
+/// Índice numérico de um campo da lista. Quando o valor se repete, vale o
+/// primeiro banco.
+let private indexarPor (campo: BankInfo -> string) =
+    lazy (
+        let dicionario = System.Collections.Generic.Dictionary<int, BankInfo>()
+        for banco in bancos do
+            dicionario.TryAdd(int (campo banco), banco) |> ignore
+        dicionario
+    )
+
+let private bancoPorCodigo = indexarPor (fun b -> b.Code)
+let private bancoPorIspb = indexarPor (fun b -> b.Ispb)
+
+let private procurar (indice: Lazy<System.Collections.Generic.Dictionary<int, BankInfo>>) (numero: int) =
+    match indice.Value.TryGetValue(numero) with
+    | true, banco -> Some banco
+    | false, _ -> None
+
 /// Consulta um banco pelo código COMPE (3 dígitos, aceita sem zeros à
 /// esquerda ou como número).
 let GetByCode (code: obj) : BankInfo option =
     let texto = paraTexto code
     match Int32.TryParse(texto) with
     | false, _ -> None
-    | true, numero -> bancos |> List.tryFind (fun b -> int b.Code = numero)
+    | true, numero -> procurar bancoPorCodigo numero
 
 /// Consulta um banco pelo ISPB (8 dígitos, com ou sem zeros à esquerda).
 let GetByIspb (value: obj) : BankInfo option =
     let texto = paraTexto value
     match Int32.TryParse(texto) with
     | false, _ -> None
-    | true, numero -> bancos |> List.tryFind (fun b -> int b.Ispb = numero)
+    | true, numero -> procurar bancoPorIspb numero
 
 /// Retorna todos os bancos com código COMPE publicados pelo Banco Central.
 let List () : BankInfo list = bancos

@@ -42,3 +42,11 @@ let shouldGetLegacyLegalNature (code: string) (currentCode: string) =
     Assert.True natureza.Legacy
     Assert.Equal(Some currentCode, natureza.CurrentCode)
     Assert.False((LegalNature.List None).ContainsKey code)
+
+[<Fact>]
+let shouldFindEveryListedBank () =
+    for banco in Bank.List() do
+        Assert.Equal(Some banco, Bank.GetByCode banco.Code)
+        Assert.Equal(Some banco.Ispb, Bank.GetByIspb banco.Ispb |> Option.map (fun b -> b.Ispb))
+        // Zeros à esquerda são opcionais.
+        Assert.Equal(Some banco, Bank.GetByCode (int banco.Code))
