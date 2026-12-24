@@ -20,7 +20,7 @@ let private bancosEstruturaisApenas =
     set [ "077"; "336"; "380"; "756"; "748" ] // Inter, C6, PicPay, Sicoob, Sicredi
 
 let private codigoReconhecido (codigoBanco: string) : bool =
-    (Bank.bancos |> List.exists (fun b -> b.Code = codigoBanco)) || bancosConhecidosSemCompe.Contains(codigoBanco)
+    Bank.codigosCompe.Value.Contains(codigoBanco) || bancosConhecidosSemCompe.Contains(codigoBanco)
 
 // --- Algoritmo de Verhoeff (usado pelo Nubank) ---
 // Tabelas padrão do algoritmo de Verhoeff (checksum de base 10 que detecta
