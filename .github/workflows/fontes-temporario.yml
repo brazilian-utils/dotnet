@@ -1,0 +1,33 @@
+name: Fontes (temporário)
+
+on:
+  push:
+    branches: [ temporaria-fontes ]
+
+permissions:
+  contents: read
+
+jobs:
+  gerar:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [1, 2, 3, 4]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        persist-credentials: false
+    - uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: 8.0.x
+    - run: dotnet build BrazilianUtils.DataGenerator -v q
+    - name: Gera e compara
+      run: |
+        for t in area-code bank cbo cest cid10 class-trib isbn nbs ncm service-item; do
+          timeout 300 dotnet run --no-build --project BrazilianUtils.DataGenerator -- $t > /tmp/$t.log 2>&1 &
+        done
+        wait || true
+        for t in /tmp/*.log; do echo "== $(basename $t .log)"; head -c 1500 $t; done
+        python3 comparar.py
