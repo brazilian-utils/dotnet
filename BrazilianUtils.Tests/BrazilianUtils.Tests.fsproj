@@ -25,6 +25,7 @@
     <Compile Include="CnpjTests.fs" />
     <Compile Include="CpfTests.fs" />
     <Compile Include="HelpersTests.fs" />
+    <Compile Include="OfficialTablesTests.fs" />
     <Compile Include="PhoneTests.fs" />
   </ItemGroup>
 
