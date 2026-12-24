@@ -106,7 +106,7 @@ Cpf.Generate();  // "38041016588"
 #### Query
 
 ```csharp
-Cpf.GetInfo("123.456.789-09").Value.FiscalRegion;  // 9
+Cpf.GetInfo("123.456.789-09").Value.FiscalRegion;  // "9"
 Cpf.GetInfo("123.456.789-09").Value.States;        // ["PR"; "SC"]
 ```
 

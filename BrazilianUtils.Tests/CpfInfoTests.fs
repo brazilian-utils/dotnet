@@ -18,7 +18,7 @@ open Xunit
 [<InlineData("48301692065", "48301692", "0", "RS", "65")>]
 [<InlineData("280012389-38", "28001238", "9", "PR SC", "38")>]
 [<InlineData(" 111 444 777 35\n", "11144477", "7", "ES RJ", "35")>]
-let shouldGetInfo (value: string) (baseDoCpf: string) (regiao: int) (estados: string) (digitos: string) =
+let shouldGetInfo (value: string) (baseDoCpf: string) (regiao: string) (estados: string) (digitos: string) =
     let esperado : Cpf.CpfInfo option =
         Some
             { Base = baseDoCpf

@@ -74,7 +74,7 @@ let Generate () =
 /// Dados que os dígitos de um CPF informam.
 type CpfInfo =
     { Base: string
-      FiscalRegion: int
+      FiscalRegion: string
       States: string list
       CheckDigits: string }
 
@@ -106,9 +106,9 @@ let GetInfo (value: string) : CpfInfo option =
         None
     else
         let digitos = OnlyNumbers value
-        let regiao = charToInt digitos.[8]
+        let regiao = digitos.Substring(8, 1)
         Some
             { Base = digitos.Substring(0, 8)
               FiscalRegion = regiao
-              States = estadosPorRegiaoFiscal.[regiao]
+              States = estadosPorRegiaoFiscal.[int regiao]
               CheckDigits = digitos.Substring(9) }
