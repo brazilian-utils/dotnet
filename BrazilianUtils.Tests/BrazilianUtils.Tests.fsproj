@@ -12,6 +12,8 @@
     <Compile Include="CstTests.fs" />
     <Compile Include="DateTests.fs" />
     <Compile Include="NfeKeyTests.fs" />
+    <Compile Include="GtinTests.fs" />
+    <Compile Include="IsbnTests.fs" />
     <Compile Include="PixPayloadTests.fs" />
     <Compile Include="CnhTests.fs" />
     <Compile Include="LicensePlateTests.fs" />

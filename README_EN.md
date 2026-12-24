@@ -50,6 +50,8 @@ PM> Install-Package BrazilianUtils
 - [Professional License](#professional-license)
 - [CNS](#cns)
 - [License Plate](#license-plate)
+- [GTIN (Barcode)](#gtin-barcode)
+- [ISBN](#isbn)
 - [CBO](#cbo)
 - [CNAE](#cnae)
 - [NCM](#ncm)
@@ -874,6 +876,64 @@ LicensePlate.getFormat("ABC1D23");  // Some "LLLNLNN"
 LicensePlate.generate(None);                // Some "ABC1D23" (Mercosul by default)
 LicensePlate.generate(Some "LLLNLNN");      // Some "XYZ2E45" (Mercosul)
 LicensePlate.generate(Some "LLLNNNN");      // Some "ABC1234" (Old format)
+```
+
+---
+
+### GTIN (Barcode)
+
+Validates an 8, 12, 13 or 14-digit GTIN (EAN/UPC) by its check digit and reads its GS1 prefix. The prefix tells which GS1 organisation licensed the number, not the product's country of origin.
+
+#### Validate
+
+```csharp
+using BrazilianUtils;
+
+Gtin.IsValid("7891000315507", None);        // true
+Gtin.IsValid("7891000315507", Some [ 8 ]);  // false (GTIN-8 only)
+```
+
+#### Query
+
+```csharp
+Gtin.GetInfo("7891000315507").Value.Type;         // "GTIN-13"
+Gtin.GetInfo("7891000315507").Value.Prefix;       // "789"
+Gtin.GetInfo("7891000315507").Value.IsBrazilian;  // true
+```
+
+---
+
+### ISBN
+
+Validates an ISBN-13 and splits its elements (country, publisher, publication) by the ranges of the International ISBN Agency.
+
+#### Validate
+
+```csharp
+using BrazilianUtils;
+
+Isbn.IsValid("978-85-333-0227-3");  // true
+Isbn.IsValid("978-85-333-0227-4");  // false
+```
+
+#### Query
+
+```csharp
+Isbn.GetInfo("9788533302273").Value.RegistrationGroup;  // "85"
+Isbn.GetInfo("9788533302273").Value.Registrant;         // "333"
+Isbn.GetInfo("9788533302273").Value.IsBrazilian;        // true
+```
+
+#### Format
+
+```csharp
+Isbn.Format("9788533302273");  // "978-85-333-0227-3"
+```
+
+#### Remove Formatting
+
+```csharp
+Isbn.Parse("978-85-333-0227-3");  // "9788533302273"
 ```
 
 ---
