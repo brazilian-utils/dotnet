@@ -1,0 +1,181 @@
+[
+  {
+    "id": "equality#same-string",
+    "expected": "a",
+    "actual": "a",
+    "equal": true,
+    "why": "same string"
+  },
+  {
+    "id": "equality#strings-are-case-sensitive",
+    "expected": "a",
+    "actual": "A",
+    "equal": false,
+    "why": "strings are case-sensitive"
+  },
+  {
+    "id": "equality#numbers-within-1e-9",
+    "expected": 1,
+    "actual": 1.0000000001,
+    "equal": true,
+    "why": "numbers within 1e-9"
+  },
+  {
+    "id": "equality#numbers-beyond-1e-9",
+    "expected": 1,
+    "actual": 1.001,
+    "equal": false,
+    "why": "numbers beyond 1e-9"
+  },
+  {
+    "id": "equality#decimals",
+    "expected": 12.34,
+    "actual": 12.34,
+    "equal": true,
+    "why": "decimals"
+  },
+  {
+    "id": "equality#booleans-are-not-numbers",
+    "expected": true,
+    "actual": 1,
+    "equal": false,
+    "why": "booleans are not numbers"
+  },
+  {
+    "id": "equality#numbers-are-not-booleans",
+    "expected": 1,
+    "actual": true,
+    "equal": false,
+    "why": "numbers are not booleans"
+  },
+  {
+    "id": "equality#integer-and-float-of-the-same-value",
+    "expected": 1,
+    "actual": 1,
+    "equal": true,
+    "why": "integer and float of the same value"
+  },
+  {
+    "id": "equality#booleans-are-not-numbers-inside-arrays",
+    "expected": [
+      true
+    ],
+    "actual": [
+      1
+    ],
+    "equal": false,
+    "why": "booleans are not numbers inside arrays"
+  },
+  {
+    "id": "equality#booleans-are-not-numbers-inside-objects",
+    "expected": {
+      "a": false
+    },
+    "actual": {
+      "a": 0
+    },
+    "equal": false,
+    "why": "booleans are not numbers inside objects"
+  },
+  {
+    "id": "equality#strings-are-not-numbers",
+    "expected": "1",
+    "actual": 1,
+    "equal": false,
+    "why": "strings are not numbers"
+  },
+  {
+    "id": "equality#null",
+    "expected": null,
+    "actual": null,
+    "equal": true,
+    "why": "null"
+  },
+  {
+    "id": "equality#empty-string-is-a-value-not-null",
+    "expected": null,
+    "actual": "",
+    "equal": false,
+    "why": "empty string is a value, not null"
+  },
+  {
+    "id": "equality#arrays-element-wise",
+    "expected": [
+      1,
+      2
+    ],
+    "actual": [
+      1,
+      2
+    ],
+    "equal": true,
+    "why": "arrays element-wise"
+  },
+  {
+    "id": "equality#array-order-matters",
+    "expected": [
+      1,
+      2
+    ],
+    "actual": [
+      2,
+      1
+    ],
+    "equal": false,
+    "why": "array order matters"
+  },
+  {
+    "id": "equality#keys-case-and-separators-ignored",
+    "expected": {
+      "zipCode": "01310-200"
+    },
+    "actual": {
+      "zip_code": "01310-200"
+    },
+    "equal": true,
+    "why": "keys: case and separators ignored"
+  },
+  {
+    "id": "equality#null-field-equals-absent-field",
+    "expected": {
+      "zipCode": "1",
+      "city": null
+    },
+    "actual": {
+      "ZIP_CODE": "1"
+    },
+    "equal": true,
+    "why": "null field equals absent field"
+  },
+  {
+    "id": "equality#extra-non-null-field",
+    "expected": {
+      "zipCode": "1"
+    },
+    "actual": {
+      "zipCode": "1",
+      "city": "SP"
+    },
+    "equal": false,
+    "why": "extra non-null field"
+  },
+  {
+    "id": "equality#nested-keys",
+    "expected": {
+      "a": {
+        "bB": [
+          1
+        ]
+      }
+    },
+    "actual": {
+      "A": {
+        "b_b": [
+          1
+        ]
+      }
+    },
+    "equal": true,
+    "why": "nested keys"
+  }
+]
