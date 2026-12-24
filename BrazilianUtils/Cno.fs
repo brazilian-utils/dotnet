@@ -1,6 +1,5 @@
 module BrazilianUtils.Cno
 
-open System.Text
 open Helpers
 
 // O CNO substituiu o CEI para obras de construção civil e manteve a mesma
@@ -30,27 +29,21 @@ let FormatWithOptions (value: obj) (pad: bool option) : string = formatarCodigo 
 ///
 /// Examples:
 ///     Format "111130137368" = "11.113.01373/68"
-let Format (value: string) : string =
-    let apenasDigitos = OnlyNumbers value
-    let sb = StringBuilder(apenasDigitos)
-    if sb.Length > 2 then sb.Insert(2, ".") |> ignore
-    if sb.Length > 6 then sb.Insert(6, ".") |> ignore
-    if sb.Length > 12 then sb.Insert(12, "/") |> ignore
-    sb.ToString()
+let Format (value: obj) : string = FormatWithOptions value None
+
+let private formato = formatoDeDigitos [ 2; 3; 5; 2 ]
 
 /// Valida um CNO (Cadastro Nacional de Obras): mesmas regras do CEI.
 ///
 /// Examples:
 ///     IsValid "110840168062" = true
-let IsValid (value: string) : bool =
-    let digitos = stringToIntList value
-    if not (hasLength 12 digitos) || not (isNotRepdigit digitos) then
+let IsValid (value: obj) : bool =
+    let texto = (lerCodigo value).Trim()
+    if not (formato.IsMatch texto) then
         false
     else
-        let baseNumero = digitos.[0..10]
-        calcularDigitoVerificador baseNumero = digitos.[11]
+        let digitos = stringToIntList texto
+        isNotRepdigit digitos && calcularDigitoVerificador digitos.[0..10] = digitos.[11]
 
 /// Remove a formatação do CNO e mantém apenas dígitos, limitado a 12 dígitos.
-let Parse (value: string) : string =
-    let apenasDigitos = OnlyNumbers value
-    if apenasDigitos.Length > 12 then apenasDigitos.Substring(0, 12) else apenasDigitos
+let Parse (value: obj) : string = digitosDoCodigo 12 value

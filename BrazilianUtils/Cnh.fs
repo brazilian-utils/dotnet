@@ -96,18 +96,9 @@ let isValidCnh (cnh: string) : bool =
             // Checking the 11th digit
             checkSecondVerificator digits secondVerificator firstRemainder
 
-let private paraTexto (value: obj) : string =
-    match value with
-    | :? string as s -> s
-    | :? int as i -> string i
-    | :? int64 as i -> string i
-    | _ -> ""
-
 /// Remove a formatação da CNH e mantém apenas dígitos, limitado a 11
 /// dígitos.
-let Parse (value: obj) : string =
-    let apenasDigitos = paraTexto value |> Seq.filter System.Char.IsDigit |> Seq.toArray |> System.String
-    if apenasDigitos.Length > 11 then apenasDigitos.Substring(0, 11) else apenasDigitos
+let Parse (value: obj) : string = digitosDoCodigo 11 value
 
 /// Formata uma CNH no padrão `000000000-00`, aplicando a máscara até onde os
 /// dígitos alcançarem. Aceita texto ou número inteiro e não valida (use
@@ -122,9 +113,7 @@ let FormatWithOptions (value: obj) (pad: bool option) (obfuscate: bool option) :
 
 /// Formata uma CNH no padrão `000000000-00`, aplicando a máscara até onde
 /// os dígitos alcançarem.
-let Format (value: obj) : string =
-    let digitos = Parse value
-    if digitos.Length > 9 then digitos.Substring(0, 9) + "-" + digitos.Substring(9) else digitos
+let Format (value: obj) : string = FormatWithOptions value None None
 
 /// Gera um número de CNH aleatório e válido (11 dígitos, sem formatação),
 /// construído para satisfazer `IsValid` por construção.

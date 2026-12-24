@@ -8,13 +8,18 @@ open Xunit
 [<InlineData"46.238.497/0001-81">]
 [<InlineData"18240603000126">]
 [<InlineData"77973689000165">]
-// Alphanumeric CNPJs (Instrução Normativa RFB nº 2.119)
-[<InlineData"12.ABC.345/01DE-35">]
-[<InlineData"12ABC34501DE35">]
 let shouldBeValid cnpj =
     cnpj
     |> Cnpj.IsValid
     |> Assert.True
+
+// Alphanumeric CNPJs (Instrução Normativa RFB nº 2.119)
+[<Theory>]
+[<InlineData"12.ABC.345/01DE-35">]
+[<InlineData"12ABC34501DE35">]
+let shouldAcceptAlphanumericOnlyInVersion2 cnpj =
+    Assert.False(Cnpj.IsValid cnpj)
+    Assert.True(Cnpj.IsValidWithOptions cnpj (Some 2))
 
 [<Theory>]
 [<InlineData"">]
@@ -42,7 +47,7 @@ let shouldFormattedNumericStringMatchRegex cnpj =
 [<InlineData"12ABC34501DE35">]
 [<InlineData"12.ABC.345/01DE-35">]
 let shouldFormattedAlphanumericStringMatchRegex cnpj =
-    Assert.Matches(@"^[0-9A-Z]{2}(\.[0-9A-Z]{3}){2}\/[0-9A-Z]{4}\-[0-9]{2}$", Cnpj.Format cnpj)
+    Assert.Matches(@"^[0-9A-Z]{2}(\.[0-9A-Z]{3}){2}\/[0-9A-Z]{4}\-[0-9]{2}$", Cnpj.FormatWithOptions cnpj None (Some 2) None)
 
 [<Fact>]
 let generatedCnpjShouldBeValid() =
@@ -53,7 +58,7 @@ let generatedCnpjShouldBeValid() =
 [<Fact>]
 let generatedAlphanumericCnpjShouldBeValid() =
     [ 1..100 ]
-    |> Seq.forall (fun _ -> Cnpj.GenerateAlphanumeric() |> Cnpj.IsValid)
+    |> Seq.forall (fun _ -> Cnpj.IsValidWithOptions (Cnpj.GenerateAlphanumeric()) (Some 2))
     |> Assert.True
 
 [<Fact>]

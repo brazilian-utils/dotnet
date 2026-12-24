@@ -134,12 +134,11 @@ using BrazilianUtils;
 Cnpj.IsValid("11.886.541/0001-85");  // true
 Cnpj.IsValid("11886541000185");      // true
 
-// Alphanumeric CNPJ (Instrução Normativa RFB nº 2.119)
-Cnpj.IsValid("AA.BBB.CCC/DDDD-01");  // true (if check digits are valid)
-
 Cnpj.IsValid("invalid-cnpj");        // false
 Cnpj.IsValid("");                    // false
 Cnpj.IsValid(null);                  // false
+
+// Alphanumeric CNPJ (Instrução Normativa RFB nº 2.119)
 Cnpj.IsValidWithOptions("12.ABC.345/01DE-35", Some 2);  // true (version 2: accepts the alphanumeric one)
 Cnpj.IsValidWithOptions("12.ABC.345/01DE-35", Some 1);  // false (version 1: digits only)
 ```
@@ -148,6 +147,7 @@ Cnpj.IsValidWithOptions("12.ABC.345/01DE-35", Some 1);  // false (version 1: dig
 
 ```csharp
 Cnpj.Format("11886541000185");  // "11.886.541/0001-85"
+Cnpj.FormatWithOptions("12ABC34501DE35", None, Some 2, None);     // "12.ABC.345/01DE-35"
 Cnpj.FormatWithOptions("11886541000185", None, None, Some true);  // "**.886.541/0001-**"
 ```
 
@@ -883,6 +883,7 @@ Validates the 32-digit registration number (matrícula) of a Brazilian civil reg
 using BrazilianUtils;
 
 Certidao.IsValid("104539 01 55 2013 1 00012 021 0000123 21", None);  // true
+Certidao.IsValid("104539 01 55 2013 1 00012 021 0000123 21", Some ["death"]);  // false (it is a birth certificate)
 ```
 
 #### Format
@@ -957,6 +958,7 @@ Checks only the structure of a professional license/registration (OAB, CRM, CRO,
 using BrazilianUtils;
 
 RegistroProfissional.IsValid({ Value = "123456/SP"; Council = "OAB"; State = None });     // true
+RegistroProfissional.IsValid({ Value = "CRO-SP-TPD 1234"; Council = "CRO"; State = None });  // true
 RegistroProfissional.IsValid({ Value = "SP-123456/O-3"; Council = "CRC"; State = None }); // true
 ```
 
