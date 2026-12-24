@@ -1487,6 +1487,18 @@ dotnet run --project BrazilianUtils.DataGenerator -- bank  # só as citadas
 - As faixas de CEP de cada estado (Correios), as capitais e as regiões (IBGE) são mantidas à mão em `Cep.fs` e `State.fs`.
 - Os códigos aposentados de natureza jurídica são mantidos à mão em `LegalNature.fs`, pelas [correspondências da CONCLA](https://concla.ibge.gov.br/classificacoes/correspondencias/natureza-juridica.html).
 
+## Casos do contrato
+
+Os testes rodam também os [casos do contrato](https://github.com/brazilian-utils/docs), compartilhados por todas as bibliotecas da brazilian-utils. Eles ficam em `api-contract` e não devem ser editados aqui.
+
+```bash
+dotnet test BrazilianUtils.Tests --filter "FullyQualifiedName~ApiContractTests"
+```
+
+- `ApiContractTests.fs` liga cada função do contrato à função desta biblioteca. Uma função nova precisa de uma linha ali.
+- `api-contract/skip.json` lista os casos que não rodam, com o motivo. Com `API_CONTRACT_NO_SKIP=1`, rodam todos.
+- As consultas de CEP pela rede só rodam com `API_CONTRACT_NETWORK=1`.
+
 ## Licença
 
 Este projeto é open source e está disponível sob a [Licença MIT](LICENSE).
