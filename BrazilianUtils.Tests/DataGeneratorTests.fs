@@ -336,3 +336,16 @@ let shouldReadClassTrib () =
     deveFalhar (fun () -> ler [ [ "999"; "X"; "999001"; "CST que não existe"; "D" ] ])
     deveFalhar (fun () -> ler [ [ "000"; "X"; "000001"; ""; "Sem nome" ] ])
     deveFalhar (fun () -> ler [ [ "000"; "X"; "000001"; "Nome"; "D"; "01/01/2026" ] ])
+
+[<Fact>]
+let shouldReadCid10 () =
+    let categorias = "CAT;CLASSIF;DESCRICAO;DESCRABREV\r\nA00;;Cólera;A00 Cólera\r\nA35;;Outros tipos de \"tétano\";X\r\n;;Sem código;X\r\n"
+    let subcategorias = "SUBCAT;CLASSIF;RESTRSEXO;CAUSAOBITO;DESCRICAO\r\nA000;;;;Cólera clássica\r\nA35;;;;Outros tipos de \"tétano\"\r\n"
+    Assert.Equal<(string * string) list>([ "A00", "Cólera"; "A35", "Outros tipos de \"tétano\"" ], Cid10.ler "CAT" categorias)
+    let itens = emTexto (Cid10.montar categorias subcategorias).Itens
+    Assert.Equal<string list>(
+        [ "A00|Cólera"; "A000|Cólera clássica"; "A35|Outros tipos de \"tétano\""; "U07|Uso emergencial do U07" ],
+        List.truncate 4 itens
+    )
+    Assert.Equal(7, itens.Length)
+    deveFalhar (fun () -> Cid10.ler "SUBCAT" categorias)
