@@ -2159,6 +2159,20 @@
             "returns": false
           },
           "note": "a field that is not a string makes the account invalid"
+        },
+        {
+          "id": "bankAccount.isValid#itau-digit-is-never-a-letter",
+          "args": [
+            {
+              "bankCode": "341",
+              "agency": "2545",
+              "account": "02366",
+              "digit": "P"
+            }
+          ],
+          "expect": {
+            "returns": false
+          }
         }
       ]
     }

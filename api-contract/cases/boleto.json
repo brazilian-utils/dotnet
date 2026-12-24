@@ -776,6 +776,15 @@
           "note": "every generated value must pass the lib's own validator"
         },
         {
+          "id": "boleto.generate#currency-digit-is-always-9",
+          "args": [],
+          "expect": {
+            "matches": "^\\d{3}9\\d{43}$"
+          },
+          "repeat": 20,
+          "note": "the fourth digit is the currency code, 9 (real): another one is not a boleto, whatever the lib's own validator says"
+        },
+        {
           "id": "boleto.generate#[{\"type\":\"arrecadacao\"}]",
           "args": [
             {

@@ -1,9 +1,9 @@
 {
   "format": 1,
   "generatedBy": "brazilian-utils/docs from contract/<domain>/contract.json. Do not edit: change the contract.",
-  "digest": "0e4ff736e1d87b35",
+  "digest": "24a31a325a111a71",
   "functions": 182,
-  "cases": 5200,
+  "cases": 5213,
   "domains": [
     "areaCode",
     "bank",
