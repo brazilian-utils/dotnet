@@ -3,7 +3,10 @@
     <PropertyGroup>
         <TargetFramework>net8.0</TargetFramework>
         <VersionPrefix>2.4.0</VersionPrefix>
+        <!-- Versão mínima do FSharp.Core para quem usa a biblioteca; o .nuspec declara a mesma. -->
+        <FSharpCoreVersion>8.0.102</FSharpCoreVersion>
         <NuspecFile>BrazilianUtils.nuspec</NuspecFile>
+        <NuspecProperties>configuration=$(Configuration);fsharpCoreVersion=$(FSharpCoreVersion)</NuspecProperties>
         <PackageReleaseNotes>https://github.com/brazilian-utils/dotnet/blob/master/CHANGELOG.md</PackageReleaseNotes>
         <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
     </PropertyGroup>
@@ -52,6 +55,10 @@
         <Compile Include="NfeKey.fs" />
         <Compile Include="PixKey.fs" />
         <Compile Include="PixPayload.fs" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Update="FSharp.Core" Version="$(FSharpCoreVersion)" />
     </ItemGroup>
 
     <ItemGroup>
