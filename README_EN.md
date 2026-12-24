@@ -1106,6 +1106,26 @@ Text.RemoveAccents("Açaí");       // "Acai"
 
 Contributions are welcome! Please feel free to submit a Pull Request. For major changes, please open an issue first to discuss what you would like to change.
 
+### Official tables
+
+The `BrazilianUtils.DataGenerator` project generates the files of `BrazilianUtils/Data` from the official source. It is not part of the package. Do not edit a generated file by hand.
+
+```bash
+dotnet run --project BrazilianUtils.DataGenerator          # every table
+dotnet run --project BrazilianUtils.DataGenerator -- bank  # only the given ones
+```
+
+| Name | File | Source |
+|---|---|---|
+| `bank` | `banks.json` | Banco Central, [STR participants](https://www.bcb.gov.br/content/estabilidadefinanceira/str1/ParticipantesSTR.csv) |
+| `cbo` | `cbo.json` | Ministério do Trabalho e Emprego, [Estrutura CBO](https://cbo.mte.gov.br/cbosite/pages/downloads.jsf) |
+| `ncm` | `ncm.json` | [Portal Único Siscomex](https://portalunico.siscomex.gov.br/classif/api/publico/nomenclatura/download/json?perfil=PUBLICO) |
+
+- The generator checks the format and the number of items of the source, and fails without writing when something does not match. When the data did not change, the file does not change.
+- `cbo` and `ncm` only add codes: a code that left the source is still accepted.
+- The CBO site requires a reCAPTCHA, so its source is kept in `BrazilianUtils.DataGenerator/Sources`. To update it, download "Estrutura CBO (CSV)", review it, and replace the file and the SHA-256 in `BrazilianUtils.DataGenerator/Cbo.fs`.
+- The retired legal nature codes are maintained by hand in `LegalNature.fs`, from the [CONCLA correspondences](https://concla.ibge.gov.br/classificacoes/correspondencias/natureza-juridica.html).
+
 ## License
 
 This project is open source and available under the [MIT License](LICENSE).
