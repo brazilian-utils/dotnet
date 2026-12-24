@@ -40,6 +40,7 @@
         <Compile Include="NumberWords.fs" />
         <Compile Include="CreditCard.fs" />
         <Compile Include="Vin.fs" />
+        <Compile Include="Cid10.fs" />
         <Compile Include="RegistroProfissional.fs" />
         <Compile Include="Caepf.fs" />
         <Compile Include="Cno.fs" />
@@ -60,6 +61,9 @@
         </EmbeddedResource>
         <EmbeddedResource Include="Data\cnae.json">
             <LogicalName>cnae.json</LogicalName>
+        </EmbeddedResource>
+        <EmbeddedResource Include="Data\cid10.json">
+            <LogicalName>cid10.json</LogicalName>
         </EmbeddedResource>
         <EmbeddedResource Include="Data\ncm.json">
             <LogicalName>ncm.json</LogicalName>

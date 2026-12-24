@@ -49,6 +49,7 @@ PM> Install-Package BrazilianUtils
 - [Passport](#passport)
 - [Professional License](#professional-license)
 - [CNS](#cns)
+- [CID-10 (ICD-10)](#cid-10-icd-10)
 - [License Plate](#license-plate)
 - [CBO](#cbo)
 - [CNAE](#cnae)
@@ -824,6 +825,34 @@ Cns.IsValid("123456789010000");  // true
 
 ```csharp
 Cns.Format("123456789010001");  // "123 4567 8901 0001"
+```
+
+---
+
+### CID-10 (ICD-10)
+
+Looks up CID-10, the Brazilian Portuguese edition of ICD-10, in the DATASUS table: categories (`A00`) and subcategories (`A00.0`).
+
+#### Query
+
+```csharp
+using BrazilianUtils;
+
+Cid10.IsValid("A00.0");  // true
+Cid10.IsValid("A00.5");  // false
+Cid10.Get("F32.2");      // Some { Code = "F322"; Description = "Episódio depressivo grave sem sintomas psicóticos" }
+```
+
+#### Format
+
+```csharp
+Cid10.Format("f322");  // "F32.2"
+```
+
+#### Remove Formatting
+
+```csharp
+Cid10.Parse("A00.0");  // "A000"
 ```
 
 ---
