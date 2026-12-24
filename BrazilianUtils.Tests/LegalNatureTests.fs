@@ -5,6 +5,7 @@ open Xunit
 
 [<Theory>]
 [<InlineData("2076", "2070")>]
+[<InlineData("304-2", "3069")>]
 [<InlineData("5002", "5010")>]
 let shouldGetLegacyLegalNature (code: string) (currentCode: string) =
     let natureza = (LegalNature.Get code).Value

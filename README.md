@@ -42,6 +42,7 @@ PM> Install-Package BrazilianUtils
 - [RENAVAM](#renavam)
 - [CNO](#cno)
 - [CEI](#cei)
+- [Inscrição Estadual](#inscrição-estadual)
 - [Título de Eleitor](#título-de-eleitor)
 - [Processo Jurídico](#processo-jurídico)
 - [Chave de Acesso da NF-e](#chave-de-acesso-da-nf-e)
@@ -723,6 +724,22 @@ Cei.IsValid("277297118187");  // true
 
 ```csharp
 Cei.Format("277297118187");  // "27.729.71181/87"
+```
+
+---
+
+### Inscrição Estadual
+
+A Inscrição Estadual (IE) identifica um contribuinte do ICMS. Cada estado tem a sua regra de prefixo e dígitos verificadores.
+
+#### Validar
+
+```csharp
+using BrazilianUtils;
+
+Ie.IsValid("110.042.490.114", "SP");  // true
+Ie.IsValid("110.042.490.113", "SP");  // false (dígito verificador incorreto)
+Ie.IsValid("110.042.490.114", "RJ");  // false (a regra é a do estado informado)
 ```
 
 ---
