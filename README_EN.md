@@ -231,6 +231,15 @@ Cep.Parse("01001-000");          // "01001000"
 Cep.Generate();  // "06156069"
 ```
 
+#### Query
+
+State of a CEP, by the Correios range (no network access).
+
+```csharp
+Cep.GetState("01310-100").Value.Code;  // "SP"
+Cep.GetState("78900-000");             // None (outside every range)
+```
+
 ---
 
 ### Municipality
@@ -244,6 +253,8 @@ using BrazilianUtils;
 
 Municipality.GetByCode("5200050");  // Some { Code = "5200050"; Name = "Abadia de Goiás"; StateCode = "GO" }
 Municipality.List(Some "GO");       // every municipality of Goiás, sorted by name
+Municipality.GetCodeByName("São Paulo", "SP");  // Some "3550308"
+Municipality.ListByAreaCode(61);                // Brasília (DF) and the municipalities of Goiás with area code 61
 ```
 
 ---
@@ -260,6 +271,9 @@ using BrazilianUtils;
 State.GetNameByCode("SP");         // Some "São Paulo"
 State.GetCodeByName("São Paulo");  // Some "SP"
 State.GetTimezone("SP");           // Some "America/Sao_Paulo"
+State.GetCapital("SP");   // Some { Code = "3550308"; Name = "São Paulo"; StateCode = "SP" }
+State.GetRegions();       // the 5 regions: Norte, Nordeste, Sudeste, Sul and Centro-Oeste
+State.ListByRegion("S");  // Paraná, Rio Grande do Sul and Santa Catarina
 ```
 
 ---
@@ -275,6 +289,7 @@ using BrazilianUtils;
 
 AreaCode.GetInfo(11).Value.StateName;  // "São Paulo"
 AreaCode.ListByState("SP");            // [11; 12; 13; 14; 15; 16; 17; 18; 19]
+AreaCode.GetByMunicipalityCode("3550308");  // Some 11
 ```
 
 ---
@@ -1117,6 +1132,7 @@ dotnet run --project BrazilianUtils.DataGenerator -- bank  # only the given ones
 
 | Name | File | Source |
 |---|---|---|
+| `area-code` | `municipality-area-codes.json` | Anatel, [Códigos Nacionais](https://informacoes.anatel.gov.br/paineis/areas-tarifarias/codigos-nacionais) |
 | `bank` | `banks.json` | Banco Central, [STR participants](https://www.bcb.gov.br/content/estabilidadefinanceira/str1/ParticipantesSTR.csv) |
 | `cbo` | `cbo.json` | Ministério do Trabalho e Emprego, [Estrutura CBO](https://cbo.mte.gov.br/cbosite/pages/downloads.jsf) |
 | `ncm` | `ncm.json` | [Portal Único Siscomex](https://portalunico.siscomex.gov.br/classif/api/publico/nomenclatura/download/json?perfil=PUBLICO) |
@@ -1124,6 +1140,7 @@ dotnet run --project BrazilianUtils.DataGenerator -- bank  # only the given ones
 - The generator checks the format and the number of items of the source, and fails without writing when something does not match. When the data did not change, the file does not change.
 - `cbo` and `ncm` only add codes: a code that left the source is still accepted.
 - The CBO site requires a reCAPTCHA, so its source is kept in `BrazilianUtils.DataGenerator/Sources`. To update it, download "Estrutura CBO (CSV)", review it, and replace the file and the SHA-256 in `BrazilianUtils.DataGenerator/Cbo.fs`.
+- The CEP ranges of each state (Correios), the capitals and the regions (IBGE) are maintained by hand in `Cep.fs` and `State.fs`.
 - The retired legal nature codes are maintained by hand in `LegalNature.fs`, from the [CONCLA correspondences](https://concla.ibge.gov.br/classificacoes/correspondencias/natureza-juridica.html).
 
 ## License

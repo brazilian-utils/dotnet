@@ -132,6 +132,30 @@ let shouldFillMissingNcmDescription () =
     Assert.False(itens.["99999999"].ContainsKey "description")
 
 [<Fact>]
+let shouldReadMunicipalityAreaCodes () =
+    let cabecalho =
+        "CO_MUNICIPIO;SG_UF;NO_UF;NO_MUNICIPIO;CN;DT_INICIO_VIGENCIA;DT_FIM_VIGENCIA;DE_ALTERACAO_REGULAMENTAR;VIGENTE\n"
+    let csv =
+        cabecalho
+        + "1100015;RO;Rondônia;\"Alta Floresta D'Oeste\";69;01/01/2000;;;Sim\n"
+        + "3550308;SP;São Paulo;São Paulo;11;01/01/2000;;;Sim\n"
+        + "3550308;SP;São Paulo;São Paulo;12;01/01/1990;31/12/1999;;Não\n"
+    Assert.Equal<string list>([ "1100015|69"; "3550308|11" ], emTexto (AreaCode.ler csv))
+    deveFalhar (fun () -> AreaCode.ler "CO_MUNICIPIO;SG_UF\n1100015;RO")
+    deveFalhar (fun () -> AreaCode.ler (cabecalho + "1100015;RO;Rondônia;X;60;;;;Sim"))
+    // Um município a mais ou a menos que a tabela de municípios.
+    deveFalhar (fun () -> AreaCode.montar (Set.ofList [ "1100015" ]) csv)
+
+[<Fact>]
+let shouldReadFileInsideZip () =
+    use memoria = new MemoryStream()
+    using (new System.IO.Compression.ZipArchive(memoria, System.IO.Compression.ZipArchiveMode.Create, true)) (fun zip ->
+        use escritor = new StreamWriter((zip.CreateEntry "a.csv").Open())
+        escritor.Write "conteúdo")
+    Assert.Equal("conteúdo", lerUtf8 (lerArquivoDoZip "a.csv" (memoria.ToArray())))
+    deveFalhar (fun () -> lerArquivoDoZip "b.csv" (memoria.ToArray()))
+
+[<Fact>]
 let shouldKeepLastRowOfRepeatedCode () =
     let itens = (tabela [ "1", "primeira"; "2", "b"; "1", "última" ]).Itens
     Assert.Equal<string list>([ "2|b"; "1|última" ], emTexto (manterUltimo itens))
