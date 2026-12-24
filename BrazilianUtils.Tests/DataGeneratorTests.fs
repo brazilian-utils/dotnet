@@ -358,3 +358,27 @@ let shouldReadCid10 () =
     )
     Assert.Equal(7, itens.Length)
     deveFalhar (fun () -> Cid10.ler "SUBCAT" categorias)
+
+let private criarRangeMessage (regras: (string * string) list) : string =
+    let regras =
+        regras
+        |> List.map (fun (faixa, tamanho) -> sprintf "<Rule><Range>%s</Range><Length>%s</Length></Rule>" faixa tamanho)
+        |> String.concat ""
+    "<?xml version=\"1.0\" encoding=\"utf-8\"?><!DOCTYPE ISBNRangeMessage [<!ELEMENT ISBNRangeMessage ANY>]>"
+    + "<ISBNRangeMessage><MessageDate>Sun, 27 Sep 2026</MessageDate>"
+    + "<EAN.UCCPrefixes><EAN.UCC><Prefix>978</Prefix><Agency>International ISBN Agency</Agency><Rules>"
+    + "<Rule><Range>0000000-5999999</Range><Length>1</Length></Rule></Rules></EAN.UCC></EAN.UCCPrefixes>"
+    + "<RegistrationGroups><Group><Prefix>978-65</Prefix><Agency>Brazil &amp; X</Agency><Rules>"
+    + regras
+    + "</Rules></Group></RegistrationGroups></ISBNRangeMessage>"
+
+[<Fact>]
+let shouldReadIsbnRanges () =
+    // De 0200000 a 1999999 a agência não cita nada, e o resto não foi atribuído.
+    let tabela = Isbn.montar (criarRangeMessage [ "0000000-0199999", "2"; "2000000-2999999", "3"; "3000000-3000000", "7" ])
+    Assert.Equal<string list>([ "978-65|Brazil & X|012,10,23,30000007,0" ], emTexto tabela.Itens)
+    Assert.Equal("""{"978":"51,0"}""", (tabela.Extras |> List.head |> snd).ToJsonString())
+    Assert.Contains("Sun, 27 Sep 2026", tabela.Nota)
+    deveFalhar (fun () -> Isbn.montar (criarRangeMessage [ "0000000-1999999", "2"; "1000000-2999999", "3" ]))
+    deveFalhar (fun () -> Isbn.montar (criarRangeMessage [ "0000-1999", "2" ]))
+    deveFalhar (fun () -> Isbn.montar "<html></html>")

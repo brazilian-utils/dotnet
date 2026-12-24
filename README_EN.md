@@ -51,6 +51,8 @@ PM> Install-Package BrazilianUtils
 - [CNS](#cns)
 - [CID-10 (ICD-10)](#cid-10-icd-10)
 - [License Plate](#license-plate)
+- [GTIN (Barcode)](#gtin-barcode)
+- [ISBN](#isbn)
 - [CBO](#cbo)
 - [CNAE](#cnae)
 - [NCM](#ncm)
@@ -926,6 +928,64 @@ LicensePlate.generate(Some "LLLNNNN");      // Some "ABC1234" (Old format)
 
 ---
 
+### GTIN (Barcode)
+
+Validates an 8, 12, 13 or 14-digit GTIN (EAN/UPC) by its check digit and reads its GS1 prefix. The prefix tells which GS1 organisation licensed the number, not the product's country of origin.
+
+#### Validate
+
+```csharp
+using BrazilianUtils;
+
+Gtin.IsValid("7891000315507", None);        // true
+Gtin.IsValid("7891000315507", Some [ 8 ]);  // false (GTIN-8 only)
+```
+
+#### Query
+
+```csharp
+Gtin.GetInfo("7891000315507").Value.Type;         // "GTIN-13"
+Gtin.GetInfo("7891000315507").Value.Prefix;       // "789"
+Gtin.GetInfo("7891000315507").Value.IsBrazilian;  // true
+```
+
+---
+
+### ISBN
+
+Validates an ISBN-13 and splits its elements (country, publisher, publication) by the ranges of the International ISBN Agency.
+
+#### Validate
+
+```csharp
+using BrazilianUtils;
+
+Isbn.IsValid("978-85-333-0227-3");  // true
+Isbn.IsValid("978-85-333-0227-4");  // false
+```
+
+#### Query
+
+```csharp
+Isbn.GetInfo("9788533302273").Value.RegistrationGroup;  // "85"
+Isbn.GetInfo("9788533302273").Value.Registrant;         // "333"
+Isbn.GetInfo("9788533302273").Value.IsBrazilian;        // true
+```
+
+#### Format
+
+```csharp
+Isbn.Format("9788533302273");  // "978-85-333-0227-3"
+```
+
+#### Remove Formatting
+
+```csharp
+Isbn.Parse("978-85-333-0227-3");  // "9788533302273"
+```
+
+---
+
 ### CBO
 
 Looks up the official CBO 2002 table (Brazilian Classification of Occupations) by its 6-digit code.
@@ -1277,6 +1337,7 @@ dotnet run --project BrazilianUtils.DataGenerator -- bank  # only the given ones
 | `cest` | `cest.json` | CONFAZ, [Convênio ICMS 142/18](https://www.confaz.fazenda.gov.br/legislacao/convenios/2018/CV142_18) |
 | `cid10` | `cid10.json` | DATASUS, [CID-10 V2008](http://www2.datasus.gov.br/cid10/V2008/descrcsv.htm) |
 | `class-trib` | `class-trib.json`, `cst-ibs-cbs.json` | [Portal Nacional da NF-e](https://www.nfe.fazenda.gov.br/portal/listaConteudo.aspx?tipoConteudo=/NJarYc9nus=) |
+| `isbn` | `isbn-ranges.json` | International ISBN Agency, [Range Message](https://www.isbn-international.org/range_file_generation) |
 | `nbs` | `nbs.json` | MDIC, [NBS 2.0](https://www.gov.br/mdic/pt-br/images/REPOSITORIO/scs/decos/NBS/NBSa_2-0.csv) |
 | `ncm` | `ncm.json` | [Portal Único Siscomex](https://portalunico.siscomex.gov.br/classif/api/publico/nomenclatura/download/json?perfil=PUBLICO) |
 | `service-item` | `service-items.json` | [NFS-e](https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual), Annex B |
