@@ -10,21 +10,44 @@
     <Compile Include="IeTests.fs" />
     <Compile Include="CertidaoTests.fs" />
     <Compile Include="CstTests.fs" />
+    <Compile Include="CestTests.fs" />
+    <Compile Include="NbsTests.fs" />
+    <Compile Include="ServiceItemTests.fs" />
+    <Compile Include="CstIbsCbsTests.fs" />
+    <Compile Include="ClassTribTests.fs" />
+    <Compile Include="CboTests.fs" />
+    <Compile Include="CfopTests.fs" />
     <Compile Include="DateTests.fs" />
     <Compile Include="NfeKeyTests.fs" />
+    <Compile Include="GtinTests.fs" />
+    <Compile Include="IsbnTests.fs" />
     <Compile Include="PixPayloadTests.fs" />
     <Compile Include="CnhTests.fs" />
+    <Compile Include="Cid10Tests.fs" />
     <Compile Include="LicensePlateTests.fs" />
     <Compile Include="LegalProcessTests.fs" />
     <Compile Include="CurrencyTests.fs" />
     <Compile Include="PisTests.fs" />
     <Compile Include="RenavamTests.fs" />
     <Compile Include="VoterIdTests.fs" />
+    <Compile Include="CnpjInfoTests.fs" />
+    <Compile Include="VoterIdInfoTests.fs" />
+    <Compile Include="LegalProcessInfoTests.fs" />
+    <Compile Include="SuframaTests.fs" />
+    <Compile Include="NfseKeyTests.fs" />
+    <Compile Include="CpfInfoTests.fs" />
     <Compile Include="BoletoTests.fs" />
     <Compile Include="CepTests.fs" />
+    <Compile Include="AreaCodeTests.fs" />
+    <Compile Include="MunicipalityTests.fs" />
+    <Compile Include="StateTests.fs" />
     <Compile Include="CnpjTests.fs" />
     <Compile Include="CpfTests.fs" />
     <Compile Include="HelpersTests.fs" />
+    <Compile Include="BankTests.fs" />
+    <Compile Include="NcmTests.fs" />
+    <Compile Include="LegalNatureTests.fs" />
+    <Compile Include="DataGeneratorTests.fs" />
     <Compile Include="PhoneTests.fs" />
   </ItemGroup>
 
@@ -39,6 +62,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\BrazilianUtils\BrazilianUtils.fsproj" />
+    <ProjectReference Include="..\BrazilianUtils.DataGenerator\BrazilianUtils.DataGenerator.fsproj" />
   </ItemGroup>
 
 </Project>

@@ -7,6 +7,8 @@ Project("{F2A71F9B-5D33-465A-A702-920D77279786}") = "BrazilianUtils", "Brazilian
 EndProject
 Project("{F2A71F9B-5D33-465A-A702-920D77279786}") = "BrazilianUtils.Tests", "BrazilianUtils.Tests\BrazilianUtils.Tests.fsproj", "{8507B112-3B30-43C5-87CC-66FF77BA8DDD}"
 EndProject
+Project("{F2A71F9B-5D33-465A-A702-920D77279786}") = "BrazilianUtils.DataGenerator", "BrazilianUtils.DataGenerator\BrazilianUtils.DataGenerator.fsproj", "{E3B8BBA6-F44A-4EA8-B75A-6FA5969321A1}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -44,5 +46,17 @@ Global
 		{8507B112-3B30-43C5-87CC-66FF77BA8DDD}.Release|x64.Build.0 = Release|Any CPU
 		{8507B112-3B30-43C5-87CC-66FF77BA8DDD}.Release|x86.ActiveCfg = Release|Any CPU
 		{8507B112-3B30-43C5-87CC-66FF77BA8DDD}.Release|x86.Build.0 = Release|Any CPU
+		{E3B8BBA6-F44A-4EA8-B75A-6FA5969321A1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E3B8BBA6-F44A-4EA8-B75A-6FA5969321A1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E3B8BBA6-F44A-4EA8-B75A-6FA5969321A1}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{E3B8BBA6-F44A-4EA8-B75A-6FA5969321A1}.Debug|x64.Build.0 = Debug|Any CPU
+		{E3B8BBA6-F44A-4EA8-B75A-6FA5969321A1}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{E3B8BBA6-F44A-4EA8-B75A-6FA5969321A1}.Debug|x86.Build.0 = Debug|Any CPU
+		{E3B8BBA6-F44A-4EA8-B75A-6FA5969321A1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E3B8BBA6-F44A-4EA8-B75A-6FA5969321A1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E3B8BBA6-F44A-4EA8-B75A-6FA5969321A1}.Release|x64.ActiveCfg = Release|Any CPU
+		{E3B8BBA6-F44A-4EA8-B75A-6FA5969321A1}.Release|x64.Build.0 = Release|Any CPU
+		{E3B8BBA6-F44A-4EA8-B75A-6FA5969321A1}.Release|x86.ActiveCfg = Release|Any CPU
+		{E3B8BBA6-F44A-4EA8-B75A-6FA5969321A1}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal

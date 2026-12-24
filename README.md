@@ -45,17 +45,26 @@ PM> Install-Package BrazilianUtils
 - [Título de Eleitor](#título-de-eleitor)
 - [Processo Jurídico](#processo-jurídico)
 - [Chave de Acesso da NF-e](#chave-de-acesso-da-nf-e)
+- [Chave de Acesso da NFS-e](#chave-de-acesso-da-nfs-e)
 - [Certidão de Registro Civil](#certidão-de-registro-civil)
 - [Passaporte](#passaporte)
+- [SUFRAMA](#suframa)
 - [Registro Profissional](#registro-profissional)
 - [CNS](#cns)
+- [CID-10](#cid-10)
 - [Placa de Veículo](#placa-de-veículo)
+- [GTIN (Código de Barras)](#gtin-código-de-barras)
+- [ISBN](#isbn)
 - [CBO](#cbo)
 - [CNAE](#cnae)
 - [NCM](#ncm)
 - [CFOP](#cfop)
 - [CST](#cst)
 - [CSOSN](#csosn)
+- [Classificação Tributária do IBS e da CBS](#classificação-tributária-do-ibs-e-da-cbs)
+- [CEST](#cest)
+- [NBS](#nbs)
+- [Lista de Serviços (LC 116)](#lista-de-serviços-lc-116)
 - [Moeda](#moeda)
 - [Números por Extenso](#números-por-extenso)
 - [Data](#data)
@@ -101,6 +110,13 @@ Cpf.Parse("943.895.751-04");          // "94389575104"
 Cpf.Generate();  // "38041016588"
 ```
 
+#### Consultar
+
+```csharp
+Cpf.GetInfo("123.456.789-09").Value.FiscalRegion;  // "9"
+Cpf.GetInfo("123.456.789-09").Value.States;        // ["PR"; "SC"]
+```
+
 ---
 
 ### CNPJ
@@ -144,6 +160,15 @@ Cnpj.Generate();             // "13401551551768"
 
 // Gerar CNPJ alfanumérico
 Cnpj.GenerateAlphanumeric(); // "AB12CD34EF5601"
+```
+
+#### Consultar
+
+O segundo parâmetro é a versão: `Some 2` aceita também o CNPJ alfanumérico.
+
+```csharp
+Cnpj.GetInfo("12.345.678/0001-95", None).Value.Root;      // "12345678"
+Cnpj.GetInfo("12.ABC.345/01DE-35", Some 2).Value.Branch;  // "01DE"
 ```
 
 ---
@@ -231,6 +256,15 @@ Cep.Parse("01001-000");          // "01001000"
 Cep.Generate();  // "06156069"
 ```
 
+#### Consultar
+
+Estado de um CEP, pela faixa dos Correios (sem acesso à rede).
+
+```csharp
+Cep.GetState("01310-100").Value.Code;  // "SP"
+Cep.GetState("78900-000");             // None (fora das faixas)
+```
+
 ---
 
 ### Município
@@ -244,6 +278,8 @@ using BrazilianUtils;
 
 Municipality.GetByCode("5200050");  // Some { Code = "5200050"; Name = "Abadia de Goiás"; StateCode = "GO" }
 Municipality.List(Some "GO");       // todos os municípios de Goiás, ordenados por nome
+Municipality.GetCodeByName("São Paulo", "SP");  // Some "3550308"
+Municipality.ListByAreaCode(61);                // Brasília (DF) e os municípios de Goiás com DDD 61
 ```
 
 ---
@@ -260,6 +296,9 @@ using BrazilianUtils;
 State.GetNameByCode("SP");         // Some "São Paulo"
 State.GetCodeByName("São Paulo");  // Some "SP"
 State.GetTimezone("SP");           // Some "America/Sao_Paulo"
+State.GetCapital("SP");   // Some { Code = "3550308"; Name = "São Paulo"; StateCode = "SP" }
+State.GetRegions();       // as 5 regiões: Norte, Nordeste, Sudeste, Sul e Centro-Oeste
+State.ListByRegion("S");  // Paraná, Rio Grande do Sul e Santa Catarina
 ```
 
 ---
@@ -275,6 +314,7 @@ using BrazilianUtils;
 
 AreaCode.GetInfo(11).Value.StateName;  // "São Paulo"
 AreaCode.ListByState("SP");            // [11; 12; 13; 14; 15; 16; 17; 18; 19]
+AreaCode.GetByMunicipalityCode("3550308");  // Some 11
 ```
 
 ---
@@ -702,6 +742,12 @@ VoterId.generate("RJ");  // Some "987654320352" (Rio de Janeiro)
 VoterId.generate("ZZ");  // Some "112233440028" (Estrangeiros)
 ```
 
+#### Consultar
+
+```csharp
+VoterId.GetInfo("1023 8501 06 71").Value.StateCode;  // Some "PR"
+```
+
 ---
 
 ### Processo Jurídico
@@ -748,6 +794,15 @@ LegalProcess.generate(Some 2024, Some 5);  // Some "12345678720245050000"
 LegalProcess.generate(None, None);          // ID de processo jurídico válido aleatório
 ```
 
+#### Consultar
+
+A unidade de origem (`OOOO`) é devolvida sem conferir se existe.
+
+```csharp
+LegalProcess.getInfo("0002080-25.2012.5.15.0049").Value.Segment;  // "labor"
+LegalProcess.getInfo("0002080-25.2012.5.15.0049").Value.Year;     // 2012
+```
+
 ---
 
 ### Chave de Acesso da NF-e
@@ -773,6 +828,33 @@ NfeKey.Format("35240912345678000199570010000000011111111114");
 
 ```csharp
 NfeKey.GetInfo("35240912345678000199570010000000011111111114").Value.StateCode;  // "SP"
+```
+
+---
+
+### Chave de Acesso da NFS-e
+
+Valida e lê a chave de acesso de 50 posições da NFS-e de padrão nacional.
+
+#### Validar
+
+```csharp
+using BrazilianUtils;
+
+NfseKey.IsValid("35503082258716523000119000000000001226011357924683");  // true
+```
+
+#### Consultar
+
+```csharp
+NfseKey.GetInfo("35503082258716523000119000000000001226011357924683").Value.TaxId;      // "58716523000119"
+NfseKey.GetInfo("35503082258716523000119000000000001226011357924683").Value.StateCode;  // "SP"
+```
+
+#### Remover Formatação
+
+```csharp
+NfseKey.Parse("NFS35503082258716523000119000000000001226011357924683");  // "35503082258716523000119000000000001226011357924683"
 ```
 
 ---
@@ -819,6 +901,38 @@ Passport.Generate();  // "IH753095"
 
 ---
 
+### SUFRAMA
+
+Valida a inscrição na SUFRAMA (Superintendência da Zona Franca de Manaus), de 9 dígitos.
+
+#### Validar
+
+```csharp
+using BrazilianUtils;
+
+Suframa.IsValid("12.3456.789");  // true
+```
+
+#### Formatar
+
+```csharp
+Suframa.Format("123456789", None);  // "12.3456.789"
+```
+
+#### Remover Formatação
+
+```csharp
+Suframa.Parse("12.3456.789");  // "123456789"
+```
+
+#### Gerar
+
+```csharp
+Suframa.Generate();  // "123456789"
+```
+
+---
+
 ### Registro Profissional
 
 Verifica apenas a estrutura de um registro/inscrição profissional (OAB, CRM, CRO, CRP ou CRC) — quantidade de dígitos e UF —, nunca um dígito verificador.
@@ -850,6 +964,34 @@ Cns.IsValid("123456789010000");  // true
 
 ```csharp
 Cns.Format("123456789010001");  // "123 4567 8901 0001"
+```
+
+---
+
+### CID-10
+
+Consulta a CID-10 (Classificação Internacional de Doenças) na tabela em português do DATASUS: categorias (`A00`) e subcategorias (`A00.0`).
+
+#### Consultar
+
+```csharp
+using BrazilianUtils;
+
+Cid10.IsValid("A00.0");  // true
+Cid10.IsValid("A00.5");  // false
+Cid10.Get("F32.2");      // Some { Code = "F322"; Description = "Episódio depressivo grave sem sintomas psicóticos" }
+```
+
+#### Formatar
+
+```csharp
+Cid10.Format("f322");  // "F32.2"
+```
+
+#### Remover Formatação
+
+```csharp
+Cid10.Parse("A00.0");  // "A000"
 ```
 
 ---
@@ -904,6 +1046,64 @@ LicensePlate.generate(Some "LLLNNNN");      // Some "ABC1234" (Formato antigo)
 
 ---
 
+### GTIN (Código de Barras)
+
+Valida um GTIN (EAN/UPC) de 8, 12, 13 ou 14 dígitos pelo dígito verificador e lê o prefixo GS1. O prefixo diz qual organização GS1 licenciou o número, não o país de origem do produto.
+
+#### Validar
+
+```csharp
+using BrazilianUtils;
+
+Gtin.IsValid("7891000315507", None);        // true
+Gtin.IsValid("7891000315507", Some [ 8 ]);  // false (só GTIN-8)
+```
+
+#### Consultar
+
+```csharp
+Gtin.GetInfo("7891000315507").Value.Type;         // "GTIN-13"
+Gtin.GetInfo("7891000315507").Value.Prefix;       // "789"
+Gtin.GetInfo("7891000315507").Value.IsBrazilian;  // true
+```
+
+---
+
+### ISBN
+
+Valida um ISBN-13 e separa seus elementos (país, editora, publicação) pelas faixas da Agência Internacional do ISBN.
+
+#### Validar
+
+```csharp
+using BrazilianUtils;
+
+Isbn.IsValid("978-85-333-0227-3");  // true
+Isbn.IsValid("978-85-333-0227-4");  // false
+```
+
+#### Consultar
+
+```csharp
+Isbn.GetInfo("9788533302273").Value.RegistrationGroup;  // "85"
+Isbn.GetInfo("9788533302273").Value.Registrant;         // "333"
+Isbn.GetInfo("9788533302273").Value.IsBrazilian;        // true
+```
+
+#### Formatar
+
+```csharp
+Isbn.Format("9788533302273");  // "978-85-333-0227-3"
+```
+
+#### Remover Formatação
+
+```csharp
+Isbn.Parse("978-85-333-0227-3");  // "9788533302273"
+```
+
+---
+
 ### CBO
 
 Consulta a tabela oficial CBO 2002 (Classificação Brasileira de Ocupações) por código de 6 dígitos.
@@ -915,6 +1115,15 @@ using BrazilianUtils;
 
 Cbo.IsValid("010105");  // true
 Cbo.Get("010105");      // Some { Code = "010105"; Description = "Oficial general da aeronáutica" }
+```
+
+#### Formatar
+
+O segundo parâmetro (`pad`) preenche com zeros à esquerda.
+
+```csharp
+Cbo.Format("212405", None);    // "2124-05"
+Cbo.Format(10205, Some true);  // "0102-05"
 ```
 
 ---
@@ -973,6 +1182,15 @@ Cfop.IsValid("1101");  // true
 Cfop.Get("1101");      // Some { Code = "1101"; Description = "Compra para industrialização ou produção rural" }
 ```
 
+#### Formatar
+
+O segundo parâmetro (`pad`) preenche com zeros à esquerda.
+
+```csharp
+Cfop.Format("5102", None);    // "5.102"
+Cfop.Format(102, Some true);  // "0.102"
+```
+
 ---
 
 ### CST
@@ -1002,6 +1220,94 @@ using BrazilianUtils;
 
 Csosn.IsValid("101");  // true
 Csosn.IsValid("999");  // false
+```
+
+---
+
+### Classificação Tributária do IBS e da CBS
+
+Consulta o CST (3 dígitos) e o cClassTrib (6 dígitos) do IBS e da CBS, os tributos da reforma tributária, na tabela publicada no Portal Nacional da NF-e.
+
+#### Consultar
+
+```csharp
+using BrazilianUtils;
+
+CstIbsCbs.IsValid("410");                 // true
+CstIbsCbs.Get("410");                     // Some { Code = "410"; Description = "Imunidade e não incidência" }
+ClassTrib.IsValid("200001", None);        // true
+ClassTrib.IsValid("200001", Some "000");  // false (o cClassTrib não pertence ao CST informado)
+ClassTrib.Get("000002").Value.Name;       // "Exploração de via"
+```
+
+---
+
+### CEST
+
+Consulta a tabela CEST (Código Especificador da Substituição Tributária) do Convênio ICMS 142/18.
+
+#### Consultar
+
+```csharp
+using BrazilianUtils;
+
+Cest.IsValid("01.001.00");  // true
+Cest.Get("05.001.00");      // Some { Code = "0500100"; Description = "Cimento"; Segment = "Cimentos" }
+```
+
+#### Formatar
+
+```csharp
+Cest.Format("0100100", None);  // "01.001.00"
+```
+
+#### Remover Formatação
+
+```csharp
+Cest.Parse("01.001.00");  // "0100100"
+```
+
+---
+
+### NBS
+
+Consulta a tabela oficial NBS 2.0 (Nomenclatura Brasileira de Serviços, Intangíveis e outras Operações que Produzam Variações no Patrimônio).
+
+#### Consultar
+
+```csharp
+using BrazilianUtils;
+
+Nbs.IsValid("1.0101.11.00");  // true
+Nbs.Get("1.0101.11.00");      // Some { Code = "101011100"; Description = "Serviços de construção de edificações residenciais de um e dois pavimentos" }
+```
+
+#### Formatar
+
+```csharp
+Nbs.Format("101011100", None);  // "1.0101.11.00"
+```
+
+#### Remover Formatação
+
+```csharp
+Nbs.Parse("1.0101.11.00");  // "101011100"
+```
+
+---
+
+### Lista de Serviços (LC 116)
+
+Consulta os subitens em vigor da lista de serviços anexa à Lei Complementar 116/2003 (ISS e NFS-e).
+
+#### Consultar
+
+```csharp
+using BrazilianUtils;
+
+ServiceItem.IsValid("1.01");  // true
+ServiceItem.IsValid("3.01");  // false (subitem vetado)
+ServiceItem.Get("01.01");     // Some { Code = "1.01"; Description = "Análise e desenvolvimento de sistemas." }
 ```
 
 ---
@@ -1131,6 +1437,35 @@ Text.RemoveAccents("Açaí");       // "Acai"
 ## Contribuindo
 
 Contribuições são bem-vindas! Sinta-se à vontade para enviar um Pull Request. Para mudanças significativas, por favor abra uma issue primeiro para discutir o que você gostaria de alterar.
+
+### Tabelas oficiais
+
+O projeto `BrazilianUtils.DataGenerator` gera os arquivos de `BrazilianUtils/Data` a partir da fonte oficial. Ele não faz parte do pacote. Não edite à mão um arquivo gerado.
+
+```bash
+dotnet run --project BrazilianUtils.DataGenerator          # todas as tabelas
+dotnet run --project BrazilianUtils.DataGenerator -- bank  # só as citadas
+```
+
+| Nome | Arquivo | Fonte |
+|---|---|---|
+| `area-code` | `municipality-area-codes.json` | Anatel, [Códigos Nacionais](https://informacoes.anatel.gov.br/paineis/areas-tarifarias/codigos-nacionais) |
+| `bank` | `banks.json` | Banco Central, [participantes do STR](https://www.bcb.gov.br/content/estabilidadefinanceira/str1/ParticipantesSTR.csv) |
+| `cbo` | `cbo.json` | Ministério do Trabalho e Emprego, [Estrutura CBO](https://cbo.mte.gov.br/cbosite/pages/downloads.jsf) |
+| `cest` | `cest.json` | CONFAZ, [Convênio ICMS 142/18](https://www.confaz.fazenda.gov.br/legislacao/convenios/2018/CV142_18) |
+| `cid10` | `cid10.json` | DATASUS, [CID-10 V2008](http://www2.datasus.gov.br/cid10/V2008/descrcsv.htm) |
+| `class-trib` | `class-trib.json`, `cst-ibs-cbs.json` | [Portal Nacional da NF-e](https://www.nfe.fazenda.gov.br/portal/listaConteudo.aspx?tipoConteudo=/NJarYc9nus=) |
+| `isbn` | `isbn-ranges.json` | Agência Internacional do ISBN, [Range Message](https://www.isbn-international.org/range_file_generation) |
+| `nbs` | `nbs.json` | MDIC, [NBS 2.0](https://www.gov.br/mdic/pt-br/images/REPOSITORIO/scs/decos/NBS/NBSa_2-0.csv) |
+| `ncm` | `ncm.json` | [Portal Único Siscomex](https://portalunico.siscomex.gov.br/classif/api/publico/nomenclatura/download/json?perfil=PUBLICO) |
+| `service-item` | `service-items.json` | [NFS-e](https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual), Anexo B |
+
+- O gerador confere o formato e a quantidade de itens da fonte e falha sem gravar quando algo não bate. Se os dados não mudaram, o arquivo não muda.
+- `cbo` e `ncm` só acrescentam códigos: um código que saiu da fonte continua aceito.
+- O site da CBO exige um reCAPTCHA, então a fonte fica em `BrazilianUtils.DataGenerator/Sources`. Para atualizar, baixe o "Estrutura CBO (CSV)", revise, troque o arquivo e o SHA-256 em `BrazilianUtils.DataGenerator/Cbo.fs`.
+- O DATASUS só atende por HTTP, então o arquivo da CID-10 precisa ter o SHA-256 revisado que está em `BrazilianUtils.DataGenerator/Cid10.fs`. Os códigos `U07` são mantidos ali, à mão, pela tabela `CID10.DBF` do SIM.
+- As faixas de CEP de cada estado (Correios), as capitais e as regiões (IBGE) são mantidas à mão em `Cep.fs` e `State.fs`.
+- Os códigos aposentados de natureza jurídica são mantidos à mão em `LegalNature.fs`, pelas [correspondências da CONCLA](https://concla.ibge.gov.br/classificacoes/correspondencias/natureza-juridica.html).
 
 ## Licença
 
