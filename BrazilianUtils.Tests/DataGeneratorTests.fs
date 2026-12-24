@@ -155,6 +155,7 @@ let shouldReadFileInsideZip () =
     Assert.Equal("conteúdo", lerUtf8 (lerArquivoDoZip "a.csv" (memoria.ToArray())))
     deveFalhar (fun () -> lerArquivoDoZip "b.csv" (memoria.ToArray()))
 
+[<Fact>]
 let shouldKeepLastRowOfRepeatedCode () =
     let itens = (tabela [ "1", "primeira"; "2", "b"; "1", "última" ]).Itens
     Assert.Equal<string list>([ "2|b"; "1|última" ], emTexto (manterUltimo itens))
