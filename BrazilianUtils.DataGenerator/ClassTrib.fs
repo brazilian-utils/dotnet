@@ -3,7 +3,9 @@ module BrazilianUtils.DataGenerator.ClassTrib
 
 open System
 open System.Globalization
+open System.IO
 open System.Net
+open System.Security.Cryptography.X509Certificates
 open System.Text.RegularExpressions
 open Common
 
@@ -14,6 +16,16 @@ let private listagem = portal + "listaConteudo.aspx?tipoConteudo=/NJarYc9nus="
 
 /// Sem este cookie o portal responde com um redirecionamento.
 let private cabecalhos = [ "Cookie", "AspxAutoDetectCookieSupport=1" ]
+
+/// O certificado do portal é emitido sob a raiz "ISRG Root YR", que os sistemas
+/// ainda não trazem, e o portal não envia a cópia assinada pela "ISRG Root X1",
+/// que eles já aceitam. A cópia só completa a cadeia: a raiz continua tendo que
+/// ser uma das confiáveis do sistema.
+/// https://letsencrypt.org/certificates/
+let private certificados =
+    lazy ([ new X509Certificate2(Path.Combine(AppContext.BaseDirectory, "Sources", "isrg-root-yr-by-x1.pem")) ])
+
+let private baixarDoPortal (url: string) : byte[] = baixarComCertificados certificados.Value cabecalhos url
 
 /// Endereço e título da versão mais recente da tabela.
 let lerVersaoMaisRecente (html: string) : string * string =
@@ -104,5 +116,5 @@ let montar (hoje: DateOnly) (endereco: string, titulo: string) (xlsx: byte[]) : 
     [ tabela "cst-ibs-cbs.json" 15 csts; tabela "class-trib.json" 150 classificacoes ]
 
 let gerar () : Tabela list =
-    let versao = baixarCom cabecalhos listagem |> lerUtf8 |> lerVersaoMaisRecente
-    baixarCom cabecalhos (fst versao) |> montar (DateOnly.FromDateTime DateTime.UtcNow) versao
+    let versao = baixarDoPortal listagem |> lerUtf8 |> lerVersaoMaisRecente
+    baixarDoPortal (fst versao) |> montar (DateOnly.FromDateTime DateTime.UtcNow) versao

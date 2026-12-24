@@ -23,6 +23,7 @@
 
   <ItemGroup>
     <Content Include="Sources\cbo2002-ocupacao.csv" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Sources\isrg-root-yr-by-x1.pem" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>
