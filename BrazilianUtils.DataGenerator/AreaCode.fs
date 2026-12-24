@@ -7,13 +7,13 @@ open System.Text.RegularExpressions
 open Common
 
 let private url = "https://www.anatel.gov.br/dadosabertos/paineis_de_dados/areastarifarias/pgcn.zip"
-let private arquivo = "Codigos_Nacionais.csv"
+let private arquivo = "pgcn/Codigos_Nacionais.csv"
 
 let private cabecalhoEsperado =
     [ "CO_MUNICIPIO"; "SG_UF"; "NO_UF"; "NO_MUNICIPIO"; "CN"; "DT_INICIO_VIGENCIA"; "DT_FIM_VIGENCIA"
       "DE_ALTERACAO_REGULAMENTAR"; "VIGENTE" ]
 
-/// Lê `Codigos_Nacionais.csv`. Os DDDs anteriores de um município continuam no
+/// Lê `pgcn/Codigos_Nacionais.csv`. Os DDDs anteriores de um município continuam no
 /// arquivo com `VIGENTE` igual a "Não" e ficam de fora.
 let ler (csv: string) : JsonObject list =
     match lerCsv ';' csv with
