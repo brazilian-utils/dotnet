@@ -29,9 +29,17 @@
     <Compile Include="VoterIdTests.fs" />
     <Compile Include="BoletoTests.fs" />
     <Compile Include="CepTests.fs" />
+    <Compile Include="AreaCodeTests.fs" />
+    <Compile Include="MunicipalityTests.fs" />
+    <Compile Include="StateTests.fs" />
     <Compile Include="CnpjTests.fs" />
     <Compile Include="CpfTests.fs" />
     <Compile Include="HelpersTests.fs" />
+    <Compile Include="BankTests.fs" />
+    <Compile Include="CboTests.fs" />
+    <Compile Include="NcmTests.fs" />
+    <Compile Include="LegalNatureTests.fs" />
+    <Compile Include="DataGeneratorTests.fs" />
     <Compile Include="PhoneTests.fs" />
   </ItemGroup>
 
@@ -46,6 +54,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\BrazilianUtils\BrazilianUtils.fsproj" />
+    <ProjectReference Include="..\BrazilianUtils.DataGenerator\BrazilianUtils.DataGenerator.fsproj" />
   </ItemGroup>
 
 </Project>

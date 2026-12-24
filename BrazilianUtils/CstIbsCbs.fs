@@ -1,5 +1,6 @@
 module BrazilianUtils.CstIbsCbs
 
+open System.Text.Json
 open Helpers
 
 type CstIbsCbsInfo =
@@ -9,29 +10,16 @@ type CstIbsCbsInfo =
 let private tamanho = 3
 let private padrao = @"\A[0-9]{3}\z"
 
-/// CST do IBS e da CBS, da Tabela de Classificação Tributária do IBS e CBS
-/// publicada em 23/06/2026 (Informe Técnico 2025.002 v.1.60), no Portal
-/// Nacional da NF-e.
+/// CST do IBS e da CBS, da Tabela de Classificação Tributária do IBS e CBS do
+/// Portal Nacional da NF-e, carregados uma única vez a partir do recurso
+/// incorporado `cst-ibs-cbs.json`.
 let private tabela =
-    [ "000", "Tributação integral"
-      "010", "Tributação com alíquotas uniformes"
-      "011", "Tributação com alíquotas uniformes reduzidas"
-      "200", "Alíquota reduzida"
-      "220", "Alíquota fixa"
-      "221", "Alíquota fixa proporcional"
-      "222", "Redução de base de cálculo"
-      "400", "Isenção"
-      "410", "Imunidade e não incidência"
-      "510", "Diferimento"
-      "515", "Diferimento com redução de alíquota"
-      "550", "Suspensão"
-      "620", "Tributação monofásica"
-      "800", "Transferência de crédito"
-      "810", "Ajuste de IBS na ZFM"
-      "811", "Ajustes"
-      "820", "Tributação em documento específico"
-      "830", "Exclusão de base de cálculo" ]
-    |> Map.ofList
+    lazy (
+        use documento = JsonDocument.Parse(lerRecursoEmbutido "cst-ibs-cbs.json")
+        documento.RootElement.GetProperty("data").EnumerateArray()
+        |> Seq.map (fun item -> item.GetProperty("code").GetString(), item.GetProperty("description").GetString())
+        |> Map.ofSeq
+    )
 
 /// Consulta um CST do IBS e da CBS (3 dígitos) na tabela oficial.
 ///
@@ -40,7 +28,7 @@ let private tabela =
 let Get (value: obj) : CstIbsCbsInfo option =
     lerCodigoParaConsulta tamanho padrao value
     |> Option.bind (fun codigo ->
-        tabela
+        tabela.Value
         |> Map.tryFind codigo
         |> Option.map (fun descricao -> { Code = codigo; Description = descricao }))
 

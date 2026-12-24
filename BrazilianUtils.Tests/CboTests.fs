@@ -40,3 +40,15 @@ let shouldFormatWithPad (value: obj) (esperado: string) =
 [<InlineData("10205", "1020-5")>]
 let shouldFormatWithoutPad (value: obj) (esperado: string) =
     Assert.Equal(esperado, Cbo.Format value (Some false))
+
+[<Theory>]
+[<InlineData("212405", "Analista de desenvolvimento de sistemas")>]
+[<InlineData("142135", "Oficial de proteção de dados pessoais (dpo)")>]
+[<InlineData("322705", "Técnico em acupuntura")>]
+let shouldGetCbo (code: string) (description: string) =
+    let esperado : Cbo.CboInfo option = Some { Code = code; Description = description }
+    Assert.Equal(esperado, Cbo.Get code)
+
+// Um código que saiu da tabela atual continua aceito.
+[<Fact>]
+let shouldKeepFormerCbo () = Assert.True(Cbo.IsValid "225142")
