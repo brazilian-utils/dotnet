@@ -14,11 +14,15 @@
         <Compile Include="Cbo.fs" />
         <Compile Include="Cnae.fs" />
         <Compile Include="Ncm.fs" />
-        <Compile Include="Municipality.fs" />
         <Compile Include="Bank.fs" />
         <Compile Include="BankAccount.fs" />
         <Compile Include="Cfop.fs" />
         <Compile Include="Cst.fs" />
+        <Compile Include="CstIbsCbs.fs" />
+        <Compile Include="ClassTrib.fs" />
+        <Compile Include="Cest.fs" />
+        <Compile Include="Nbs.fs" />
+        <Compile Include="ServiceItem.fs" />
         <Compile Include="Iban.fs" />
         <Compile Include="Certidao.fs" />
         <Compile Include="Passport.fs" />
@@ -33,7 +37,6 @@
         <Compile Include="Cpf.fs" />
         <Compile Include="Cnpj.fs" />
         <Compile Include="Phone.fs" />
-        <Compile Include="Cep.fs" />
         <Compile Include="Email.fs" />
         <Compile Include="LegalNature.fs" />
         <Compile Include="Text.fs" />
@@ -42,13 +45,16 @@
         <Compile Include="Isbn.fs" />
         <Compile Include="CreditCard.fs" />
         <Compile Include="Vin.fs" />
+        <Compile Include="Cid10.fs" />
         <Compile Include="RegistroProfissional.fs" />
         <Compile Include="Caepf.fs" />
         <Compile Include="Cno.fs" />
         <Compile Include="Cei.fs" />
         <Compile Include="Cns.fs" />
-        <Compile Include="State.fs" />
         <Compile Include="AreaCode.fs" />
+        <Compile Include="Municipality.fs" />
+        <Compile Include="State.fs" />
+        <Compile Include="Cep.fs" />
         <Compile Include="Csosn.fs" />
         <Compile Include="Date.fs" />
         <Compile Include="NfeKey.fs" />
@@ -57,11 +63,17 @@
     </ItemGroup>
 
     <ItemGroup>
+        <EmbeddedResource Include="Data\banks.json">
+            <LogicalName>banks.json</LogicalName>
+        </EmbeddedResource>
         <EmbeddedResource Include="Data\cbo.json">
             <LogicalName>cbo.json</LogicalName>
         </EmbeddedResource>
         <EmbeddedResource Include="Data\cnae.json">
             <LogicalName>cnae.json</LogicalName>
+        </EmbeddedResource>
+        <EmbeddedResource Include="Data\cid10.json">
+            <LogicalName>cid10.json</LogicalName>
         </EmbeddedResource>
         <EmbeddedResource Include="Data\ncm.json">
             <LogicalName>ncm.json</LogicalName>
@@ -72,8 +84,26 @@
         <EmbeddedResource Include="Data\municipalities.json">
             <LogicalName>municipalities.json</LogicalName>
         </EmbeddedResource>
+        <EmbeddedResource Include="Data\municipality-area-codes.json">
+            <LogicalName>municipality-area-codes.json</LogicalName>
+        </EmbeddedResource>
         <EmbeddedResource Include="Data\cfop.json">
             <LogicalName>cfop.json</LogicalName>
+        </EmbeddedResource>
+        <EmbeddedResource Include="Data\cest.json">
+            <LogicalName>cest.json</LogicalName>
+        </EmbeddedResource>
+        <EmbeddedResource Include="Data\cst-ibs-cbs.json">
+            <LogicalName>cst-ibs-cbs.json</LogicalName>
+        </EmbeddedResource>
+        <EmbeddedResource Include="Data\nbs.json">
+            <LogicalName>nbs.json</LogicalName>
+        </EmbeddedResource>
+        <EmbeddedResource Include="Data\service-items.json">
+            <LogicalName>service-items.json</LogicalName>
+        </EmbeddedResource>
+        <EmbeddedResource Include="Data\class-trib.json">
+            <LogicalName>class-trib.json</LogicalName>
         </EmbeddedResource>
     </ItemGroup>
 

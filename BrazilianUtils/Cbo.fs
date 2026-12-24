@@ -70,3 +70,12 @@ let Parse (value: obj) : string =
         | _ -> ""
     let apenasDigitos = OnlyNumbers texto
     if apenasDigitos.Length > tamanho then apenasDigitos.Substring(0, tamanho) else apenasDigitos
+
+/// Formata um código CBO no padrão `NNNN-NN`, aplicando a máscara até onde os
+/// dígitos alcançarem. Não valida o código (use `IsValid`). `pad` preenche com
+/// zeros à esquerda até 6 dígitos.
+///
+/// Examples:
+///     Format "212405" None = "2124-05"
+///     Format 10205 (Some true) = "0102-05"
+let Format (value: obj) (pad: bool option) : string = formatarCodigo "0000-00" pad value
