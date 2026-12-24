@@ -265,7 +265,7 @@ let registry: IDictionary<string, JsonNode[] -> obj> =
 
         "creditCard.isValid", fun a -> box (CreditCard.IsValid (valor 0 a))
 
-        "csosn.isValid", fun a -> box (Csosn.IsValid (str 0 a))
+        "csosn.isValid", fun a -> box (Csosn.IsValid (valor 0 a))
 
         "cst.isValid", fun a -> box (Cst.IsValid (valor 0 a) (texto "tax" 1 a))
 
@@ -349,13 +349,13 @@ let registry: IDictionary<string, JsonNode[] -> obj> =
         "legalNature.format",
             fun a ->
                 if a.Length < 2 then
-                    box (LegalNature.Format (str 0 a))
+                    box (LegalNature.Format (valor 0 a))
                 else
                     box (LegalNature.FormatWithOptions (valor 0 a) (logico "pad" 1 a))
         "legalNature.generate", fun _ -> box (LegalNature.Generate ())
-        "legalNature.get", fun a -> box (LegalNature.Get (str 0 a))
-        "legalNature.isValid", fun a -> box (LegalNature.IsValid (str 0 a))
-        "legalNature.parse", fun a -> box (LegalNature.Parse (str 0 a))
+        "legalNature.get", fun a -> box (LegalNature.Get (valor 0 a))
+        "legalNature.isValid", fun a -> box (LegalNature.IsValid (valor 0 a))
+        "legalNature.parse", fun a -> box (LegalNature.Parse (valor 0 a))
         "legalNature.getDescription", fun a -> box (LegalNature.GetDescription (str 0 a))
         "legalNature.list", fun a -> box (LegalNature.List(logico "includeLegacy" 0 a))
         "legalNature.listByCategory", fun a -> box (LegalNature.ListByCategory (valor 0 a) (logico "includeLegacy" 1 a))
@@ -409,12 +409,12 @@ let registry: IDictionary<string, JsonNode[] -> obj> =
         "nfeKey.format",
             fun a ->
                 if a.Length < 2 then
-                    box (NfeKey.Format (str 0 a))
+                    box (NfeKey.Format (valor 0 a))
                 else
-                    box (NfeKey.FormatWithOptions (str 0 a) (logico "pad" 1 a))
+                    box (NfeKey.FormatWithOptions (valor 0 a) (logico "pad" 1 a))
         "nfeKey.getInfo", fun a -> box (NfeKey.GetInfo (str 0 a))
         "nfeKey.isValid", fun a -> box (NfeKey.IsValid (str 0 a))
-        "nfeKey.parse", fun a -> box (NfeKey.Parse (str 0 a))
+        "nfeKey.parse", fun a -> box (NfeKey.Parse (valor 0 a))
 
         "nfseKey.getInfo", fun a -> box (NfseKey.GetInfo (str 0 a))
         "nfseKey.isValid", fun a -> box (NfseKey.IsValid (str 0 a))
@@ -635,6 +635,11 @@ let rec toJson (o: obj) : JsonNode =
     | :? float32 -> JsonNode.Parse(Convert.ToString(o, CultureInfo.InvariantCulture))
     | :? DateTime as d -> JsonValue.Create(d.ToString("o"))
     | :? DateOnly as d -> JsonValue.Create(d.ToString("yyyy-MM-dd"))
+    | :? Map<string, string> as m ->
+        let obj = JsonObject()
+        for kv in m do
+            obj.[kv.Key] <- JsonValue.Create kv.Value
+        obj
     | :? IDictionary as d ->
         let obj = JsonObject()
         for k in d.Keys do

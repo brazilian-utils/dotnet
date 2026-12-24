@@ -1,7 +1,7 @@
 module BrazilianUtils.LegalNature
 
 open System
-open System.Text
+open System.Text.RegularExpressions
 open Helpers
 
 type LegalNatureCategory =
@@ -128,13 +128,13 @@ let private emVigor =
           Legacy = false
           CurrentCode = None })
 
-// Códigos aposentados por revisões anteriores (best-effort, ver
-// contract-data/README.md).
+// Códigos aposentados por revisões anteriores e o código a que cada um
+// corresponde hoje, pelas planilhas de correspondência da CONCLA.
 let private aposentados =
     [ "2076", "Sociedade Empresária em Nome Coletivo", Some "2070"
       "2208", "Entidade Binacional Itaipu", Some "2275"
-      "2100", "Sociedade Mercantil de Capital e Indústria", None
-      "3042", "Organização Social", Some "3301"
+      "2100", "Sociedade Mercantil de Capital e Indústria (extinta pelo NCC/2002)", None
+      "3042", "Organização Social", Some "3069"
       "3050", "Organização da Sociedade Civil de Interesse Público (Oscip)", None
       "3093", "Unidade Executora (Programa Dinheiro Direto na Escola)", Some "3999"
       "3123", "Partido Político", None
@@ -148,15 +148,6 @@ let private aposentados =
 
 let private todos = emVigor @ aposentados
 
-/// Extrai apenas os dígitos de um código de natureza jurídica, tolerando
-/// hífen, ponto e espaço, e limita a 4 dígitos.
-let private normalizarCodigo (value: string) : string =
-    if isNull value then
-        ""
-    else
-        let apenasDigitos = value |> Seq.filter Char.IsDigit |> Seq.toArray |> String
-        if apenasDigitos.Length > 4 then apenasDigitos.Substring(0, 4) else apenasDigitos
-
 /// Formata um código de natureza jurídica no padrão `000-0`, aplicando a máscara até onde os
 /// dígitos alcançarem. Aceita texto ou número inteiro e não valida (use
 /// `IsValid`). `pad` preenche com zeros à esquerda.
@@ -166,50 +157,42 @@ let private normalizarCodigo (value: string) : string =
 let FormatWithOptions (value: obj) (pad: bool option) : string = formatarCodigo "000-0" pad value
 
 /// Formata um código de natureza jurídica no padrão `NNN-N`, aplicando a
-/// máscara até onde os dígitos alcançarem.
+/// máscara até onde os dígitos alcançarem. Não valida o código (use `IsValid`).
 ///
 /// Examples:
 ///     Format "2062" = "206-2"
-let Format (value: string) : string =
-    let apenasDigitos = value |> Seq.filter Char.IsDigit |> Seq.toArray |> String
-    let sb = StringBuilder(apenasDigitos)
-    if sb.Length > 3 then sb.Insert(3, "-") |> ignore
-    sb.ToString()
+let Format (value: obj) : string = FormatWithOptions value None
 
 /// Remove a formatação e mantém apenas dígitos, limitado a 4 dígitos.
-let Parse (value: string) : string = normalizarCodigo value
+let Parse (value: obj) : string = digitosDoCodigo 4 value
 
 /// Consulta um código de natureza jurídica na tabela CONCLA Natureza
-/// Jurídica 2021; devolve None para um código desconhecido.
-let Get (value: string) : LegalNatureInfo option =
-    let codigo = normalizarCodigo value
-    if codigo.Length <> 4 then None
-    else todos |> List.tryFind (fun n -> n.Code = codigo)
+/// Jurídica 2021; devolve None para um código desconhecido. Só o dígito
+/// verificador pode vir separado: `206-2`.
+let Get (value: obj) : LegalNatureInfo option =
+    let texto = (lerCodigo value).Trim()
+    if Regex.IsMatch(texto, @"\A[0-9]{3}[\s.\-/]*[0-9]\z") then
+        let codigo = apenasDigitos texto
+        todos |> List.tryFind (fun n -> n.Code = codigo)
+    else
+        None
 
 /// Descrição de um código de natureza jurídica.
-let GetDescription (code: string) : string option =
+let GetDescription (code: obj) : string option =
     Get code |> Option.map (fun n -> n.Description)
 
 /// Verifica se um código de natureza jurídica existe na tabela (em vigor ou
 /// aposentado).
-let IsValid (code: string) : bool = Get code |> Option.isSome
+let IsValid (code: obj) : bool = Get code |> Option.isSome
 
 /// Retorna toda a natureza jurídica de uma categoria CONCLA (o primeiro
 /// dígito do código), ordenada pelo código.
 let ListByCategory (category: obj) (incluirAposentados: bool option) : LegalNatureInfo list =
-    let codigoCategoria =
-        match category with
-        | :? string as s -> s.Trim()
-        | :? int as i -> string i
-        | _ -> ""
-    if codigoCategoria.Length <> 1 || not (Char.IsDigit codigoCategoria.[0]) then
-        []
-    else
-        let incluir = defaultArg incluirAposentados false
-        let base' = if incluir then todos else emVigor
-        base'
-        |> List.filter (fun n -> n.Code.StartsWith(codigoCategoria))
-        |> List.sortBy (fun n -> n.Code)
+    let codigoCategoria = lerCodigo category
+    let tabela = if defaultArg incluirAposentados false then todos else emVigor
+    tabela
+    |> List.filter (fun n -> n.Category.Code = codigoCategoria)
+    |> List.sortBy (fun n -> n.Code)
 
 /// Gera um código de natureza jurídica aleatório, sorteado apenas entre os
 /// 92 códigos em vigor.

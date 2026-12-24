@@ -42,6 +42,7 @@ PM> Install-Package BrazilianUtils
 - [RENAVAM](#renavam)
 - [CNO](#cno)
 - [CEI](#cei)
+- [State Registration (IE)](#state-registration-ie)
 - [Voter ID](#voter-id)
 - [Legal Process](#legal-process)
 - [NF-e Access Key](#nf-e-access-key)
@@ -723,6 +724,22 @@ Cei.IsValid("277297118187");  // true
 
 ```csharp
 Cei.Format("277297118187");  // "27.729.71181/87"
+```
+
+---
+
+### State Registration (IE)
+
+The state registration (Inscrição Estadual, IE) identifies an ICMS taxpayer. Each state has its own rule for the prefix and the check digits.
+
+#### Validate
+
+```csharp
+using BrazilianUtils;
+
+Ie.IsValid("110.042.490.114", "SP");  // true
+Ie.IsValid("110.042.490.113", "SP");  // false (wrong check digit)
+Ie.IsValid("110.042.490.114", "RJ");  // false (the rule is the one of the given state)
 ```
 
 ---
