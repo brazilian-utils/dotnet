@@ -3,6 +3,7 @@ module BrazilianUtils.DataGenerator.Common
 
 open System
 open System.IO
+open System.IO.Compression
 open System.Net.Http
 open System.Text
 open System.Text.Encodings.Web
@@ -59,6 +60,17 @@ let lerUtf8 (conteudo: byte[]) : string = (Encoding.UTF8.GetString conteudo).Tri
 
 /// Decodifica um texto em ISO-8859-1.
 let lerLatin1 (conteudo: byte[]) : string = Encoding.Latin1.GetString conteudo
+
+/// Conteúdo de um arquivo de dentro de um zip.
+let lerArquivoDoZip (nome: string) (zip: byte[]) : byte[] =
+    use arquivo = new ZipArchive(new MemoryStream(zip), ZipArchiveMode.Read)
+    match arquivo.GetEntry nome with
+    | null -> failwithf "O zip não tem o arquivo %s" nome
+    | entrada ->
+        use origem = entrada.Open()
+        use destino = new MemoryStream()
+        origem.CopyTo destino
+        destino.ToArray()
 
 let normalizarEspacos (texto: string) : string = Regex.Replace(texto, @"\s+", " ").Trim()
 

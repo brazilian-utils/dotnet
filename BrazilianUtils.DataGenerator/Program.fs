@@ -8,7 +8,8 @@ open System
 open Common
 
 let private geradores : (string * (unit -> Tabela list)) list =
-    [ "bank", (fun () -> [ Bank.gerar () ])
+    [ "area-code", (fun () -> [ AreaCode.gerar () ])
+      "bank", (fun () -> [ Bank.gerar () ])
       "cbo", (fun () -> [ Cbo.gerar () ])
       "ncm", (fun () -> [ Ncm.gerar () ]) ]
 
