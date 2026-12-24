@@ -19,7 +19,7 @@ type Tabela =
       /// Menor número de itens de uma tabela completa. Abaixo disso, o formato
       /// da fonte provavelmente mudou.
       Minimo: int
-      /// Propriedades gravadas antes de `data`, além das comuns a toda tabela.
+      /// Propriedades do arquivo além das comuns a toda tabela.
       Extras: (string * JsonNode) list
       Itens: JsonObject list }
 
@@ -111,7 +111,8 @@ let criarItem (campos: (string * string) list) : JsonObject =
         item.Add(nome, JsonValue.Create valor)
     item
 
-let obterCodigo (item: JsonObject) : string = item.["code"].GetValue<string>()
+/// O código de um item é a primeira propriedade dele.
+let obterCodigo (item: JsonObject) : string = (Seq.head item).Value.GetValue<string>()
 
 /// Pasta das tabelas, a partir da raiz do repositório.
 let pastaDeDados : Lazy<string> =
@@ -166,9 +167,9 @@ let serializar (data: DateOnly) (tabela: Tabela) : string =
     raiz.Add("fetchedAt", JsonValue.Create(data.ToString("yyyy-MM-dd")))
     raiz.Add("coverage", JsonValue.Create "full")
     raiz.Add("note", JsonValue.Create tabela.Nota)
-    raiz.Add("count", JsonValue.Create tabela.Itens.Length)
     for nome, valor in tabela.Extras do
         raiz.Add(nome, valor.DeepClone())
+    raiz.Add("count", JsonValue.Create tabela.Itens.Length)
     let itens =
         tabela.Itens
         |> List.sortWith (fun a b -> String.CompareOrdinal(obterCodigo a, obterCodigo b))
