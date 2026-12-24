@@ -21,6 +21,22 @@ module CurrencyFormatTests =
         let actual = Format (box -123236.70M)
         Assert.Equal<string>("-123.236,70", actual)
 
+    // Um valor negativo que arredonda para zero não tem sinal.
+    [<Theory>]
+    [<InlineData("-0", "0,00")>]
+    [<InlineData("-0.001", "0,00")>]
+    [<InlineData("-0.004", "0,00")>]
+    [<InlineData("-0.006", "-0,01")>]
+    [<InlineData("-0.01", "-0,01")>]
+    let ``Format does not sign a negative value that rounds to zero`` (valor: string) (esperado: string) =
+        let invariante = System.Globalization.CultureInfo.InvariantCulture
+        Assert.Equal<string>(esperado, Format (box (Decimal.Parse(valor, invariante))))
+        Assert.Equal<string>(esperado, Format (box (Double.Parse(valor, invariante))))
+
+    [<Fact>]
+    let ``Format does not sign a negative zero string`` () =
+        Assert.Equal<string>("0,00", Format (box "-0,00"))
+
     [<Fact>]
     let ``Format when value is zero`` () =
         let actual = Format (box 0.00M)
