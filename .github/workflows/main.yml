@@ -11,10 +11,10 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v6
     
     - name: Setup .NET
-      uses: actions/setup-dotnet@v4
+      uses: actions/setup-dotnet@v5
       with:
         dotnet-version: 8.0.x
     
@@ -26,3 +26,9 @@ jobs:
     
     - name: Test
       run: dotnet test BrazilianUtils.Tests --no-build --verbosity normal
+
+    # Os pacotes 2.1.0 a 2.4.0 saíram sem a DLL (issue #12).
+    - name: Check package
+      run: |
+        dotnet build BrazilianUtils --configuration Release
+        unzip -l BrazilianUtils/bin/Release/BrazilianUtils.*.nupkg | grep 'lib/net8.0/BrazilianUtils.dll'
