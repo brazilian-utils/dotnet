@@ -11,7 +11,7 @@
       "id": "currency.convertToWords",
       "level": "core",
       "summary": "Formats an amount in Brazilian reais as its \"por extenso\" text, the style people use to write out an amount by hand on checks and contracts.",
-      "description": "Writes an amount in reais in Brazilian Portuguese words (\"por extenso\"), as on checks and contracts.\n\nFor example, `1523.45` becomes `\"mil quinhentos e vinte e três reais e quarenta e cinco centavos\"`.\n\n- The function truncates `value` (does not round it) to 2 decimal places.\n- Singular and plural agree (\"um real\", \"um centavo\", \"zero reais\"). Every other amount takes the plural (\"dois reais\", \"um milhão e um reais\").\n- The function adds the prefix \"menos\" to a negative amount, except when the amount truncates to nothing: `-0.001` is \"zero reais\".\n- The function takes no options. A round million, billion or trillion of reais takes \"de\" (\"um milhão de reais\"), and the centavos, when there are any, follow (\"um bilhão de reais e cinquenta centavos\").\n- Above about 90 trillion reais (`Number.MAX_SAFE_INTEGER / 100`) a number cannot hold cents, so the amount is read as whole reais. The cents are read off the decimal notation of the value, so floating point noise does not change them (`1.15` is \"um real e quinze centavos\").\n- Pending decision (findings §1b): the reference (JS) writes all lower case with no comma between groups. Several libraries capitalize the first word and some add commas.\n- For invalid input or an amount above 999 trillion reais, it returns an empty string.",
+      "description": "Writes an amount in reais in Brazilian Portuguese words (\"por extenso\"), as on checks and contracts.\n\nFor example, `1523.45` becomes `\"mil quinhentos e vinte e três reais e quarenta e cinco centavos\"`.\n\n- The function truncates `value` (does not round it) to 2 decimal places.\n- Singular and plural agree (\"um real\", \"um centavo\", \"zero reais\"). Every other amount takes the plural (\"dois reais\", \"um milhão e um reais\").\n- The function adds the prefix \"menos\" to a negative amount, except when the amount truncates to nothing: `-0.001` is \"zero reais\".\n- The function takes no options. A round million, billion or trillion of reais takes \"de\" (\"um milhão de reais\"), and the centavos, when there are any, follow (\"um bilhão de reais e cinquenta centavos\").\n- Above about 90 trillion reais (`Number.MAX_SAFE_INTEGER / 100`) a number cannot hold cents, so the amount is read as whole reais. The cents are read off the decimal notation of the value, so floating point noise does not change them (`1.15` is \"um real e quinze centavos\").\n- It writes all in lower case, with no comma between groups.\n- For invalid input or an amount above 999 trillion reais, it returns an empty string.",
       "params": [
         {
           "name": "value",
@@ -335,7 +335,7 @@
       "id": "currency.format",
       "level": "core",
       "summary": "Formats a value as a currency string in Brazilian real (BRL).",
-      "description": "Formats a number in the BRL pattern `1.234,56`.\n\n- A number keeps its sign and its decimals. `options.symbol` (default `false`) prefixes the result with `R$` (`-R$ 1,50` for a negative one). `options.precision` sets the decimal places (default 2, clamped to 0 to 20; a precision that is not a finite number is 2).\n- The function reads a string as `currency.parse` reads it, except that a value without any separator is whole units (`1234` formats as `1.234,00`).\n- A string with no digit reads as 0: `abc` and the empty string format as `0,00`, and `null` also gives `0,00`. A value that is not a finite number (`NaN`, infinite) or cannot be coerced to a number (a symbol, a plain object) returns an empty string. Any other non-string value goes through `Number()`, so `true` formats as `1,00` and `[]` as `0,00`.\n- Pending decision (findings §1b): the reference (JS) adds no currency symbol by default (the `R$ ` prefix is opt-in through `options.symbol`). The other libraries prefix `R$ `.",
+      "description": "Formats a number in the BRL pattern `1.234,56`.\n\n- A number keeps its sign and its decimals. `options.symbol` (default `false`) prefixes the result with `R$` (`-R$ 1,50` for a negative one). `options.precision` sets the decimal places (default 2, clamped to 0 to 20; a precision that is not a finite number is 2).\n- A negative value that rounds to zero at the requested precision has no sign: `-0.001` and negative zero format as `0,00`, and `-0.001` with `precision: 3` as `-0,001`.\n- The function reads a string as `currency.parse` reads it, except that a value without any separator is whole units (`1234` formats as `1.234,00`).\n- A string with no digit reads as 0: `abc` and the empty string format as `0,00`, and `null` also gives `0,00`. A value that is not a finite number (`NaN`, infinite) or cannot be coerced to a number (a symbol, a plain object) returns an empty string. Any other non-string value goes through `Number()`, so `true` formats as `1,00` and `[]` as `0,00`.\n- It adds no currency symbol by default: the `R$ ` prefix is opt-in through `options.symbol`.",
       "params": [
         {
           "name": "value",
@@ -1218,6 +1218,75 @@
             "returns": "10.756,123"
           },
           "note": "JavaScript docs example"
+        },
+        {
+          "id": "currency.format#negative-rounds-to-zero",
+          "args": [
+            -0.001
+          ],
+          "expect": {
+            "returns": "0,00"
+          },
+          "note": "brazilian-utils/javascript#653: a negative value that rounds to zero has no sign"
+        },
+        {
+          "id": "currency.format#negative-rounds-to-zero-with-symbol",
+          "args": [
+            -0.004,
+            {
+              "symbol": true
+            }
+          ],
+          "expect": {
+            "returns": "R$ 0,00"
+          },
+          "note": "brazilian-utils/javascript#653: a negative value that rounds to zero has no sign"
+        },
+        {
+          "id": "currency.format#negative-rounds-to-zero-without-decimals",
+          "args": [
+            -0.4,
+            {
+              "precision": 0
+            }
+          ],
+          "expect": {
+            "returns": "0"
+          },
+          "note": "brazilian-utils/javascript#653: a negative value that rounds to zero has no sign"
+        },
+        {
+          "id": "currency.format#negative-zero-string",
+          "args": [
+            "-0,00"
+          ],
+          "expect": {
+            "returns": "0,00"
+          },
+          "note": "brazilian-utils/javascript#653: a negative value that rounds to zero has no sign (as text: JSON has no portable negative zero, so the number -0 cannot be a shared case)"
+        },
+        {
+          "id": "currency.format#negative-rounds-away-from-zero",
+          "args": [
+            -0.006
+          ],
+          "expect": {
+            "returns": "-0,01"
+          },
+          "note": "brazilian-utils/javascript#653: a negative value that does not round to zero keeps its sign"
+        },
+        {
+          "id": "currency.format#negative-kept-by-precision",
+          "args": [
+            -0.001,
+            {
+              "precision": 3
+            }
+          ],
+          "expect": {
+            "returns": "-0,001"
+          },
+          "note": "brazilian-utils/javascript#653: a negative value that does not round to zero keeps its sign"
         }
       ]
     },
