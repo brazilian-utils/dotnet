@@ -491,6 +491,9 @@ let private indexarPor (campo: BankInfo -> string) =
         dicionario
     )
 
+/// Códigos COMPE da lista, com os 3 dígitos.
+let internal codigosCompe = lazy (bancos |> List.map (fun b -> b.Code) |> System.Collections.Generic.HashSet)
+
 let private bancoPorCodigo = indexarPor (fun b -> b.Code)
 let private bancoPorIspb = indexarPor (fun b -> b.Ispb)
 
