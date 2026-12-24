@@ -63,11 +63,11 @@
     </ItemGroup>
 
     <ItemGroup>
-        <EmbeddedResource Include="Data\banks.json">
-            <LogicalName>banks.json</LogicalName>
-        </EmbeddedResource>
         <EmbeddedResource Include="Data\cbo.json">
             <LogicalName>cbo.json</LogicalName>
+        </EmbeddedResource>
+        <EmbeddedResource Include="Data\banks.json">
+            <LogicalName>banks.json</LogicalName>
         </EmbeddedResource>
         <EmbeddedResource Include="Data\cnae.json">
             <LogicalName>cnae.json</LogicalName>
