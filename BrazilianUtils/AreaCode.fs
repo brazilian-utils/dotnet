@@ -84,19 +84,14 @@ let private codigosDeArea =
       { AreaCode = 99; StateCode = "MA"; StateName = "Maranhão"; RegionCode = "NE"; RegionName = "Nordeste"; StateCodes = [ "MA" ] } ]
 
 /// Retorna o estado (e a região) a que pertence um DDD brasileiro, ou None
-/// quando o DDD não estiver em uso.
+/// quando o DDD não estiver em uso. De uma string são lidos apenas os dígitos.
+///
+/// Examples:
+///     (GetInfo "(11)").Value.StateCode = "SP"
+///     (GetInfo 42).Value.StateCodes = [ "PR"; "SC" ]
 let GetInfo (areaCode: obj) : AreaCodeInfo option =
-    let codigo =
-        match areaCode with
-        | :? string as s ->
-            match Int32.TryParse(s.Trim()) with
-            | true, n -> Some n
-            | false, _ -> None
-        | :? int as i -> Some i
-        | _ -> None
-    match codigo with
-    | None -> None
-    | Some n -> codigosDeArea |> List.tryFind (fun c -> c.AreaCode = n)
+    lerNumeroParaConsulta areaCode
+    |> Option.bind (fun ddd -> codigosDeArea |> List.tryFind (fun c -> c.AreaCode = ddd))
 
 /// Retorna todos os DDDs que atendem a um estado brasileiro, em ordem
 /// crescente.

@@ -149,11 +149,13 @@ let registry: IDictionary<string, JsonNode[] -> obj> =
         "cep.format",
             fun a ->
                 if a.Length < 2 then
-                    box (Cep.Format (str 0 a))
+                    box (Cep.Format (valor 0 a))
                 else
                     box (Cep.FormatWithOptions (valor 0 a) (logico "pad" 1 a))
         "cep.generate", fun _ -> box (Cep.Generate ())
-        "cep.getAddressInfo", fun a -> box (Cep.GetAddressInfo (str 0 a))
+        "cep.getAddressInfo",
+            fun a ->
+                box (Cep.GetAddressInfoWithOptions (valor 0 a) (textos "providers" 1 a) (inteiro "timeoutMs" 1 a) None)
         "cep.getInfoByAddress",
             fun a ->
                 box (
@@ -163,8 +165,8 @@ let registry: IDictionary<string, JsonNode[] -> obj> =
                           Street = campo "street" 0 a }
                 )
         "cep.getState", fun a -> box (Cep.GetState (valor 0 a))
-        "cep.isValid", fun a -> box (Cep.IsValid (str 0 a))
-        "cep.parse", fun a -> box (Cep.Parse (str 0 a))
+        "cep.isValid", fun a -> box (Cep.IsValid (valor 0 a))
+        "cep.parse", fun a -> box (Cep.Parse (valor 0 a))
 
         "certidao.format",
             fun a ->
@@ -451,7 +453,7 @@ let registry: IDictionary<string, JsonNode[] -> obj> =
         "phone.format",
             fun a ->
                 if a.Length < 2 then
-                    box (Phone.Format (str 0 a))
+                    box (Phone.Format (valor 0 a))
                 else
                     box (Phone.FormatWithOptions (valor 0 a) (texto "mask" 1 a) (logico "obfuscate" 1 a))
         "phone.generate", fun a -> box (Phone.Generate(opt 0 a))
@@ -469,7 +471,7 @@ let registry: IDictionary<string, JsonNode[] -> obj> =
                 else
                     box (Phone.IsValidMobileWithOptions (str 0 a) (inteiro "version" 1 a))
         "phone.isValidService", fun a -> box (Phone.IsValidService (str 0 a))
-        "phone.parse", fun a -> box (Phone.Parse (str 0 a))
+        "phone.parse", fun a -> box (Phone.Parse (valor 0 a))
         "phone.removeInternationalDialingCode", fun a -> box (Phone.RemoveInternationalDialingCode (str 0 a))
 
         "pis.format",

@@ -9,6 +9,10 @@
     </PropertyGroup>
 
     <ItemGroup>
+        <InternalsVisibleTo Include="BrazilianUtils.Tests" />
+    </ItemGroup>
+
+    <ItemGroup>
         <Compile Include="Helpers.fs" />
         <Compile Include="Ie.fs" />
         <Compile Include="Cbo.fs" />
