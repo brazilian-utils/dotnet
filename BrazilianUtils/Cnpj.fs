@@ -59,6 +59,63 @@ let private isNotRepdigitCnpj (value : int list) =
     |> Seq.forall (fun elem -> elem = value.[0])
     |> not
 
+let private formatoNumerico = formatoDeDigitos [ 2; 3; 3; 4; 2 ]
+
+let private formatoAlfanumerico =
+    let c = "[0-9A-Z]"
+    System.Text.RegularExpressions.Regex(
+        $@"\A{c}{{2}}{separadores}{c}{{3}}{separadores}{c}{{3}}{separadores}{c}{{4}}{separadores}[0-9]{{2}}\z"
+    )
+
+let private digitosVerificadoresCorretos (cnpj: string) : bool =
+    let valores = stringToCnpjValues cnpj
+    isValidFirstCheckDigit valores && isValidSecondCheckDigit valores
+
+/// Verifica se um CNPJ é válido, com ou sem máscara. `version` 1 (o padrão)
+/// aceita só o CNPJ numérico; a versão 2 aceita também o alfanumérico.
+///
+/// Examples:
+///     IsValidWithOptions "46.843.485/0001-86" None = true
+///     IsValidWithOptions "12.ABC.345/01DE-35" None = false
+///     IsValidWithOptions "12.ABC.345/01DE-35" (Some 2) = true
+let IsValidWithOptions (value: string) (version: int option) : bool =
+    if isNull value then
+        false
+    else
+        let texto = value.Trim()
+        let alfanumerico = apenasAlfanumericos texto
+        if version = Some 2 && alfanumerico |> Seq.exists Char.IsAsciiLetter then
+            formatoAlfanumerico.IsMatch(texto.ToUpperInvariant()) && digitosVerificadoresCorretos alfanumerico
+        else
+            formatoNumerico.IsMatch texto
+            && isNotRepdigitCnpj (stringToCnpjValues alfanumerico)
+            && digitosVerificadoresCorretos alfanumerico
+
+let private limparPorVersao (version: int option) (value: obj) : string =
+    let texto = lerCodigo value
+    if version = Some 2 then apenasAlfanumericos texto else apenasDigitos texto
+
+/// Formata um CNPJ no padrão `00.000.000/0000-00`, aplicando a máscara até onde
+/// os caracteres alcançarem. Aceita texto ou número inteiro e não valida (use
+/// `IsValid`). `pad` preenche com zeros à esquerda, `version` 2 mantém as letras
+/// do CNPJ alfanumérico e `obfuscate` esconde parte dos dígitos
+/// (`**.000.000/0000-**`).
+///
+/// Examples:
+///     FormatWithOptions "12abc34501de35" None (Some 2) None = "12.ABC.345/01DE-35"
+///     FormatWithOptions "46843485000186" None None (Some true) = "**.843.485/0001-**"
+let FormatWithOptions (value: obj) (pad: bool option) (version: int option) (obfuscate: bool option) : string =
+    let mascara = if obfuscate = Some true then "**.000.000/0000-**" else "00.000.000/0000-00"
+    limparPorVersao version value |> aplicarMascara mascara pad
+
+/// Remove a formatação do CNPJ, limitado a 14 caracteres. `version` 2 mantém as
+/// letras do CNPJ alfanumérico, em maiúsculas.
+///
+/// Examples:
+///     ParseWithOptions "12.ABC.345/01DE-35" (Some 2) = "12ABC34501DE35"
+let ParseWithOptions (value: obj) (version: int option) : string =
+    limparPorVersao version value |> cortar cnpjLength
+
 //  Visible members
 let IsValid cnpj =
     let clearValue = stringToCnpjValues cnpj
@@ -106,6 +163,34 @@ let GenerateAlphanumeric () =
     let firstCheckDigit = calculateDigit firstCheckDigitWeights baseCnpjValues
     let secondCheckDigit = calculateDigit secondCheckDigitWeights (baseCnpjValues@[firstCheckDigit])
     (baseCnpj |> List.map string |> String.concat "") + firstCheckDigit.ToString() + secondCheckDigit.ToString()
+
+/// Gera um CNPJ aleatório e válido (14 caracteres, sem formatação). `version` 2
+/// gera um CNPJ alfanumérico e `branch` fixa a ordem do estabelecimento, de 1 a
+/// 9999 (fora disso, ela é sorteada).
+///
+/// Examples:
+///     GenerateWithOptions None (Some 1) // termina em "0001" mais os dois dígitos
+let GenerateWithOptions (version: int option) (branch: int option) : string =
+    let caracteres = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    let sortear quantidade =
+        if version = Some 2 then
+            String.init quantidade (fun _ -> string caracteres.[Random.Shared.Next caracteres.Length])
+        else
+            sortearDigitos quantidade
+
+    let rec sortearBase () =
+        let raiz = sortear 8
+        let ordem =
+            match branch with
+            | Some numero when numero >= 1 && numero <= 9999 -> numero.ToString("D4")
+            | _ -> sortear 4
+        if ordem = "0000" || (raiz + ordem) |> Seq.forall ((=) raiz.[0]) then sortearBase () else raiz + ordem
+
+    let baseCnpj = sortearBase ()
+    let valores = stringToCnpjValues baseCnpj
+    let primeiro = calculateDigit firstCheckDigitWeights valores
+    let segundo = calculateDigit secondCheckDigitWeights (valores @ [ primeiro ])
+    $"{baseCnpj}{primeiro}{segundo}"
 
 /// Partes de um CNPJ.
 type CnpjInfo =

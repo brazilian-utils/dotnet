@@ -4,6 +4,8 @@
     <TargetFramework>net8.0</TargetFramework>
 
     <IsPackable>false</IsPackable>
+    <!-- Os nomes antigos, obsoletos, continuam testados. -->
+    <NoWarn>$(NoWarn);FS0044</NoWarn>
   </PropertyGroup>
 
   <ItemGroup>
@@ -49,6 +51,7 @@
     <Compile Include="LegalNatureTests.fs" />
     <Compile Include="DataGeneratorTests.fs" />
     <Compile Include="PhoneTests.fs" />
+    <Compile Include="WithOptionsTests.fs" />
   </ItemGroup>
 
   <ItemGroup>

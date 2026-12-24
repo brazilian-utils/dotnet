@@ -55,6 +55,14 @@ let Parse (value: obj) : string =
     let apenasDigitos = OnlyNumbers (paraTexto value)
     if apenasDigitos.Length > tamanho then apenasDigitos.Substring(0, tamanho) else apenasDigitos
 
+/// Formata uma matrícula de certidão no padrão `000000 00 00 0000 0 00000 000 0000000 00`, aplicando a máscara até onde os
+/// dígitos alcançarem. Aceita texto ou número inteiro e não valida (use
+/// `IsValid`). `pad` preenche com zeros à esquerda.
+///
+/// Examples:
+///     FormatWithOptions "453901552013100012021000000123" (Some true) = "004539 01 55 2013 1 00012 021 0000001 23"
+let FormatWithOptions (value: obj) (pad: bool option) : string = formatarCodigo "000000 00 00 0000 0 00000 000 0000000 00" pad value
+
 /// Formata a matrícula de uma certidão de registro civil no padrão impresso
 /// do art. 473 (grupos 6-2-2-4-1-5-3-7-2 separados por espaço), aplicando a
 /// máscara até onde os dígitos alcançarem. Não valida (use `IsValid`).

@@ -40,6 +40,14 @@ let private analisarParaConsulta (value: obj) : string option =
         else
             None
 
+/// Formata um NCM no padrão `0000.00.00`, aplicando a máscara até onde os
+/// dígitos alcançarem. Aceita texto ou número inteiro e não valida (use
+/// `IsValid`). `pad` preenche com zeros à esquerda.
+///
+/// Examples:
+///     FormatWithOptions "1012100" (Some true) = "0101.21.00"
+let FormatWithOptions (value: obj) (pad: bool option) : string = formatarCodigo "0000.00.00" pad value
+
 /// Formata um código NCM no padrão `NNNN.NN.NN`, aplicando a máscara até
 /// onde os dígitos alcançarem. Não valida o código (use `IsValid`).
 let Format (value: obj) : string =

@@ -40,6 +40,26 @@ let Parse (value: string) : string =
         let apenasDigitos = OnlyNumbers semPrefixo
         if apenasDigitos.Length > tamanho then apenasDigitos.Substring(0, tamanho) else apenasDigitos
 
+let private limparChave (value: obj) : string =
+    let semPrefixo = (lerCodigo value).Trim() |> removerPrefixo |> apenasAlfanumericos
+    let chave = System.Text.StringBuilder()
+    for c in semPrefixo do
+        // O CNPJ do emitente (posições 7 a 18) pode ter letras.
+        if Char.IsAsciiDigit c || (chave.Length >= 6 && chave.Length < 18) then
+            chave.Append(c) |> ignore
+    chave.ToString()
+
+/// Formata uma chave de acesso em 11 grupos de 4 caracteres, até onde eles
+/// alcançarem. Mantém as letras de um CNPJ alfanumérico e não valida (use
+/// `IsValid`). `pad` preenche com zeros à esquerda.
+///
+/// Examples:
+///     FormatWithOptions "35200714200166000187550010000000046550010490" None
+///         = "3520 0714 2001 6600 0187 5500 1000 0000 0465 5001 0490"
+let FormatWithOptions (value: obj) (pad: bool option) : string =
+    limparChave value
+    |> aplicarMascara "0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000" pad
+
 /// Formata uma chave de acesso de DF-e em grupos de 4 dígitos separados por
 /// espaço, como o DANFE e os demais documentos auxiliares imprimem. Não
 /// valida (use `IsValid`).

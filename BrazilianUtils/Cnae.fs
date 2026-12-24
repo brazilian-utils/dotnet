@@ -44,6 +44,14 @@ let private analisarParaConsulta (value: obj) : string option =
         else
             None
 
+/// Formata um CNAE no padrão `0000-0/00`, aplicando a máscara até onde os
+/// dígitos alcançarem. Aceita texto ou número inteiro e não valida (use
+/// `IsValid`). `pad` preenche com zeros à esquerda.
+///
+/// Examples:
+///     FormatWithOptions "111301" (Some true) = "0111-3/01"
+let FormatWithOptions (value: obj) (pad: bool option) : string = formatarCodigo "0000-0/00" pad value
+
 /// Formata um código CNAE no padrão `NNNN-N/NN`, aplicando a máscara até
 /// onde os dígitos alcançarem. Não valida o código (use `IsValid`).
 let Format (value: obj) : string =

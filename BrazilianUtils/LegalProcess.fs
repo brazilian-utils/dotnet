@@ -2,6 +2,7 @@ module BrazilianUtils.LegalProcess
 
 open System
 open System.Text.RegularExpressions
+open Helpers
 
 // TYPE DEFINITIONS
 type LegalProcessData = {
@@ -199,6 +200,7 @@ let removeSymbols (legalProcess: string) : string =
 ///     formatLegalProcess "12345678901234567890" = Some "1234567-89.0123.4.56.7890"
 ///     formatLegalProcess "98765432109876543210" = Some "9876543-21.0987.6.54.3210"
 ///     formatLegalProcess "123" = None
+[<System.Obsolete("Use `Format`.")>]
 let formatLegalProcess (legalProcessId: string) : string option =
     if legalProcessId.Length = 20 && legalProcessId |> Seq.forall Char.IsDigit then
         let pattern = @"(\d{7})(\d{2})(\d{4})(\d)(\d{2})(\d{4})"
@@ -212,6 +214,7 @@ let formatLegalProcess (legalProcessId: string) : string option =
 ///
 /// Examples:
 ///     parse "0002080-25.2012.5.15.0049" = "00020802520125150049"
+[<System.Obsolete("Use `Parse`.")>]
 let parse (value: string) : string =
     let apenasDigitos = Helpers.OnlyNumbers value
     if apenasDigitos.Length > 20 then apenasDigitos.Substring(0, 20) else apenasDigitos
@@ -232,6 +235,59 @@ let private checksum (basenum: int64) : string =
     let result = 98L - remainder
     result.ToString().PadLeft(2, '0')
 
+/// Segmento do Poder Judiciário de cada dígito "J" e os tribunais ("TR") dele.
+let private segmentos =
+    [ "1", ("supreme-federal-court", [ 0 ])
+      "2", ("national-council-of-justice", [ 0 ])
+      "3", ("superior-court-of-justice", [ 0 ])
+      "4", ("federal", [ 1..6 ] @ [ 90 ])
+      "5", ("labor", [ 0..24 ] @ [ 90 ])
+      "6", ("electoral", [ 0..27 ])
+      "7", ("military", [ 0..12 ])
+      "8", ("state", [ 1..27 ])
+      "9", ("state-military", [ 13; 21; 26 ]) ]
+    |> Map.ofList
+
+let private formato = formatoDeDigitos [ 7; 2; 4; 1; 2; 4 ]
+
+/// Verifica se um número de processo judicial (padrão CNJ) é válido, com ou sem
+/// máscara: 20 dígitos, segmento e tribunal existentes e os dois dígitos
+/// verificadores corretos.
+///
+/// Examples:
+///     IsValid "0002080-25.2012.5.15.0049" = true
+///     IsValid "00020802520125150040" = false
+let IsValid (value: string) : bool =
+    if isNull value || not (formato.IsMatch(value.Trim())) then
+        false
+    else
+        let processo = apenasDigitos value
+        match Map.tryFind (processo.Substring(13, 1)) segmentos with
+        | None -> false
+        | Some (_, tribunais) ->
+            List.contains (int (processo.Substring(14, 2))) tribunais
+            && checksum (int64 (processo.Substring(0, 7) + processo.Substring(9))) = processo.Substring(7, 2)
+
+/// Formata um processo judicial no padrão `0000000-00.0000.0.00.0000`, aplicando
+/// a máscara até onde os dígitos alcançarem. Aceita texto ou número inteiro e não
+/// valida (use `IsValid`). `pad` preenche com zeros à esquerda.
+///
+/// Examples:
+///     FormatWithOptions "20802520125150049" (Some true) = "0002080-25.2012.5.15.0049"
+let FormatWithOptions (value: obj) (pad: bool option) : string =
+    formatarCodigo "0000000-00.0000.0.00.0000" pad value
+
+/// Formata um processo judicial no padrão `0000000-00.0000.0.00.0000`, aplicando
+/// a máscara até onde os dígitos alcançarem. Não valida (use `IsValid`).
+///
+/// Examples:
+///     Format "00020802520125150049" = "0002080-25.2012.5.15.0049"
+let Format (value: obj) : string = FormatWithOptions value None
+
+/// Remove a formatação do processo judicial e mantém apenas dígitos, limitado a
+/// 20 dígitos.
+let Parse (value: obj) : string = digitosDoCodigo 20 value
+
 /// Check if a legal process ID is valid.
 ///
 /// This function does not verify if the legal process ID is a real legal
@@ -241,6 +297,7 @@ let private checksum (basenum: int64) : string =
 ///     isValid "68476506020233030000" = true
 ///     isValid "51808233620233030000" = true
 ///     isValid "123" = false
+[<System.Obsolete("Use `IsValid`.")>]
 let isValid (legalProcessId: string) : bool =
     try
         let cleanId = removeSymbols legalProcessId
@@ -275,6 +332,22 @@ type GenerateLegalProcessOptions =
     { Year: int option
       Court: int option }
 
+/// Gera um número de processo judicial aleatório e válido (20 dígitos, sem
+/// formatação). `Year` vai do ano atual a 9999 e `Court` é o segmento do Poder
+/// Judiciário, de 1 a 9; sem eles, usa o ano atual e um segmento sorteado.
+/// Devolve None quando um dos dois é inválido.
+let Generate (options: GenerateLegalProcessOptions option) : string option =
+    let anoAtual = DateTime.Now.Year
+    let ano = options |> Option.bind (fun o -> o.Year) |> Option.defaultValue anoAtual
+    let segmento = options |> Option.bind (fun o -> o.Court) |> Option.defaultWith (fun () -> Random.Shared.Next(1, 10))
+    match Map.tryFind (string segmento) segmentos with
+    | Some (_, tribunais) when ano >= anoAtual && ano <= 9999 ->
+        let sequencial = sortearDigitos 7
+        let tribunal = tribunais.[Random.Shared.Next tribunais.Length]
+        let resto = $"{ano}{segmento}{tribunal:D2}{sortearDigitos 4}"
+        Some (sequencial + checksum (int64 (sequencial + resto)) + resto)
+    | _ -> None
+
 /// Generate a random legal process ID number.
 ///
 /// Args:
@@ -287,6 +360,7 @@ type GenerateLegalProcessOptions =
 ///     generate (Some { Year = Some 2023; Court = Some 5 }) = Some "51659517020235080562"
 ///     generate None = Some "88031888120233030000"
 ///     generate (Some { Year = Some 2022; Court = Some 10 }) = None
+[<System.Obsolete("Use `Generate`.")>]
 let generate (options: GenerateLegalProcessOptions option) : string option =
     try
         let random = Random()
@@ -333,19 +407,6 @@ type LegalProcessInfo =
       TribunalCode: string
       OriginUnit: string }
 
-/// Segmento do Poder Judiciário de cada dígito "J" e os tribunais ("TR") dele.
-let private segmentos =
-    [ "1", ("supreme-federal-court", [ 0 ])
-      "2", ("national-council-of-justice", [ 0 ])
-      "3", ("superior-court-of-justice", [ 0 ])
-      "4", ("federal", [ 1..6 ] @ [ 90 ])
-      "5", ("labor", [ 0..24 ] @ [ 90 ])
-      "6", ("electoral", [ 0..27 ])
-      "7", ("military", [ 0..12 ])
-      "8", ("state", [ 1..27 ])
-      "9", ("state-military", [ 13; 21; 26 ]) ]
-    |> Map.ofList
-
 /// Extrai os campos de um número de processo judicial: número sequencial,
 /// dígitos verificadores, ano de ajuizamento, segmento do Judiciário (nome e
 /// código), tribunal e unidade de origem.
@@ -355,28 +416,18 @@ let private segmentos =
 /// menos restrita que `isValid`, que só aceita as unidades da sua lista.
 ///
 /// Examples:
-///     (getInfo "0002080-25.2012.5.15.0049").Value.Segment = "labor"
-let getInfo (value: string) : LegalProcessInfo option =
-    let s = @"[\s.\-/]*"
-    let padrao = $@"\A[0-9]{{7}}{s}[0-9]{{2}}{s}[0-9]{{4}}{s}[0-9]{s}[0-9]{{2}}{s}[0-9]{{4}}\z"
-    if isNull value || not (Regex.IsMatch(value.Trim(), padrao)) then
+///     (GetInfo "0002080-25.2012.5.15.0049").Value.Segment = "labor"
+let GetInfo (value: string) : LegalProcessInfo option =
+    if not (IsValid value) then
         None
     else
-        let digitos = value |> String.filter Char.IsAsciiDigit
-        let sequencial = digitos.Substring(0, 7)
-        let verificadores = digitos.Substring(7, 2)
+        let digitos = apenasDigitos value
         let codigoSegmento = digitos.Substring(13, 1)
-        let tribunal = digitos.Substring(14, 2)
-        match Map.tryFind codigoSegmento segmentos with
-        | Some (segmento, tribunais) when
-            List.contains (int tribunal) tribunais
-            && checksum (int64 (sequencial + digitos.Substring(9))) = verificadores ->
-            Some
-                { SequentialNumber = sequencial
-                  CheckDigits = verificadores
-                  Year = int (digitos.Substring(9, 4))
-                  Segment = segmento
-                  SegmentCode = codigoSegmento
-                  TribunalCode = tribunal
-                  OriginUnit = digitos.Substring(16) }
-        | _ -> None
+        Some
+            { SequentialNumber = digitos.Substring(0, 7)
+              CheckDigits = digitos.Substring(7, 2)
+              Year = int (digitos.Substring(9, 4))
+              Segment = fst segmentos.[codigoSegmento]
+              SegmentCode = codigoSegmento
+              TribunalCode = digitos.Substring(14, 2)
+              OriginUnit = digitos.Substring(16) }

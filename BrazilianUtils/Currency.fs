@@ -2,6 +2,7 @@ module BrazilianUtils.Currency
 
 open System
 open System.Globalization
+open Helpers
 
 // --- analisarValorMonetario ---
 // Interpreta uma string monetária no padrão brasileiro ou americano.
@@ -54,6 +55,75 @@ let private paraDecimal (valor: obj) : decimal option =
     | :? string as s -> analisarValorMonetario s false 2
     | _ -> None
 
+let private limitarPrecisao (precision: int option) : int = defaultArg precision 2 |> max 0 |> min 20
+
+/// Lê um valor monetário escrito, com ou sem símbolo. O último separador é o
+/// decimal quando tem no máximo `casasMaximas` dígitos depois dele; senão, é de
+/// milhar. Sem separador, o valor é dividido por 10^`unidadesMenores`. O que não
+/// tem dígitos vale 0.
+let private lerValor (unidadesMenores: int) (casasMaximas: int) (texto: string) : float =
+    let texto = if isNull texto then "" else texto
+    let limpo = texto |> String.filter (fun c -> Char.IsAsciiDigit c || ehSeparador c)
+    let digitos = apenasDigitos limpo
+    if digitos = "" then
+        0.0
+    else
+        let ler (numero: string) = Double.Parse(numero, NumberStyles.Float, CultureInfo.InvariantCulture)
+        let separador = limpo.LastIndexOfAny([| ','; '.' |])
+        let modulo =
+            if separador < 0 then
+                ler digitos / Math.Pow(10.0, float unidadesMenores)
+            elif limpo.Length - separador - 1 <= casasMaximas then
+                ler $"0{apenasDigitos (limpo.Substring(0, separador))}.{limpo.Substring(separador + 1)}0"
+            else
+                ler digitos
+
+        let prefixo = texto |> Seq.takeWhile (Char.IsAsciiDigit >> not)
+        if modulo <> 0.0 && Seq.contains '-' prefixo then -modulo else modulo
+
+let private numeroPtBr = NumberFormatInfo(NumberDecimalSeparator = ",", NumberGroupSeparator = ".")
+
+/// O módulo de um número com `casas` decimais, no padrão brasileiro. Arredonda a
+/// forma decimal mais curta do número, com o meio para longe do zero: 1,005 vira
+/// 1,01, e não 1,00.
+let private formatarModulo (casas: int) (numero: float) : string =
+    let texto = (abs numero).ToString("R", CultureInfo.InvariantCulture)
+    let formato = $"N{casas}"
+    if abs numero < 1e28 then
+        let valor = Decimal.Parse(texto, NumberStyles.Float, CultureInfo.InvariantCulture)
+        Math.Round(valor, casas, MidpointRounding.AwayFromZero).ToString(formato, numeroPtBr)
+    else
+        System.Numerics.BigInteger.Parse(texto, NumberStyles.Float, CultureInfo.InvariantCulture).ToString(formato, numeroPtBr)
+
+/// Formata um valor em reais no padrão brasileiro. Aceita número ou texto.
+/// `symbol` inclui o `R$` e `precision` é o número de casas decimais, de 0 a 20
+/// (o padrão é 2). Devolve "" quando o valor não é um número finito.
+///
+/// Examples:
+///     FormatWithOptions 1234.5 (Some true) None = "R$ 1.234,50"
+///     FormatWithOptions -1234.5 (Some true) (Some 0) = "-R$ 1.235"
+///     FormatWithOptions "R$ 1.234,56" None None = "1.234,56"
+let FormatWithOptions (value: obj) (symbol: bool option) (precision: int option) : string =
+    let casas = limitarPrecisao precision
+    let formatarDecimal (n: decimal) =
+        n < 0M, Math.Round(abs n, casas, MidpointRounding.AwayFromZero).ToString($"N{casas}", numeroPtBr)
+    let numero =
+        match value with
+        | :? string as s ->
+            let n = lerValor 0 (max 2 casas) s
+            Some(n < 0.0, formatarModulo casas n)
+        | :? float as n when Double.IsFinite n -> Some(Double.IsNegative n, formatarModulo casas n)
+        | :? float32 as n when Single.IsFinite n -> Some(formatarDecimal (decimal n))
+        | :? decimal as n -> Some(formatarDecimal n)
+        | :? int as n -> Some(formatarDecimal (decimal n))
+        | :? int64 as n -> Some(formatarDecimal (decimal n))
+        | _ -> None
+
+    match numero with
+    | None -> ""
+    | Some(negativo, texto) ->
+        (if negativo then "-" else "") + (if symbol = Some true then "R$ " else "") + texto
+
 /// Formata um valor (string ou número) como moeda brasileira (BRL), padrão `1.234,56`.
 ///
 /// Não adiciona o símbolo "R$"; para entrada inválida (não numérica/não finita)
@@ -70,6 +140,17 @@ let Format (value: obj) : string =
             let cultura = CultureInfo("pt-BR")
             numero.ToString("N2", cultura)
         with _ -> ""
+
+/// Lê um valor monetário escrito, com ou sem símbolo. `precision` é o número de
+/// casas decimais, de 0 a 20 (o padrão é 2): um texto sem separador é lido nessa
+/// menor unidade. Devolve 0 quando não há dígitos.
+///
+/// Examples:
+///     ParseWithOptions "R$ 1.234,56" None = 1234.56
+///     ParseWithOptions "123456" (Some 3) = 123.456
+let ParseWithOptions (value: string) (precision: int option) : float =
+    let casas = limitarPrecisao precision
+    lerValor casas (max 2 casas) value
 
 /// Interpreta uma string em formato de moeda brasileira e devolve o número correspondente.
 ///

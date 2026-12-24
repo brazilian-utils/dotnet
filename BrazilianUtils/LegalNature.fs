@@ -2,6 +2,7 @@ module BrazilianUtils.LegalNature
 
 open System
 open System.Text
+open Helpers
 
 type LegalNatureCategory =
     { Code: string
@@ -155,6 +156,14 @@ let private normalizarCodigo (value: string) : string =
     else
         let apenasDigitos = value |> Seq.filter Char.IsDigit |> Seq.toArray |> String
         if apenasDigitos.Length > 4 then apenasDigitos.Substring(0, 4) else apenasDigitos
+
+/// Formata um código de natureza jurídica no padrão `000-0`, aplicando a máscara até onde os
+/// dígitos alcançarem. Aceita texto ou número inteiro e não valida (use
+/// `IsValid`). `pad` preenche com zeros à esquerda.
+///
+/// Examples:
+///     FormatWithOptions "15" (Some true) = "001-5"
+let FormatWithOptions (value: obj) (pad: bool option) : string = formatarCodigo "000-0" pad value
 
 /// Formata um código de natureza jurídica no padrão `NNN-N`, aplicando a
 /// máscara até onde os dígitos alcançarem.
