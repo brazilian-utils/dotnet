@@ -56,6 +56,10 @@ PM> Install-Package BrazilianUtils
 - [CFOP](#cfop)
 - [CST](#cst)
 - [CSOSN](#csosn)
+- [Classificação Tributária do IBS e da CBS](#classificação-tributária-do-ibs-e-da-cbs)
+- [CEST](#cest)
+- [NBS](#nbs)
+- [Lista de Serviços (LC 116)](#lista-de-serviços-lc-116)
 - [Moeda](#moeda)
 - [Números por Extenso](#números-por-extenso)
 - [Data](#data)
@@ -891,6 +895,15 @@ Cbo.IsValid("010105");  // true
 Cbo.Get("010105");      // Some { Code = "010105"; Description = "Oficial general da aeronáutica" }
 ```
 
+#### Formatar
+
+O segundo parâmetro (`pad`) preenche com zeros à esquerda.
+
+```csharp
+Cbo.Format("212405", None);    // "2124-05"
+Cbo.Format(10205, Some true);  // "0102-05"
+```
+
 ---
 
 ### CNAE
@@ -947,6 +960,15 @@ Cfop.IsValid("1101");  // true
 Cfop.Get("1101");      // Some { Code = "1101"; Description = "Compra para industrialização ou produção rural" }
 ```
 
+#### Formatar
+
+O segundo parâmetro (`pad`) preenche com zeros à esquerda.
+
+```csharp
+Cfop.Format("5102", None);    // "5.102"
+Cfop.Format(102, Some true);  // "0.102"
+```
+
 ---
 
 ### CST
@@ -976,6 +998,94 @@ using BrazilianUtils;
 
 Csosn.IsValid("101");  // true
 Csosn.IsValid("999");  // false
+```
+
+---
+
+### Classificação Tributária do IBS e da CBS
+
+Consulta o CST (3 dígitos) e o cClassTrib (6 dígitos) do IBS e da CBS, os tributos da reforma tributária, na tabela publicada no Portal Nacional da NF-e.
+
+#### Consultar
+
+```csharp
+using BrazilianUtils;
+
+CstIbsCbs.IsValid("410");                 // true
+CstIbsCbs.Get("410");                     // Some { Code = "410"; Description = "Imunidade e não incidência" }
+ClassTrib.IsValid("200001", None);        // true
+ClassTrib.IsValid("200001", Some "000");  // false (o cClassTrib não pertence ao CST informado)
+ClassTrib.Get("000002").Value.Name;       // "Exploração de via"
+```
+
+---
+
+### CEST
+
+Consulta a tabela CEST (Código Especificador da Substituição Tributária) do Convênio ICMS 142/18.
+
+#### Consultar
+
+```csharp
+using BrazilianUtils;
+
+Cest.IsValid("01.001.00");  // true
+Cest.Get("05.001.00");      // Some { Code = "0500100"; Description = "Cimento"; Segment = "Cimentos" }
+```
+
+#### Formatar
+
+```csharp
+Cest.Format("0100100", None);  // "01.001.00"
+```
+
+#### Remover Formatação
+
+```csharp
+Cest.Parse("01.001.00");  // "0100100"
+```
+
+---
+
+### NBS
+
+Consulta a tabela oficial NBS 2.0 (Nomenclatura Brasileira de Serviços, Intangíveis e outras Operações que Produzam Variações no Patrimônio).
+
+#### Consultar
+
+```csharp
+using BrazilianUtils;
+
+Nbs.IsValid("1.0101.11.00");  // true
+Nbs.Get("1.0101.11.00");      // Some { Code = "101011100"; Description = "Serviços de construção de edificações residenciais de um e dois pavimentos" }
+```
+
+#### Formatar
+
+```csharp
+Nbs.Format("101011100", None);  // "1.0101.11.00"
+```
+
+#### Remover Formatação
+
+```csharp
+Nbs.Parse("1.0101.11.00");  // "101011100"
+```
+
+---
+
+### Lista de Serviços (LC 116)
+
+Consulta os subitens em vigor da lista de serviços anexa à Lei Complementar 116/2003 (ISS e NFS-e).
+
+#### Consultar
+
+```csharp
+using BrazilianUtils;
+
+ServiceItem.IsValid("1.01");  // true
+ServiceItem.IsValid("3.01");  // false (subitem vetado)
+ServiceItem.Get("01.01");     // Some { Code = "1.01"; Description = "Análise e desenvolvimento de sistemas." }
 ```
 
 ---

@@ -62,3 +62,12 @@ let IsValid (value: obj) : bool = Get value |> Option.isSome
 let Parse (value: obj) : string =
     let apenasDigitos = OnlyNumbers (paraTexto value)
     if apenasDigitos.Length > 4 then apenasDigitos.Substring(0, 4) else apenasDigitos
+
+/// Formata um código CFOP no padrão `N.NNN`, aplicando a máscara até onde os
+/// dígitos alcançarem. Não valida o código (use `IsValid`). `pad` preenche com
+/// zeros à esquerda até 4 dígitos.
+///
+/// Examples:
+///     Format "5102" None = "5.102"
+///     Format 102 (Some true) = "0.102"
+let Format (value: obj) (pad: bool option) : string = formatarCodigo "0.000" pad value

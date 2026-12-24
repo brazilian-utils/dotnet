@@ -56,6 +56,10 @@ PM> Install-Package BrazilianUtils
 - [CFOP](#cfop)
 - [CST](#cst)
 - [CSOSN](#csosn)
+- [IBS and CBS Tax Classification](#ibs-and-cbs-tax-classification)
+- [CEST](#cest)
+- [NBS](#nbs)
+- [Service List (LC 116)](#service-list-lc-116)
 - [Currency](#currency)
 - [Number to Words](#number-to-words)
 - [Date](#date)
@@ -891,6 +895,15 @@ Cbo.IsValid("010105");  // true
 Cbo.Get("010105");      // Some { Code = "010105"; Description = "Oficial general da aeronáutica" }
 ```
 
+#### Format
+
+The second parameter (`pad`) fills it with leading zeros.
+
+```csharp
+Cbo.Format("212405", None);    // "2124-05"
+Cbo.Format(10205, Some true);  // "0102-05"
+```
+
 ---
 
 ### CNAE
@@ -947,6 +960,15 @@ Cfop.IsValid("1101");  // true
 Cfop.Get("1101");      // Some { Code = "1101"; Description = "Compra para industrialização ou produção rural" }
 ```
 
+#### Format
+
+The second parameter (`pad`) fills it with leading zeros.
+
+```csharp
+Cfop.Format("5102", None);    // "5.102"
+Cfop.Format(102, Some true);  // "0.102"
+```
+
 ---
 
 ### CST
@@ -976,6 +998,94 @@ using BrazilianUtils;
 
 Csosn.IsValid("101");  // true
 Csosn.IsValid("999");  // false
+```
+
+---
+
+### IBS and CBS Tax Classification
+
+Looks up the CST (3 digits) and the cClassTrib (6 digits) of IBS and CBS, the taxes of the Brazilian tax reform, in the table published on the Portal Nacional da NF-e.
+
+#### Query
+
+```csharp
+using BrazilianUtils;
+
+CstIbsCbs.IsValid("410");                 // true
+CstIbsCbs.Get("410");                     // Some { Code = "410"; Description = "Imunidade e não incidência" }
+ClassTrib.IsValid("200001", None);        // true
+ClassTrib.IsValid("200001", Some "000");  // false (the cClassTrib does not belong to the given CST)
+ClassTrib.Get("000002").Value.Name;       // "Exploração de via"
+```
+
+---
+
+### CEST
+
+Looks up the CEST table (tax substitution code) of Convênio ICMS 142/18.
+
+#### Query
+
+```csharp
+using BrazilianUtils;
+
+Cest.IsValid("01.001.00");  // true
+Cest.Get("05.001.00");      // Some { Code = "0500100"; Description = "Cimento"; Segment = "Cimentos" }
+```
+
+#### Format
+
+```csharp
+Cest.Format("0100100", None);  // "01.001.00"
+```
+
+#### Remove Formatting
+
+```csharp
+Cest.Parse("01.001.00");  // "0100100"
+```
+
+---
+
+### NBS
+
+Looks up the official NBS 2.0 table (Brazilian Nomenclature of Services).
+
+#### Query
+
+```csharp
+using BrazilianUtils;
+
+Nbs.IsValid("1.0101.11.00");  // true
+Nbs.Get("1.0101.11.00");      // Some { Code = "101011100"; Description = "Serviços de construção de edificações residenciais de um e dois pavimentos" }
+```
+
+#### Format
+
+```csharp
+Nbs.Format("101011100", None);  // "1.0101.11.00"
+```
+
+#### Remove Formatting
+
+```csharp
+Nbs.Parse("1.0101.11.00");  // "101011100"
+```
+
+---
+
+### Service List (LC 116)
+
+Looks up the subitems in force of the service list annexed to Lei Complementar 116/2003 (ISS and NFS-e).
+
+#### Query
+
+```csharp
+using BrazilianUtils;
+
+ServiceItem.IsValid("1.01");  // true
+ServiceItem.IsValid("3.01");  // false (vetoed subitem)
+ServiceItem.Get("01.01");     // Some { Code = "1.01"; Description = "Análise e desenvolvimento de sistemas." }
 ```
 
 ---

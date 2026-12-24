@@ -19,6 +19,11 @@
         <Compile Include="BankAccount.fs" />
         <Compile Include="Cfop.fs" />
         <Compile Include="Cst.fs" />
+        <Compile Include="CstIbsCbs.fs" />
+        <Compile Include="ClassTrib.fs" />
+        <Compile Include="Cest.fs" />
+        <Compile Include="Nbs.fs" />
+        <Compile Include="ServiceItem.fs" />
         <Compile Include="Iban.fs" />
         <Compile Include="Certidao.fs" />
         <Compile Include="Passport.fs" />
@@ -69,6 +74,18 @@
         </EmbeddedResource>
         <EmbeddedResource Include="Data\cfop.json">
             <LogicalName>cfop.json</LogicalName>
+        </EmbeddedResource>
+        <EmbeddedResource Include="Data\cest.json">
+            <LogicalName>cest.json</LogicalName>
+        </EmbeddedResource>
+        <EmbeddedResource Include="Data\nbs.json">
+            <LogicalName>nbs.json</LogicalName>
+        </EmbeddedResource>
+        <EmbeddedResource Include="Data\service-items.json">
+            <LogicalName>service-items.json</LogicalName>
+        </EmbeddedResource>
+        <EmbeddedResource Include="Data\class-trib.json">
+            <LogicalName>class-trib.json</LogicalName>
         </EmbeddedResource>
     </ItemGroup>
 

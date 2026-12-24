@@ -10,6 +10,13 @@
     <Compile Include="IeTests.fs" />
     <Compile Include="CertidaoTests.fs" />
     <Compile Include="CstTests.fs" />
+    <Compile Include="CestTests.fs" />
+    <Compile Include="NbsTests.fs" />
+    <Compile Include="ServiceItemTests.fs" />
+    <Compile Include="CstIbsCbsTests.fs" />
+    <Compile Include="ClassTribTests.fs" />
+    <Compile Include="CboTests.fs" />
+    <Compile Include="CfopTests.fs" />
     <Compile Include="DateTests.fs" />
     <Compile Include="NfeKeyTests.fs" />
     <Compile Include="PixPayloadTests.fs" />
