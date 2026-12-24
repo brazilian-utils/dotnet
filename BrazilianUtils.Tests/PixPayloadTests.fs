@@ -8,7 +8,7 @@ open Xunit
 // seguinte falha pela regra certa, não por CRC/estrutura incorreta).
 [<Fact>]
 let payloadWithOnlyKeyShouldBeValid () =
-    let payload = "00020101021126380014br.gov.bcb.pix0116user@example.com5204000053039865802BR5910LOJA TESTE6009SAO PAULO6304C50B"
+    let payload = "00020101021126380014br.gov.bcb.pix0116user@example.com5204000053039865802BR5910LOJA TESTE6009SAO PAULO62070503***6304AF63"
     PixPayload.IsValid payload
     |> Assert.True
 
@@ -17,7 +17,7 @@ let payloadWithBothKeyAndUrlShouldBeInvalid () =
     // Regressão: `extrairCampos` só rejeitava quando chave e URL estavam
     // ambas ausentes, mas aceitava quando ambas estavam presentes ao mesmo
     // tempo (chave estática e URL dinâmica são mutuamente exclusivas).
-    let payload = "00020101021226640014br.gov.bcb.pix0116user@example.com2522pix.example.com/abc1235204000053039865802BR5910LOJA TESTE6009SAO PAULO63045BBC"
+    let payload = "00020101021226640014br.gov.bcb.pix0116user@example.com2522pix.example.com/abc1235204000053039865802BR5910LOJA TESTE6009SAO PAULO62070503***630475DB"
     PixPayload.IsValid payload
     |> Assert.False
 
@@ -76,3 +76,42 @@ let shouldGenerate (key: string) (url: string) (merchantName: string) (merchantC
 [<InlineData("71c7d9be-4b85-4e43-9f1c-1f3b8b4e9a2d", null, "Fulano", "Brasília", "99999999999.99", null, null)>]
 let shouldGenerateReturnNone (key: string) (url: string) (merchantName: string) (merchantCity: string) (amount: string) (txid: string) (description: string) =
     Assert.Equal(None, PixPayload.Generate (parametros key url merchantName merchantCity amount txid description))
+
+[<Theory>]
+[<InlineData("00020126360014br.gov.bcb.pix0114123.456.789-095204000053039865802BR5906Fulano6008BRASILIA62070503***6304AC3F")>] // a chave não está na forma canônica
+[<InlineData("00020126330014br.gov.bcb.pix0111123456789095204000053038405802BR5906Fulano6008BRASILIA62070503***6304A400")>] // moeda
+[<InlineData("00020126330014br.gov.bcb.pix0111123456789095204000053039865802BR5926AAAAAAAAAAAAAAAAAAAAAAAAAA6008BRASILIA62070503***63042185")>] // nome longo
+[<InlineData("00020126330014br.gov.bcb.pix0111123456789095204000053039865802BR5906Fulano6016AAAAAAAAAAAAAAAA62070503***63042788")>] // cidade longa
+[<InlineData("00020126330014br.gov.bcb.pix01111234567890952040000530398654040.005802BR5906Fulano6008BRASILIA62070503***6304BB7E")>] // valor zero
+[<InlineData("00020126330014br.gov.bcb.pix01111234567890952040000530398654051.2345802BR5906Fulano6008BRASILIA62070503***6304981F")>] // 3 casas decimais
+[<InlineData("00020126330014br.gov.bcb.pix0111123456789095204000053039865802BR5906Fulano6008BRASILIA62100506PED-4263047F52")>] // txid
+[<InlineData("00020101021326330014br.gov.bcb.pix0111123456789095204000053039865802BR5906Fulano6008BRASILIA62070503***6304E9ED")>] // ponto de iniciação
+[<InlineData("00020126440014br.gov.bcb.pix011112345678909030712345675204000053039865802BR5906Fulano6008BRASILIA62070503***6304D743")>] // facilitador de saque
+[<InlineData("00020126330014br.gov.bcb.pix2511localhost/x5204000053039865802BR5906Fulano6008BRASILIA62070503***63045FF2")>] // URL sem ponto no host
+[<InlineData("00020126330014br.gov.bcb.pix0111123456789095204000053039865802BR5906Fulano6008BRASILIA6304AA07")>] // sem txid
+let shouldBeInvalid (payload: string) =
+    Assert.False(PixPayload.IsValid payload)
+    Assert.Equal(None, PixPayload.GetInfo payload)
+
+[<Fact>]
+let shouldReadEveryField () =
+    let esperado : PixPayload.PixPayloadInfo =
+        { Key = Some "12345678909"
+          Url = None
+          MerchantName = "João"
+          MerchantCity = "BRASILIA"
+          PointOfInitiation = "static"
+          Amount = Some 0M
+          Txid = Some "ABC1"
+          Description = Some "Saque"
+          WithdrawalFacilitator = Some "12345678" }
+    let payload = "00020126540014br.gov.bcb.pix0111123456789090205Saque03081234567852040000530398654040.005802BR5904João6008BRASILIA62080504ABC16304D3A1"
+    Assert.Equal(Some esperado, PixPayload.GetInfo $"  {payload}\n")
+
+// Em um payload dinâmico, o valor e o txid ficam no PSP.
+[<Fact>]
+let shouldIgnoreAmountAndTxidOfDynamicPayload () =
+    let info = (PixPayload.GetInfo "00020126480014br.gov.bcb.pix2526pix.example.com/qr/v2/1234520400005303986540510.005802BR5906Fulano6008BRASILIA62080504ABC16304DE86").Value
+    Assert.Equal("dynamic", info.PointOfInitiation)
+    Assert.Equal(None, info.Amount)
+    Assert.Equal(None, info.Txid)

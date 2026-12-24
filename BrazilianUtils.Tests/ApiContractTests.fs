@@ -355,7 +355,7 @@ let registry: IDictionary<string, JsonNode[] -> obj> =
         "iban.format", fun a -> box (Iban.Format (str 0 a))
         "iban.getInfo", fun a -> box (Iban.GetInfo (str 0 a))
         "iban.isValid", fun a -> box (Iban.IsValid (str 0 a))
-        "iban.parse", fun a -> box (Iban.Parse (str 0 a))
+        "iban.parse", fun a -> box (Iban.Parse (valor 0 a))
 
         "ie.isValid", fun a -> box (Ie.IsValid (campo "value" 0 a) (campo "stateCode" 0 a))
 

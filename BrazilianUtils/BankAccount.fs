@@ -1,6 +1,7 @@
 module BrazilianUtils.BankAccount
 
 open System
+open Helpers
 
 /// Parâmetros para a validação de uma conta bancária brasileira.
 type IsValidBankAccountParams =
@@ -9,20 +10,11 @@ type IsValidBankAccountParams =
       Account: string
       Digit: string }
 
-// Bancos sem código COMPE nesta base (fintechs que operam só por ISPB), mas
-// citados explicitamente na especificação como tendo um algoritmo próprio ou
-// uma verificação estrutural conhecida.
-let private bancosConhecidosSemCompe = set [ "260"; "336"; "380" ] // Nubank, C6 Bank, PicPay
+/// Bancos que não publicam a regra do dígito verificador: basta um dígito.
+let private bancosSemRegraPublicada =
+    set [ "077"; "085"; "102"; "136"; "197"; "208"; "212"; "290"; "318"; "323"; "336"; "380"; "403"; "623"; "655"; "707"
+          "748"; "756" ]
 
-// Bancos descritos na especificação como "somente estruturais": um único
-// dígito numérico já é suficiente.
-let private bancosEstruturaisApenas =
-    set [ "077"; "336"; "380"; "756"; "748" ] // Inter, C6, PicPay, Sicoob, Sicredi
-
-let private codigoReconhecido (codigoBanco: string) : bool =
-    Bank.codigosCompe.Value.Contains(codigoBanco) || bancosConhecidosSemCompe.Contains(codigoBanco)
-
-// --- Algoritmo de Verhoeff (usado pelo Nubank) ---
 // Tabelas padrão do algoritmo de Verhoeff (checksum de base 10 que detecta
 // todas as trocas de dígito adjacente e a maioria das transposições).
 let private tabelaD =
@@ -47,82 +39,127 @@ let private tabelaP =
        [| 2;7;9;3;8;0;6;4;1;5 |]
        [| 7;0;4;6;9;1;3;2;5;8 |] |]
 
-/// Verifica um número (dígitos nus, o último dígito é o verificador) pelo
-/// algoritmo de Verhoeff.
-let private verhoeffValido (numeroCompleto: string) : bool =
-    if numeroCompleto = "" || not (numeroCompleto |> Seq.forall Char.IsDigit) then
-        false
-    else
-        let digitos = numeroCompleto |> Seq.rev |> Seq.map (fun c -> int c - int '0') |> Seq.toArray
-        let mutable c = 0
-        digitos |> Array.iteri (fun i d -> c <- tabelaD.[c].[tabelaP.[i % 8].[d]])
-        c = 0
-
-// --- Fallback genérico: módulo 10 ou módulo 11 sobre a conta ---
-let private mod10 (conta: string) : int =
-    conta
-    |> Seq.rev
-    |> Seq.mapi (fun i c ->
-        let digito = int c - int '0'
-        let peso = if i % 2 = 0 then 2 else 1
-        let produto = digito * peso
-        if produto > 9 then produto - 9 else produto)
-    |> Seq.sum
-    |> fun soma -> (10 - (soma % 10)) % 10
-
-let private mod11 (conta: string) : int =
-    let pesos = [ 2; 3; 4; 5; 6; 7; 8; 9 ]
+/// Dígito que completa o número no algoritmo de Verhoeff.
+let private digitoVerhoeff (numero: string) : int =
     let soma =
-        conta
+        numero
         |> Seq.rev
-        |> Seq.mapi (fun i c -> (int c - int '0') * pesos.[i % pesos.Length])
-        |> Seq.sum
-    let resto = 11 - (soma % 11)
-    if resto >= 10 then 0 else resto
+        |> Seq.indexed
+        |> Seq.fold (fun soma (i, c) -> tabelaD.[soma].[tabelaP.[(i + 1) % 8].[int c - int '0']]) 0
+    tabelaD.[soma] |> Array.findIndex ((=) 0)
 
-/// Valida uma conta bancária brasileira (banco, agência, conta e dígito
-/// verificador).
-///
-/// - `bankCode` precisa ser um participante do STR com código COMPE (a
-///   mesma lista de `Bank.GetByCode`), ou um dos bancos digitais sem COMPE
-///   conhecidos citados na especificação (Nubank, C6, PicPay).
-/// - Bancos "somente estruturais" (Inter, C6, PicPay, Sicoob, Sicredi, entre
-///   outros): um único dígito numérico já é suficiente.
-/// - Nubank (260): verificado pelo algoritmo de Verhoeff.
-/// - Demais bancos: fallback genérico — `digit` precisa bater com o módulo
-///   10 ou o módulo 11 sobre a conta; um `digit` de 2 caracteres encadeia
-///   módulo 10 e depois módulo 11.
-///
-/// NOTA DE HONESTIDADE: os algoritmos específicos publicados para Banco do
-/// Brasil, Santander, Banrisul, Caixa, Bradesco, Itaú, HSBC/Kirton e
-/// Citibank citados na especificação não puderam ser confirmados com
-/// confiança suficiente (nenhum caso de teste do contrato os exercita), e
-/// por isso caem no fallback genérico abaixo em vez de uma tabela de pesos
-/// específica que poderia estar errada.
-let IsValid (parametros: IsValidBankAccountParams) : bool =
-    let codigoBanco = if isNull parametros.BankCode then "" else parametros.BankCode.Trim()
-    let agencia = if isNull parametros.Agency then "" else parametros.Agency.Trim()
-    let conta = if isNull parametros.Account then "" else parametros.Account.Trim()
-    let digito = if isNull parametros.Digit then "" else parametros.Digit.Trim()
+/// Soma dos dígitos multiplicados pelos pesos, um a um.
+let private somarComPesos (pesos: int list) (numero: string) : int =
+    pesos |> List.mapi (fun i peso -> (int numero.[i] - int '0') * peso) |> List.sum
 
-    if not (codigoReconhecido codigoBanco) then
-        false
-    elif agencia = "" || agencia.Length > 5 || not (agencia |> Seq.forall Char.IsDigit) then
-        false
-    elif conta = "" || conta.Length > 13 || not (conta |> Seq.forall Char.IsDigit) then
-        false
-    elif digito = "" || digito.Length > 2 then
-        false
-    elif bancosEstruturaisApenas.Contains(codigoBanco) then
-        digito.Length = 1 && Char.IsDigit digito.[0]
-    elif codigoBanco = "260" then
-        // Nubank: dígito verificador pelo algoritmo de Verhoeff sobre conta+dígito
-        digito.Length = 1 && Char.IsDigit digito.[0] && verhoeffValido (conta + digito)
+let private modulo10 (numero: string) : int =
+    let soma =
+        numero
+        |> Seq.rev
+        |> Seq.mapi (fun i c -> (int c - int '0') * (2 - i % 2))
+        |> Seq.sumBy (fun produto -> produto / 10 + produto % 10)
+    (10 - soma % 10) % 10
+
+/// Onze menos o resto (0 quando o resto é 0), com os pesos de 2 a `maiorPeso` da
+/// direita para a esquerda. O resultado pode ser 10.
+let private modulo11 (maiorPeso: int) (numero: string) : int =
+    let pesos = [ for i in numero.Length - 1 .. -1 .. 0 -> 2 + i % (maiorPeso - 1) ]
+    (11 - somarComPesos pesos numero % 11) % 11
+
+/// Escreve um dígito verificador, com outro texto no lugar de 10.
+let private escrever (noLugarDe10: string) (digito: int) : string =
+    if digito = 10 then noLugarDe10 else string digito
+
+/// Regra de um banco: tamanhos aceitos da agência e da conta e os dígitos
+/// verificadores possíveis para elas.
+type private Regra =
+    { Agencia: int * int
+      Conta: int * int
+      Digitos: string -> string -> string list }
+
+let private santander agencia conta =
+    let numero: string = agencia + "00" + conta
+    let soma =
+        [ 9; 7; 3; 1; 0; 0; 9; 7; 1; 3; 1; 9; 7; 3 ]
+        |> List.mapi (fun i peso -> (int numero.[i] - int '0') * peso % 10)
+        |> List.sum
+    [ string ((10 - soma % 10) % 10) ]
+
+let private banrisul _ conta =
+    match somarComPesos [ 3; 2; 4; 7; 6; 5; 4; 3; 2 ] conta % 11 with
+    | 0 -> [ "0" ]
+    | 1 -> [ "6" ]
+    | resto -> [ string (11 - resto) ]
+
+/// Uma conta de 12 dígitos (com a operação) pode ter o dígito calculado com ou
+/// sem a agência.
+let private caixa agencia (conta: string) =
+    let calcular = modulo11 9 >> escrever "0"
+    if conta.Length = 12 then [ calcular conta; calcular (agencia + conta) ] else [ calcular (agencia + conta) ]
+
+let private nubank _ (conta: string) =
+    let semZeros = conta.TrimStart '0'
+    [ string (digitoVerhoeff (if semZeros = "" then "0" else semZeros)) ]
+
+let private hsbc agencia conta =
+    [ somarComPesos [ 8; 9; 2; 3; 4; 5; 6; 7; 8; 9 ] (agencia + conta) % 11 |> escrever "0" ]
+
+let private citibank _ conta =
+    [ (11 - somarComPesos [ 11; 10; 9; 8; 7; 6; 5; 4; 3; 2 ] conta % 11) % 11 |> escrever "0" ]
+
+let private regras =
+    Map.ofList
+        [ "001", { Agencia = 4, 5; Conta = 8, 10; Digitos = fun _ conta -> [ modulo11 9 conta |> escrever "X" ] }
+          "033", { Agencia = 4, 4; Conta = 8, 8; Digitos = santander }
+          "041", { Agencia = 4, 4; Conta = 9, 9; Digitos = banrisul }
+          "104", { Agencia = 4, 4; Conta = 11, 12; Digitos = caixa }
+          "237", { Agencia = 4, 4; Conta = 7, 7; Digitos = fun _ conta -> [ modulo11 7 conta |> escrever "P" ] }
+          "260", { Agencia = 4, 4; Conta = 5, 13; Digitos = nubank }
+          "341", { Agencia = 4, 4; Conta = 5, 5; Digitos = fun agencia conta -> [ string (modulo10 (agencia + conta)) ] }
+          "399", { Agencia = 4, 4; Conta = 6, 6; Digitos = hsbc }
+          "745", { Agencia = 4, 4; Conta = 10, 10; Digitos = citibank } ]
+
+/// Bancos sem regra conhecida: módulo 10 ou 11 da conta, ou os dois em seguida
+/// quando são 2 dígitos.
+let private digitosGenericos (conta: string) (quantidade: int) : string list =
+    let primeiro = modulo10 conta
+    if quantidade = 2 then
+        [ string primeiro + escrever "0" (modulo11 9 (conta + string primeiro)) ]
     else
-        match digito.Length with
-        | 1 when Char.IsDigit digito.[0] -> mod10 conta = int digito.[0] - int '0' || mod11 conta = int digito.[0] - int '0'
-        | 2 ->
-            let d1 = mod10 conta
-            let d2 = mod11 (conta + string d1)
-            digito = sprintf "%d%d" d1 d2
-        | _ -> false
+        // No módulo 11 dos boletos, 0 e 10 viram 1.
+        match modulo11 9 conta with
+        | 0 -> [ string primeiro; "0"; "1" ]
+        | 10 -> [ string primeiro; "1" ]
+        | outro -> [ string primeiro; string outro ]
+
+/// Valida uma conta bancária pelo banco, a agência, a conta e o dígito
+/// verificador. A formatação é ignorada.
+///
+/// - O banco precisa ter código COMPE (o mesmo de `Bank.GetByCode`).
+/// - Banco do Brasil, Santander, Banrisul, Caixa, Bradesco, Nubank, Itaú, HSBC e
+///   Citibank usam a regra que publicam, com o tamanho de agência e conta dela.
+///   O dígito pode ser `X` no Banco do Brasil e `P` no Bradesco.
+/// - Bancos que não publicam a regra: basta o dígito ser um número.
+/// - Os outros: módulo 10 ou módulo 11 da conta, ou os dois em seguida quando são
+///   2 dígitos.
+///
+/// Não consulta se a conta existe.
+let IsValid (parametros: IsValidBankAccountParams) : bool =
+    let codigo = apenasDigitos (lerCodigo parametros.BankCode)
+    let agencia = apenasDigitos (lerCodigo parametros.Agency)
+    let conta = apenasDigitos (lerCodigo parametros.Account)
+    let digito =
+        (lerCodigo parametros.Digit).ToUpperInvariant()
+        |> String.filter (fun c -> Char.IsAsciiDigit c || c = 'P' || c = 'X')
+    let cabe (minimo, maximo) (texto: string) = texto.Length >= minimo && texto.Length <= maximo
+
+    if not (Bank.codigosCompe.Value.Contains codigo && cabe (1, 5) agencia && cabe (1, 13) conta && cabe (1, 2) digito) then
+        false
+    else
+        match Map.tryFind codigo regras with
+        | Some regra ->
+            cabe regra.Agencia agencia
+            && cabe regra.Conta conta
+            && List.contains digito (regra.Digitos agencia conta)
+        | None when bancosSemRegraPublicada.Contains codigo -> digito.Length = 1 && Char.IsAsciiDigit digito.[0]
+        | None -> List.contains digito (digitosGenericos conta digito.Length)

@@ -25,3 +25,15 @@ let shouldFindEveryListedBank () =
         Assert.Equal(Some banco.Ispb, Bank.GetByIspb banco.Ispb |> Option.map (fun b -> b.Ispb))
         // Zeros à esquerda são opcionais.
         Assert.Equal(Some banco, Bank.GetByCode (int banco.Code))
+
+[<Theory>]
+[<InlineData("60.701.190", "341")>]
+[<InlineData("ISPB 60701190", null)>]
+let shouldGetByFormattedIspb (value: string) (code: string) =
+    Assert.Equal(Option.ofObj code, Bank.GetByIspb value |> Option.map (fun b -> b.Code))
+
+[<Theory>]
+[<InlineData("0341")>]
+[<InlineData("")>]
+[<InlineData(null)>]
+let shouldNotGetByInvalidCode (value: string) = Assert.Equal(None, Bank.GetByCode value)

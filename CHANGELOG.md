@@ -58,6 +58,22 @@ The functions that already existed now follow the contract shared by every brazi
 | `Cnae.Format`, `Ncm.Format` | Kept what was over the length of the code | It is dropped |
 | `Cbo`, `Cfop`, `Cnae`, `Ncm`: `Format`, `Parse` | A negative number lost its sign | It returns `""` |
 
+## Payments
+
+| Function | Before | Now |
+|---|---|---|
+| `Boleto.IsValid` | Rejected the boletos of taxes and utilities (48 digits, or 44 starting with 8); any currency code; ignored any other character | Accepts them; the currency code is 9, or the boleto has an ISPB; only separators. The same rules as `Boleto.GetInfo` |
+| `Boleto.Format` | Applied the 48 digit mask to anything starting with 8 | Only to 48 digits |
+| `Bank.GetByCode` | The string had to be only the number: `" 341 "` or `"0341"` | Reads the digits of the string, 3 at most |
+| `Bank.GetByIspb` | The string had to be only the number | Ignores the formatting; an ISPB can have letters |
+| `BankAccount.IsValid` | Checked almost every bank with modulus 10 or 11 of the account | The rule of Banco do Brasil, Santander, Banrisul, Caixa, Bradesco, Nubank, Itaú, HSBC and Citibank, with their lengths and the `X` and `P` digits. Many values that were valid are not |
+| `CreditCard.IsValid` | Accepted separators at the ends and floating point numbers | Only between digits; only integers |
+| `Iban.IsValid`, `Iban.GetInfo` | Letters and digits in any position | The layout of the Brazilian IBAN: the branch and the account are digits, the account type is a letter |
+| `Iban.Parse` | Took `string` | Takes `obj` |
+| `PixKey.GetInfo`, `PixKey.IsValid` | The email followed `Email.IsValid`; rejected an alphanumeric CNPJ; ignored letters around a phone number | The email follows the DICT (`fulano@example` is a key); accepts the CNPJ; rejects the letters |
+| `PixPayload.IsValid`, `PixPayload.GetInfo` | Did not check the key, the URL, the currency, the amount, the txid or the lengths; rejected a name with accents | Checks them; the CRC is over UTF-8 |
+| `PixPayload.GetInfo` | `WithdrawalFacilitator` came from the field 62-07 | From the field 03 of the account. `PixPayloadInfo` has a new `Description`. A dynamic payload has no `Amount` or `Txid` |
+
 # 2.2.0
 
 Adding new validators: 

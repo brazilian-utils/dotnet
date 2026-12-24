@@ -419,8 +419,8 @@ Validates a Brazilian bank account (bank, branch, account and check digit), reco
 ```csharp
 using BrazilianUtils;
 
-// Generic fallback (modulus 10 or modulus 11)
-BankAccount.IsValid({ BankCode = "341"; Agency = "1234"; Account = "12345"; Digit = "5" });  // true
+// Itaú: modulus 10 of the branch and the account
+BankAccount.IsValid({ BankCode = "341"; Agency = "7554"; Account = "88828"; Digit = "4" });  // true
 
 // Nubank: check digit via the Verhoeff algorithm
 BankAccount.IsValid({ BankCode = "260"; Agency = "0001"; Account = "1234567"; Digit = "9" }); // true
@@ -480,7 +480,7 @@ Validates a Pix BR Code payload ("copia e cola"): TLV structure, CRC-16 and the 
 ```csharp
 using BrazilianUtils;
 
-var payload = "00020101021126380014br.gov.bcb.pix0116user@example.com5204000053039865802BR5910LOJA TESTE6009SAO PAULO6304C50B";
+var payload = "00020101021126380014br.gov.bcb.pix0116user@example.com5204000053039865802BR5910LOJA TESTE6009SAO PAULO62070503***6304AF63";
 
 PixPayload.IsValid(payload);  // true
 PixPayload.GetInfo(payload).Value.MerchantName;  // "LOJA TESTE"
