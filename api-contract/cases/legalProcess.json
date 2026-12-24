@@ -1612,6 +1612,33 @@
             "returns": true
           },
           "note": "decided by the maintainer on 2026-12-24, as the reference (JS) does: the filing year has no upper limit"
+        },
+        {
+          "id": "legalProcess.isValid#[\"79173484620262020000\"]",
+          "args": [
+            "79173484620262020000"
+          ],
+          "expect": {
+            "returns": false
+          }
+        },
+        {
+          "id": "legalProcess.isValid#[\"26102246220263030000\"]",
+          "args": [
+            "26102246220263030000"
+          ],
+          "expect": {
+            "returns": false
+          }
+        },
+        {
+          "id": "legalProcess.isValid#[\"00001005820081010000\"]",
+          "args": [
+            "00001005820081010000"
+          ],
+          "expect": {
+            "returns": false
+          }
         }
       ]
     },

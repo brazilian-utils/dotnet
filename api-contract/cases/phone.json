@@ -3305,6 +3305,15 @@
             "returns": false
           },
           "note": "JavaScript's own test: when the value holds a character that is not part of a phone mask"
+        },
+        {
+          "id": "phone.isValidLandline#area-code-23-does-not-exist",
+          "args": [
+            "2330000000"
+          ],
+          "expect": {
+            "returns": false
+          }
         }
       ]
     },
