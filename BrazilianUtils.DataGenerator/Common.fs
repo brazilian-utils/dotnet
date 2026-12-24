@@ -126,6 +126,10 @@ let criarItem (campos: (string * string) list) : JsonObject =
 /// O código de um item é a primeira propriedade dele.
 let obterCodigo (item: JsonObject) : string = (Seq.head item).Value.GetValue<string>()
 
+/// Quando a fonte repete um código, vale a última linha dele.
+let manterUltimo (itens: JsonObject list) : JsonObject list =
+    itens |> List.rev |> List.distinctBy obterCodigo |> List.rev
+
 /// Pasta das tabelas, a partir da raiz do repositório.
 let pastaDeDados : Lazy<string> =
     lazy (
