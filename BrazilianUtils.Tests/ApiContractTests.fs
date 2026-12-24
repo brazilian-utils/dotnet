@@ -32,10 +32,18 @@ open BrazilianUtils
 let private str i (args: JsonNode[]) : string =
     if i >= args.Length || isNull args.[i] then null else args.[i].GetValue<string>()
 
+/// Uma data nos casos: `{ "$date": "aaaa-mm-dd" }`.
+let private (|Data|_|) (n: JsonNode) : DateTime option =
+    match n with
+    | :? JsonObject as o when o.ContainsKey "$date" ->
+        Some(DateTime.Parse(o.["$date"].GetValue<string>(), CultureInfo.InvariantCulture))
+    | _ -> None
+
 /// O valor .NET equivalente a um valor JSON, para as funções que recebem `obj`.
 let private paraObj (n: JsonNode) : obj =
     match n with
     | null -> null
+    | Data dia -> box dia
     | n when n.GetValueKind() = Text.Json.JsonValueKind.String -> box (n.GetValue<string>())
     | n when n.GetValueKind() = Text.Json.JsonValueKind.Number ->
         match Int64.TryParse(n.ToJsonString(), NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture) with
@@ -69,9 +77,14 @@ let private lista<'T> nome i args : 'T list option =
 let private textos nome i args : string list option = lista nome i args
 let private inteiros nome i args : int list option = lista nome i args
 
-let private paraData (texto: string) = DateTime.Parse(texto, CultureInfo.InvariantCulture)
-let private dia i args = paraData (str i args)
-let private data nome i args = texto nome i args |> Option.map paraData
+/// Uma data. Outro tipo de valor é um erro, como em `str`.
+let private paraData (n: JsonNode) : DateTime =
+    match n with
+    | Data dia -> dia
+    | _ -> raise (InvalidOperationException "não é uma data")
+
+let private dia i (args: JsonNode[]) = paraData args.[i]
+let private data nome i args = opcao nome i args |> Option.map paraData
 
 /// `date.getHolidays` recebe só o ano ou `{ year, stateCode }`.
 let private ano i (args: JsonNode[]) : int =
@@ -287,7 +300,7 @@ let registry: IDictionary<string, JsonNode[] -> obj> =
         "date.addBusinessDays",
             fun a ->
                 box (
-                    Date.AddBusinessDays (dia 0 a) (int (str 1 a))
+                    Date.AddBusinessDays (dia 0 a) (a.[1].GetValue<int>())
                         (Some
                             { IncludeOptionalHolidays = logico "includeOptional" 2 a
                               State = texto "stateCode" 2 a })
@@ -295,7 +308,7 @@ let registry: IDictionary<string, JsonNode[] -> obj> =
         "date.subBusinessDays",
             fun a ->
                 box (
-                    Date.SubBusinessDays (dia 0 a) (int (str 1 a))
+                    Date.SubBusinessDays (dia 0 a) (a.[1].GetValue<int>())
                         (Some
                             { IncludeOptionalHolidays = logico "includeOptional" 2 a
                               State = texto "stateCode" 2 a })
@@ -318,11 +331,16 @@ let registry: IDictionary<string, JsonNode[] -> obj> =
                 )
         "date.convertToWords",
             fun a ->
-                if a.Length < 2 then
+                if a.Length < 2 && not (a.[0] :? JsonObject) then
                     box (Date.ConvertToWords (str 0 a))
                 else
                     box (Date.ConvertToWordsWithOptions (valor 0 a) (texto "style" 1 a) (logico "weekday" 1 a))
-        "date.getHolidays", fun a -> box (Date.GetHolidaysWithOptions (ano 0 a) (texto "stateCode" 0 a))
+        "date.getHolidays",
+            fun a ->
+                if a.[0] :? JsonObject then
+                    box (Date.GetHolidaysWithOptions (ano 0 a) (texto "stateCode" 0 a))
+                else
+                    box (Date.GetHolidays (ano 0 a))
         "date.isHoliday",
             fun a ->
                 box (Date.IsHoliday(data "targetDate" 0 a |> Option.map (fun d -> { Date = d; State = texto "stateCode" 0 a })))
@@ -631,8 +649,13 @@ let rec toJson (o: obj) : JsonNode =
     | :? decimal
     | :? float
     | :? float32 -> JsonNode.Parse(Convert.ToString(o, CultureInfo.InvariantCulture))
-    | :? DateTime as d -> JsonValue.Create(d.ToString("o"))
+    | :? DateTime as d -> JsonValue.Create(d.ToString("yyyy-MM-dd"))
     | :? DateOnly as d -> JsonValue.Create(d.ToString("yyyy-MM-dd"))
+    | :? Map<string, string> as m ->
+        let obj = JsonObject()
+        for kv in m do
+            obj.[kv.Key] <- JsonValue.Create kv.Value
+        obj
     | :? IDictionary as d ->
         let obj = JsonObject()
         for k in d.Keys do
