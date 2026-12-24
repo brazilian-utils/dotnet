@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="Common.fs" />
+    <Compile Include="Xlsx.fs" />
+    <Compile Include="AreaCode.fs" />
+    <Compile Include="Bank.fs" />
+    <Compile Include="Cbo.fs" />
+    <Compile Include="Cest.fs" />
+    <Compile Include="Cid10.fs" />
+    <Compile Include="ClassTrib.fs" />
+    <Compile Include="Isbn.fs" />
+    <Compile Include="Nbs.fs" />
+    <Compile Include="Ncm.fs" />
+    <Compile Include="ServiceItem.fs" />
+    <Compile Include="Program.fs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="Sources\cbo2002-ocupacao.csv" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>
