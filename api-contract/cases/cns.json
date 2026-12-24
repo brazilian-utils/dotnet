@@ -596,6 +596,15 @@
             "returns": false
           },
           "note": "JavaScript docs example (not a non-negative safe integer)"
+        },
+        {
+          "id": "cns.isValid#[\"101436706510883\"]",
+          "args": [
+            "101436706510883"
+          ],
+          "expect": {
+            "returns": false
+          }
         }
       ]
     },
