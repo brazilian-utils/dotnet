@@ -11,7 +11,11 @@ let private geradores : (string * (unit -> Tabela list)) list =
     [ "area-code", (fun () -> [ AreaCode.gerar () ])
       "bank", (fun () -> [ Bank.gerar () ])
       "cbo", (fun () -> [ Cbo.gerar () ])
-      "ncm", (fun () -> [ Ncm.gerar () ]) ]
+      "cest", (fun () -> [ Cest.gerar () ])
+      "class-trib", ClassTrib.gerar
+      "nbs", (fun () -> [ Nbs.gerar () ])
+      "ncm", (fun () -> [ Ncm.gerar () ])
+      "service-item", (fun () -> [ ServiceItem.gerar () ]) ]
 
 let private executar (nome: string, gerar: unit -> Tabela list) : bool =
     try

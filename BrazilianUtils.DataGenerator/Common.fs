@@ -5,6 +5,7 @@ open System
 open System.IO
 open System.IO.Compression
 open System.Net.Http
+open System.Security.Cryptography.X509Certificates
 open System.Text
 open System.Text.Encodings.Web
 open System.Text.Json
@@ -26,9 +27,16 @@ type Tabela =
 
 let private tentativas = 3
 
-/// Baixa um arquivo, com novas tentativas em falha de rede ou erro 429/5xx.
-let baixarCom (cabecalhos: (string * string) list) (url: string) : byte[] =
-    use cliente = new HttpClient(Timeout = TimeSpan.FromMinutes 2.0)
+/// Baixa um arquivo, com novas tentativas em falha de rede ou erro 429/5xx. Os
+/// certificados completam a cadeia de um servidor que não a envia inteira; eles
+/// não passam a ser confiáveis por si.
+let baixarComCertificados (certificados: X509Certificate2 list) (cabecalhos: (string * string) list) (url: string) : byte[] =
+    use conexao = new SocketsHttpHandler()
+    if not certificados.IsEmpty then
+        let politica = X509ChainPolicy(RevocationMode = X509RevocationMode.NoCheck)
+        politica.ExtraStore.AddRange(Array.ofList certificados)
+        conexao.SslOptions.CertificateChainPolicy <- politica
+    use cliente = new HttpClient(conexao, Timeout = TimeSpan.FromMinutes 2.0)
     for nome, valor in cabecalhos do
         cliente.DefaultRequestHeaders.TryAddWithoutValidation(nome, valor) |> ignore
 
@@ -53,13 +61,17 @@ let baixarCom (cabecalhos: (string * string) list) (url: string) : byte[] =
 
     tentar 1
 
-let baixar (url: string) : byte[] = baixarCom [] url
+let baixar (url: string) : byte[] = baixarComCertificados [] [] url
 
 /// Decodifica um texto em UTF-8, sem a marca de ordem de bytes.
 let lerUtf8 (conteudo: byte[]) : string = (Encoding.UTF8.GetString conteudo).TrimStart('\uFEFF')
 
 /// Decodifica um texto em ISO-8859-1.
 let lerLatin1 (conteudo: byte[]) : string = Encoding.Latin1.GetString conteudo
+
+let existeNoZip (nome: string) (zip: byte[]) : bool =
+    use arquivo = new ZipArchive(new MemoryStream(zip), ZipArchiveMode.Read)
+    not (isNull (arquivo.GetEntry nome))
 
 /// Conteúdo de um arquivo de dentro de um zip.
 let lerArquivoDoZip (nome: string) (zip: byte[]) : byte[] =

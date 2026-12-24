@@ -9,15 +9,21 @@
 
   <ItemGroup>
     <Compile Include="Common.fs" />
+    <Compile Include="Xlsx.fs" />
     <Compile Include="AreaCode.fs" />
     <Compile Include="Bank.fs" />
     <Compile Include="Cbo.fs" />
+    <Compile Include="Cest.fs" />
+    <Compile Include="ClassTrib.fs" />
+    <Compile Include="Nbs.fs" />
     <Compile Include="Ncm.fs" />
+    <Compile Include="ServiceItem.fs" />
     <Compile Include="Program.fs" />
   </ItemGroup>
 
   <ItemGroup>
     <Content Include="Sources\cbo2002-ocupacao.csv" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Sources\isrg-root-yr-by-x1.pem" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>
