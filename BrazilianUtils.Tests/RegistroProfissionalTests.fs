@@ -18,6 +18,14 @@ let private validar conselho estado valor =
 let shouldBeValid (conselho: string) (valor: string) = Assert.True(validar conselho None valor)
 
 [<Theory>]
+[<InlineData("OAB", "123456SP")>]
+[<InlineData("CRM", "123456SP")>]
+[<InlineData("CRO", "12345SP")>]
+[<InlineData("CRP", "0612345")>]
+[<InlineData("CRC", "SP123456O3")>]
+let shouldNotRequirePunctuation (conselho: string) (valor: string) = Assert.True(validar conselho None valor)
+
+[<Theory>]
 [<InlineData("OAB", "123/SP")>]
 [<InlineData("OAB", "123456/XX")>]
 [<InlineData("OAB", "123456#SP")>]
