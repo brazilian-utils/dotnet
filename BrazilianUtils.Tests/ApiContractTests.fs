@@ -292,7 +292,8 @@ let registry: IDictionary<string, JsonNode[] -> obj> =
                     Date.AddBusinessDays (dia 0 a) (int (str 1 a))
                         (Some
                             { IncludeOptionalHolidays = logico "includeOptional" 2 a
-                              State = texto "stateCode" 2 a })
+                              State = texto "stateCode" 2 a
+                              IncludeSaturday = logico "includeSaturday" 2 a })
                 )
         "date.subBusinessDays",
             fun a ->
@@ -300,7 +301,8 @@ let registry: IDictionary<string, JsonNode[] -> obj> =
                     Date.SubBusinessDays (dia 0 a) (int (str 1 a))
                         (Some
                             { IncludeOptionalHolidays = logico "includeOptional" 2 a
-                              State = texto "stateCode" 2 a })
+                              State = texto "stateCode" 2 a
+                              IncludeSaturday = logico "includeSaturday" 2 a })
                 )
         "date.differenceInBusinessDays",
             fun a ->
@@ -308,7 +310,8 @@ let registry: IDictionary<string, JsonNode[] -> obj> =
                     Date.DifferenceInBusinessDays (dia 0 a) (dia 1 a)
                         (Some
                             { IncludeOptionalHolidays = logico "includeOptional" 2 a
-                              State = texto "stateCode" 2 a })
+                              State = texto "stateCode" 2 a
+                              IncludeSaturday = logico "includeSaturday" 2 a })
                 )
         "date.isBusinessDay",
             fun a ->
@@ -316,12 +319,13 @@ let registry: IDictionary<string, JsonNode[] -> obj> =
                     Date.IsBusinessDay (dia 0 a)
                         (Some
                             { IncludeOptionalHolidays = logico "includeOptional" 1 a
-                              State = texto "stateCode" 1 a })
+                              State = texto "stateCode" 1 a
+                              IncludeSaturday = logico "includeSaturday" 1 a })
                 )
         "date.convertToWords",
             fun a ->
                 if a.Length < 2 then
-                    box (Date.ConvertToWords (str 0 a))
+                    box (Date.ConvertToWords (valor 0 a))
                 else
                     box (Date.ConvertToWordsWithOptions (valor 0 a) (texto "style" 1 a) (logico "weekday" 1 a))
         "date.getHolidays", fun a -> box (Date.GetHolidaysWithOptions (ano 0 a) (texto "stateCode" 0 a))

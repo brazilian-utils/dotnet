@@ -179,4 +179,4 @@ let IsValid (value: string) (state: string) : bool =
     | None -> false
     | Some regra ->
         let texto = lerCodigo value
-        regra (if uf = "SP" then (apenasAlfanumericos texto).ToUpperInvariant() else apenasDigitos texto)
+        regra (if uf = "SP" then apenasAlfanumericos texto else apenasDigitos texto)

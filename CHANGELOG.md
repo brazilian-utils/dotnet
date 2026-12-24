@@ -74,6 +74,24 @@ The functions that already existed now follow the contract shared by every brazi
 | `PixPayload.IsValid`, `PixPayload.GetInfo` | Did not check the key, the URL, the currency, the amount, the txid or the lengths; rejected a name with accents | Checks them; the CRC is over UTF-8 |
 | `PixPayload.GetInfo` | `WithdrawalFacilitator` came from the field 62-07 | From the field 03 of the account. `PixPayloadInfo` has a new `Description`. A dynamic payload has no `Amount` or `Txid` |
 
+## Currency, dates and text
+
+| Function | Before | Now |
+|---|---|---|
+| `Currency.Format` | `"abc"` and `null` returned `""`; `"R$ 1.234"` returned `""` | They return `0,00`; `1.234,00` |
+| `Currency.Parse` | The last separator was always the decimal one: `"R$ 1.234"`, `"1,00-"` and `"(R$ 1,00)"` returned 0 | It is a thousands separator when 3 or more digits follow it: `1234`. Other characters are ignored: `1` |
+| `Currency.ConvertToWords` | A negative value was rounded down: `-0.001` was `menos um centavo` | Truncated toward zero: `zero reais` |
+| `Currency.ConvertToWords` | Up to 999 trillion; read the cents of any value | Up to 999,999,999,999,999; ignores the cents above 90 trillion |
+| `Number.ConvertToWords`, `Currency.ConvertToWords`, `Date.ConvertToWords` | `mil duzentos`, `mil cem` | `mil e duzentos`, `mil e cem`: "e" also before a round hundred at the end |
+| `Date.ConvertToWords` | Took `string` and ignored spaces around it | Takes `obj`: a `DateTime`, a `DateOnly` or a string without spaces around it |
+| `Date.GetHolidays` | 13 holidays in every year, with today's list | Only the holidays whose law was in force in that year, and also `Páscoa` and `Eleições (primeiro turno)` |
+| `Date.GetHolidays` | Names such as `Confraternização Universal` and `Dia do Trabalho` | `Ano novo`, `Dia do trabalhador` |
+| `Date.IsHoliday`, `Date.IsBusinessDay`, `Date.AddBusinessDays`, `Date.SubBusinessDays`, `Date.DifferenceInBusinessDays` | Ignored `State` | Read the holidays of the state. An unknown state returns `false` or `None` |
+| `Date.BusinessDayOptions` | Two fields | Also `IncludeSaturday`. Add `IncludeSaturday = None` where the record is built |
+| `Email.IsValid` | Rejected `xn--` top-level domains; had no length limit | Accepts them; at most 254 characters, with 64 before the `@`, which cannot follow `'` |
+| `Text.Capitalize` | Knew 6 prepositions and 7 abbreviations; read only spaces as separators; any word with only roman numeral letters was uppercase (`MC`) | The full lists; hyphens, slashes, apostrophes and punctuation start a word (`Mogi-Guaçu`, `Dias d'Ávila`, `Recife/PE`); roman numerals up to XXXIX |
+| `Vin.IsValid` | Required the check digit; rejected spaces around the value | Does not check it, as Brazilian rules do not require it. Use `Vin.IsValidWithOptions value (Some true)` |
+
 # 2.2.0
 
 Adding new validators: 

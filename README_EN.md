@@ -611,7 +611,7 @@ Cnh.Generate();  // "04253983910"
 
 ### VIN (Chassis)
 
-Structurally validates a VIN (Vehicle Identification Number / chassis): 17 characters, none of the excluded letters `I`, `O`, `Q`, and the check digit at position 9 (North American rule).
+Structurally validates a VIN (Vehicle Identification Number / chassis): 17 characters, none of the excluded letters `I`, `O`, `Q`, and not all characters the same. The check digit at position 9 (North American rule) is only checked with `IsValidWithOptions`.
 
 #### Validate
 
@@ -1362,9 +1362,9 @@ Utilities for Brazilian Real (BRL) currency formatting and text conversion.
 ```csharp
 using BrazilianUtils;
 
-Currency.formatCurrency(1234.56M);   // Some "R$ 1.234,56"
-Currency.formatCurrency(-1234.56M);  // Some "R$ -1.234,56"
-Currency.formatCurrency(0M);         // Some "R$ 0,00"
+Currency.Format(1234.56M);         // "1.234,56"
+Currency.Format("R$ 1.234");       // "1.234,00"
+Currency.Parse("R$ 1.234,56");     // 1234.56
 Currency.FormatWithOptions(1234.56M, Some true, None);     // "R$ 1.234,56"
 Currency.FormatWithOptions(-1234.56M, None, Some 3);       // "-1.234,560"
 ```
@@ -1372,23 +1372,23 @@ Currency.FormatWithOptions(-1234.56M, None, Some 3);       // "-1.234,560"
 #### Convert to Text
 
 ```csharp
-Currency.convertRealToText(1523.45M);
-// Some "Mil, quinhentos e vinte e três reais e quarenta e cinco centavos"
+Currency.ConvertToWords(1523.45M);
+// "mil quinhentos e vinte e três reais e quarenta e cinco centavos"
 
-Currency.convertRealToText(1.00M);
-// Some "Um real"
+Currency.ConvertToWords(1.00M);
+// "um real"
 
-Currency.convertRealToText(0.50M);
-// Some "Cinquenta centavos"
+Currency.ConvertToWords(0.50M);
+// "cinquenta centavos"
 
-Currency.convertRealToText(0.00M);
-// Some "Zero reais"
+Currency.ConvertToWords(0.00M);
+// "zero reais"
 
-Currency.convertRealToText(-100.00M);
-// Some "Menos cem reais"
+Currency.ConvertToWords(-100.00M);
+// "menos cem reais"
 
-Currency.convertRealToText(1000000.00M);
-// Some "Um milhão de reais"
+Currency.ConvertToWords(1000000.00M);
+// "um milhão de reais"
 ```
 
 ---
@@ -1403,7 +1403,7 @@ Converts an integer (the fractional part is truncated) to its Brazilian Portugue
 using BrazilianUtils;
 
 Number.ConvertToWords(1235.0);  // "mil duzentos e trinta e cinco"
-Number.ConvertToWords(-3.0);    // "menos três"
+Number.ConvertToWords(1200.0);  // "mil e duzentos"
 Number.ConvertToWordsWithOptions(2.0, Some "feminine");  // "duas"
 ```
 
@@ -1468,7 +1468,7 @@ General utilities for capitalizing and removing accents from Brazilian text (nam
 using BrazilianUtils;
 
 Text.Capitalize("jose da silva");  // "Jose da Silva"
-Text.Capitalize("empresa ltda");   // "Empresa LTDA"
+Text.Capitalize("empresa ltda, recife/pe");  // "Empresa LTDA, Recife/PE"
 Text.CapitalizeWithOptions("ana dos santos", Some [], None);  // "Ana Dos Santos"
 ```
 
