@@ -360,7 +360,7 @@
       "id": "cnh.isValid",
       "level": "core",
       "summary": "Checks whether a CNH is valid.",
-      "description": "Validates a CNH registry number: 9 digits plus 2 check digits (Resolução CONTRAN nº 886/2021, art. 4º).\n\n- The function ignores whitespace, dots, hyphens and slashes, in any number and position (`000000001/19` and `000000001-19` are read as `00000000119`). Any other character makes the value invalid. Until 2.4.0 a slash made the value invalid.\n- Rejects a value whose 11 digits are all the same.\n- Exactly 11 digits are required once the ignored characters are removed.\n- Only a string is read. Any other type returns `false`.\n- No official text publishes the check-digit weights. Resolução CONTRAN nº 886/2021, art. 4º, and Resolução CONTRAN nº 1.020/2025, art. 10, give only the layout (9 characters and 2 check digits). The algorithm follows a community reference.\n- Pending decision (findings §1): the reference (JS) keeps a remainder of 1 in the first check digit as `1`, as real registry numbers do (art. 4º § 1º says `0`). Python and Erlang use a different (2022) algorithm.",
+      "description": "Validates a CNH registry number: 9 digits plus 2 check digits (Resolução CONTRAN nº 886/2021, art. 4º).\n\n- The function ignores whitespace, dots, hyphens and slashes, in any number and position (`000000001/19` and `000000001-19` are read as `00000000119`). Any other character makes the value invalid. Until 2.4.0 a slash made the value invalid.\n- Rejects a value whose 11 digits are all the same.\n- Exactly 11 digits are required once the ignored characters are removed.\n- Only a string is read. Any other type returns `false`.\n- No official text publishes the check-digit weights. Resolução CONTRAN nº 886/2021, art. 4º, and Resolução CONTRAN nº 1.020/2025, art. 10, give only the layout (9 characters and 2 check digits). The algorithm follows a community reference.\n- The first check digit is the remainder of the weighted sum by 11, and a remainder of 10 gives 0. In that case, 2 is subtracted from the remainder of the second one. A remainder of 1 stays `1`: the rule of art. 4º § 1º (0 or 1 gives 0) reads as the one of the mirror number, which has a single check digit.",
       "params": [
         {
           "name": "value",
@@ -507,7 +507,7 @@
           "expect": {
             "returns": true
           },
-          "note": "valid CNH for go, javascript, ruby and rust; python implements the 2022 CNH algorithm and rejects it: confirm which rule the contract follows (docs/findings.md)"
+          "note": "the first remainder is 10, so 2 is subtracted from the second one; Python and Erlang leave that step out (docs/findings.md)"
         },
         {
           "id": "cnh.isValid#[\"00000000119\"]",
