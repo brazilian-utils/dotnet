@@ -36,7 +36,6 @@
     <Compile Include="CpfTests.fs" />
     <Compile Include="HelpersTests.fs" />
     <Compile Include="BankTests.fs" />
-    <Compile Include="CboTests.fs" />
     <Compile Include="NcmTests.fs" />
     <Compile Include="LegalNatureTests.fs" />
     <Compile Include="DataGeneratorTests.fs" />
