@@ -130,3 +130,8 @@ let shouldFillMissingNcmDescription () =
     Assert.Equal("atual", itens.["00001000"].["description"].GetValue<string>())
     Assert.Equal("da fonte", itens.["00011000"].["description"].GetValue<string>())
     Assert.False(itens.["99999999"].ContainsKey "description")
+
+[<Fact>]
+let shouldKeepLastRowOfRepeatedCode () =
+    let itens = (tabela [ "1", "primeira"; "2", "b"; "1", "última" ]).Itens
+    Assert.Equal<string list>([ "2|b"; "1|última" ], emTexto (manterUltimo itens))

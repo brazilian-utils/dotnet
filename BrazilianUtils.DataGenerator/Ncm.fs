@@ -34,7 +34,7 @@ let ler (hoje: DateOnly) (json: string) : JsonObject list =
               criarItem [ "code", codigo.Replace(".", ""); "description", limparDescricao (campo "Descricao") ] ]
 
 let montar (hoje: DateOnly) (atuais: JsonObject list) (json: string) : Tabela =
-    let daFonte = ler hoje json
+    let daFonte = manterUltimo (ler hoje json)
     if daFonte.Length < 10000 then failwithf "A tabela NCM tem só %d códigos em vigor" daFonte.Length
     // Um código que está na tabela sem descrição recebe a da fonte.
     let codigosDaFonte = daFonte |> List.map obterCodigo |> Set.ofList

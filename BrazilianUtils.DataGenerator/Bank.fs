@@ -28,6 +28,6 @@ let montar (csv: string) : Tabela =
       Nota = "Every STR participant that has a compensation code (COMPE), as published by Banco Central do Brasil."
       Minimo = 400
       Extras = []
-      Itens = ler csv }
+      Itens = manterUltimo (ler csv) }
 
 let gerar () : Tabela = baixar url |> lerUtf8 |> montar
