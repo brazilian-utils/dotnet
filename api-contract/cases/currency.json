@@ -328,6 +328,24 @@
             "returns": ""
           },
           "note": "decided by the maintainer on 2026-12-24, as the reference (JS) does: input that is not an amount gives an empty string, not null"
+        },
+        {
+          "id": "currency.convertToWords#cents-above-ten-million",
+          "args": [
+            21000000.74
+          ],
+          "expect": {
+            "returns": "vinte e um milhões de reais e setenta e quatro centavos"
+          }
+        },
+        {
+          "id": "currency.convertToWords#cents-above-a-billion",
+          "args": [
+            5084974773.48
+          ],
+          "expect": {
+            "returns": "cinco bilhões oitenta e quatro milhões novecentos e setenta e quatro mil setecentos e setenta e três reais e quarenta e oito centavos"
+          }
         }
       ]
     },

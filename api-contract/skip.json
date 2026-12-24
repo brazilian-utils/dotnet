@@ -631,7 +631,7 @@
   "phone.format#[9007199254740992]": "does not apply: the F# parameter type does not accept this value",
   "phone.format#[\"+5511988887777\"]": "fails today: expected \"11988-8877\", got \"55119-8888\"",
   "phone.format#[\"+55 55 98888-7777\"]": "fails today: expected \"55988-8877\", got \"55559-8888\"",
-  "phone.generate#[\"mobile\"]": "fails today: expected /^\\d{2}9\\d{8}$/, got \"66753942733\"",
+  "phone.generate#[\"mobile\"]": "fails today: expected /^\\d{2}9\\d{8}$/, got \"17804868492\"",
   "phone.isValid#[\"+5511987654321\"]": "fails today: expected true, got false",
   "phone.isValid#[\"+55 11 98765-4321\"]": "fails today: expected true, got false",
   "phone.isValid#[\"+55 (11) 98765-4321\"]": "fails today: expected true, got false",
