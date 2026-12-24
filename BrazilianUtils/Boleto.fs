@@ -213,7 +213,10 @@ let private calcularVencimento (fator: int) (referencia: DateTime) : DateTime op
         let dias = (referencia.Date - dataBaseDoFator).Days - fator
         let ciclo = max 0 (int (floor (float dias / float cicloDoFator)))
         let candidatos =
-            [ ciclo; ciclo + 1 ] |> List.map (fun c -> dataBaseDoFator.AddDays(float (c * cicloDoFator + fator)))
+            [ ciclo; ciclo + 1 ]
+            |> List.map (fun c -> c * cicloDoFator + fator)
+            |> List.filter (fun dias -> dias <= (DateTime.MaxValue - dataBaseDoFator).Days)
+            |> List.map (fun dias -> dataBaseDoFator.AddDays(float dias))
         let diferenca (data: DateTime) = (data - referencia.Date).Days
         candidatos
         |> List.tryFind (fun data -> diferenca data >= -3000 && diferenca data <= 5500)

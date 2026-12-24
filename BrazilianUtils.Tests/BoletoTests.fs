@@ -101,3 +101,11 @@ let shouldGetInfoResolveExpirationDate (value: string) (referencia: string) (ven
     let data (texto: string) = System.DateTime.Parse(texto, System.Globalization.CultureInfo.InvariantCulture)
     let info = Boleto.GetInfo value (Some (data referencia))
     Assert.Equal(Option.ofObj vencimento |> Option.map data, info.Value.ExpirationDate)
+
+[<Theory>]
+[<InlineData("0001-01-01", "2018-07-15")>]
+[<InlineData("9999-12-31", "9977-08-19")>]
+let shouldGetInfoWithExtremeReferenceDate (referencia: string) (vencimento: string) =
+    let data (texto: string) = System.DateTime.Parse(texto, System.Globalization.CultureInfo.InvariantCulture)
+    let info = Boleto.GetInfo "00190000090114971860168524522114675860000102656" (Some (data referencia))
+    Assert.Equal(Some (data vencimento), info.Value.ExpirationDate)
