@@ -10,11 +10,16 @@ open Xunit
 [<InlineData("00198.10001 00030.212237 00217.236553 1 35742800321323")>]
 // Teste de regressão: cálculo do dígito verificador parcial resultava em 10 em vez de 0
 // quando o resto da divisão por 10 era 0 (ver issue #11 do GitHub).
-[<InlineData("97371333807262473178110801326777363116566701065")>]
+[<InlineData("61097350405320676373193781366914363387641647256")>]
 let shouldBeValid boleto =
     boleto
     |> Boleto.IsValid
     |> Assert.True
+
+[<Theory>]
+[<InlineData("846100000005246100291102005460339004695895061080")>]
+[<InlineData("98800000060114971860168524522114100000018236120")>]
+let shouldBeValidOutsideBankSlips (boleto: string) = Assert.True(Boleto.IsValid boleto)
 
 [<Theory>]
 [<InlineData("")>]
@@ -23,6 +28,8 @@ let shouldBeValid boleto =
 [<InlineData("42297 03006 00002 695286 85088 140422 9 75840000044415")>]
 [<InlineData("4191000000000000001753980229122525005423000")>]
 [<InlineData("00198.10005 00030.212237 00217.236553 1 35742800321323")>]
+[<InlineData("97371333807262473178110801326777363116566701065")>] // moeda 7
+[<InlineData("Boleto 0019000009 01149.718601 68524.522114 6 75860000102656")>]
 let shouldBeInvalid boleto =
     boleto
     |> Boleto.IsValid

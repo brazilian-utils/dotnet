@@ -25,6 +25,7 @@
     <Compile Include="GtinTests.fs" />
     <Compile Include="IsbnTests.fs" />
     <Compile Include="PixPayloadTests.fs" />
+    <Compile Include="PaymentTests.fs" />
     <Compile Include="CnhTests.fs" />
     <Compile Include="Cid10Tests.fs" />
     <Compile Include="LicensePlateTests.fs" />

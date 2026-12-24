@@ -337,7 +337,7 @@ AreaCode.GetByMunicipalityCode("3550308");  // Some 11
 
 ### Boleto
 
-Valida boletos bancários brasileiros nos formatos de código de barras (44 dígitos) e linha digitável (47 dígitos).
+Valida boletos bancários brasileiros nos formatos de código de barras (44 dígitos) e linha digitável (47 dígitos, ou 48 na arrecadação).
 
 #### Validar
 
@@ -419,8 +419,8 @@ Valida uma conta bancária brasileira (banco, agência, conta e dígito verifica
 ```csharp
 using BrazilianUtils;
 
-// Fallback genérico (módulo 10 ou módulo 11)
-BankAccount.IsValid({ BankCode = "341"; Agency = "1234"; Account = "12345"; Digit = "5" });  // true
+// Itaú: módulo 10 da agência e da conta
+BankAccount.IsValid({ BankCode = "341"; Agency = "7554"; Account = "88828"; Digit = "4" });  // true
 
 // Nubank: dígito verificador pelo algoritmo de Verhoeff
 BankAccount.IsValid({ BankCode = "260"; Agency = "0001"; Account = "1234567"; Digit = "9" }); // true
@@ -480,7 +480,7 @@ Valida um payload de BR Code do Pix ("copia e cola"): estrutura TLV, CRC-16 e os
 ```csharp
 using BrazilianUtils;
 
-var payload = "00020101021126380014br.gov.bcb.pix0116user@example.com5204000053039865802BR5910LOJA TESTE6009SAO PAULO6304C50B";
+var payload = "00020101021126380014br.gov.bcb.pix0116user@example.com5204000053039865802BR5910LOJA TESTE6009SAO PAULO62070503***6304AF63";
 
 PixPayload.IsValid(payload);  // true
 PixPayload.GetInfo(payload).Value.MerchantName;  // "LOJA TESTE"

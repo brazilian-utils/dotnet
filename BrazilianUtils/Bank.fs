@@ -22,20 +22,12 @@ let private bancos =
                 Name = item.GetProperty("name").GetString() } ]
     )
 
-let private paraTexto (value: obj) : string =
-    match value with
-    | :? string as s -> s.Trim()
-    | :? int as i -> string i
-    | :? int64 as i -> string i
-    | _ -> ""
-
-/// Índice numérico de um campo da lista. Quando o valor se repete, vale o
-/// primeiro banco.
+/// Índice de um campo da lista. Quando o valor se repete, vale o primeiro banco.
 let private indexarPor (campo: BankInfo -> string) =
     lazy (
-        let dicionario = System.Collections.Generic.Dictionary<int, BankInfo>()
+        let dicionario = System.Collections.Generic.Dictionary<string, BankInfo>()
         for banco in bancos.Value do
-            dicionario.TryAdd(int (campo banco), banco) |> ignore
+            dicionario.TryAdd(campo banco, banco) |> ignore
         dicionario
     )
 
@@ -45,25 +37,18 @@ let internal codigosCompe = lazy (bancos.Value |> List.map (fun b -> b.Code) |> 
 let private bancoPorCodigo = indexarPor (fun b -> b.Code)
 let private bancoPorIspb = indexarPor (fun b -> b.Ispb)
 
-let private procurar (indice: Lazy<System.Collections.Generic.Dictionary<int, BankInfo>>) (numero: int) =
-    match indice.Value.TryGetValue(numero) with
-    | true, banco -> Some banco
-    | false, _ -> None
+let private procurar (indice: Lazy<System.Collections.Generic.Dictionary<string, BankInfo>>) (tamanho: int) (codigo: string) =
+    match indice.Value.TryGetValue(codigo.PadLeft(tamanho, '0')) with
+    | true, banco when codigo <> "" -> Some banco
+    | _ -> None
 
-/// Consulta um banco pelo código COMPE (3 dígitos, aceita sem zeros à
-/// esquerda ou como número).
-let GetByCode (code: obj) : BankInfo option =
-    let texto = paraTexto code
-    match Int32.TryParse(texto) with
-    | false, _ -> None
-    | true, numero -> procurar bancoPorCodigo numero
+/// Consulta um banco pelo código COMPE, com ou sem os zeros à esquerda. De uma
+/// string são lidos apenas os dígitos, no máximo 3.
+let GetByCode (code: obj) : BankInfo option = lerCodigo code |> apenasDigitos |> procurar bancoPorCodigo 3
 
-/// Consulta um banco pelo ISPB (8 dígitos, com ou sem zeros à esquerda).
-let GetByIspb (value: obj) : BankInfo option =
-    let texto = paraTexto value
-    match Int32.TryParse(texto) with
-    | false, _ -> None
-    | true, numero -> procurar bancoPorIspb numero
+/// Consulta um banco pelo ISPB (8 caracteres), com ou sem os zeros à esquerda e a
+/// formatação. O ISPB pode ter letras, como o CNPJ alfanumérico.
+let GetByIspb (value: obj) : BankInfo option = lerCodigo value |> apenasAlfanumericos |> procurar bancoPorIspb 8
 
 /// Retorna todos os bancos com código COMPE publicados pelo Banco Central.
 let List () : BankInfo list = bancos.Value
