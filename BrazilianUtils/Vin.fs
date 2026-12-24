@@ -42,9 +42,10 @@ let private pesos = [| 8; 7; 6; 5; 4; 3; 2; 10; 0; 9; 8; 7; 6; 5; 4; 3; 2 |]
 ///     IsValidWithOptions "9BWZZZ377VT004251" None = true
 ///     IsValidWithOptions "9BWZZZ377VT004251" (Some true) = false
 let IsValidWithOptions (value: string) (checkDigit: bool option) : bool =
-    let vin = if isNull value then "" else value.Trim().ToUpperInvariant()
-    let valores = if vin |> Seq.forall Char.IsAscii then vin |> Seq.map valorCaractere |> Seq.toArray else [||]
-    if vin.Length <> 17 || valores.Length <> 17 || valores |> Array.exists Option.isNone || vin |> Seq.forall ((=) vin.[0]) then
+    let texto = if isNull value then "" else value.Trim()
+    let vin = texto.ToUpperInvariant()
+    let valores = vin |> Seq.map valorCaractere |> Seq.toArray
+    if vin.Length <> 17 || not (Seq.forall Char.IsAscii texto) || valores |> Array.exists Option.isNone || vin |> Seq.forall ((=) vin.[0]) then
         false
     elif checkDigit <> Some true then
         true
