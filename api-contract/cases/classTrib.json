@@ -126,34 +126,34 @@
           "note": "JavaScript's own test: should pad a value with leading zeros, as a number or as a string"
         },
         {
-          "id": "classTrib.get#[\"620007\"]",
+          "id": "classTrib.get#[\"221002\"]",
           "args": [
-            "620007"
+            "221002"
           ],
           "expect": {
             "returns": {
-              "code": "620007",
-              "cst": "620",
-              "name": "Perecimento, deteriorização, roubo, furto ou extravio no regime monofásico",
-              "description": "Perecimento, deteriorização, roubo, furto ou extravio no regime monofásico sem estorno de crédito, observado o art. 47 da Lei Complementar nº 214, de 2025."
+              "code": "221002",
+              "cst": "221",
+              "name": "Incorporação imobiliária submetida ao regime especial de tributação",
+              "description": "Incorporação imobiliária submetida ao regime especial de tributação, observado o art. 485 da Lei Complementar nº 214, de 2025."
             }
           },
-          "note": "JavaScript's own test: should carry a code Informe Técnico 2025.002 v.1.60 created (620007)"
+          "note": "a code whose text did not change in the table of 2026-12-23, which corrected the one of 620007"
         },
         {
-          "id": "classTrib.get#[\"830001\"]",
+          "id": "classTrib.get#[\"800001\"]",
           "args": [
-            "830001"
+            "800001"
           ],
           "expect": {
             "returns": {
-              "code": "830001",
-              "cst": "830",
-              "name": "Documento com exclusão da BC da CBS e do IBS de energia elétrica fornecida pela distribuidora à UC",
-              "description": "Documento com exclusão da base de cálculo da CBS e do IBS refrente à energia elétrica fornecida pela distribuidora à unidade consumidora, conforme Art 28, parágrafos 3° e 4°."
+              "code": "800001",
+              "cst": "800",
+              "name": "Fusão, cisão ou incorporação",
+              "description": "Fusão, cisão ou incorporação, observado o art. 55 da Lei Complementar nº 214, de 2025."
             }
           },
-          "note": "JavaScript's own test: should keep the workbook text on one line, without the line breaks of its cells"
+          "note": "a code whose text did not change in the table of 2026-12-23, which corrected the one of 830001"
         },
         {
           "id": "classTrib.get#[\"220001\"]",
