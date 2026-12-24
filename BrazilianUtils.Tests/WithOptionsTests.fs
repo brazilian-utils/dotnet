@@ -87,6 +87,20 @@ let shouldRoundHalfAwayFromZero () =
     Assert.Equal("", Currency.FormatWithOptions nan None None)
 
 [<Fact>]
+let shouldNotSignAmountsThatRoundToZero () =
+    Assert.Equal("0,00", Currency.FormatWithOptions -0.0 None None)
+    Assert.Equal("0,00", Currency.FormatWithOptions -0.001 None None)
+    Assert.Equal("R$ 0", Currency.FormatWithOptions -0.4M (Some true) (Some 0))
+    Assert.Equal("-0,001", Currency.FormatWithOptions -0.001 None (Some 3))
+    Assert.Equal("-0,01", Currency.FormatWithOptions "-0,01" None None)
+
+[<Fact>]
+let shouldRejectVinWithNonAsciiLetter () =
+    // "ſ" (U+017F) vira "S" em maiúsculas.
+    Assert.False(Vin.IsValidWithOptions "1HGCM8263ſA004352" None)
+    Assert.True(Vin.IsValidWithOptions "1HGCM8263sA004352" None)
+
+[<Fact>]
 let shouldFormatNumbersBeyondDecimal () =
     let texto = Currency.FormatWithOptions 1e30 None (Some 0)
     Assert.Equal("1" + String.replicate 10 ".000", texto)
