@@ -22,6 +22,7 @@
         <Compile Include="Iban.fs" />
         <Compile Include="Certidao.fs" />
         <Compile Include="Passport.fs" />
+        <Compile Include="Suframa.fs" />
         <Compile Include="VoterId.fs" />
         <Compile Include="Renavam.fs" />
         <Compile Include="Pis.fs" />
@@ -50,6 +51,7 @@
         <Compile Include="Csosn.fs" />
         <Compile Include="Date.fs" />
         <Compile Include="NfeKey.fs" />
+        <Compile Include="NfseKey.fs" />
         <Compile Include="PixKey.fs" />
         <Compile Include="PixPayload.fs" />
     </ItemGroup>

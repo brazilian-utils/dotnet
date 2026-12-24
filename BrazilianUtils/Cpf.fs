@@ -70,3 +70,45 @@ let Generate () =
     baseCpf @ [firstCheckDigit] @ [secondCheckDigit]
     |> List.map (fun x -> x.ToString())
     |> String.concat ""
+
+/// Dados que os dígitos de um CPF informam.
+type CpfInfo =
+    { Base: string
+      FiscalRegion: int
+      States: string list
+      CheckDigits: string }
+
+/// Estados de cada região fiscal da Receita Federal (o 9º dígito do CPF),
+/// ordenados pelo nome.
+let private estadosPorRegiaoFiscal =
+    [| [ "RS" ]
+       [ "DF"; "GO"; "MT"; "MS"; "TO" ]
+       [ "AC"; "AP"; "AM"; "PA"; "RO"; "RR" ]
+       [ "CE"; "MA"; "PI" ]
+       [ "AL"; "PB"; "PE"; "RN" ]
+       [ "BA"; "SE" ]
+       [ "MG" ]
+       [ "ES"; "RJ" ]
+       [ "SP" ]
+       [ "PR"; "SC" ] |]
+
+/// Extrai os campos de um CPF: os 8 dígitos da base, a região fiscal em que ele
+/// foi emitido (com os estados dela) e os dígitos verificadores. Devolve None
+/// quando o CPF é inválido ou traz caracteres fora da máscara.
+///
+/// Examples:
+///     (GetInfo "123.456.789-09").Value.States = [ "PR"; "SC" ]
+let GetInfo (value: string) : CpfInfo option =
+    let padrao = @"\A[0-9]{3}[\s.\-/]*[0-9]{3}[\s.\-/]*[0-9]{3}[\s.\-/]*[0-9]{2}\z"
+    if isNull value
+       || not (System.Text.RegularExpressions.Regex.IsMatch(value.Trim(), padrao))
+       || not (IsValid value) then
+        None
+    else
+        let digitos = OnlyNumbers value
+        let regiao = charToInt digitos.[8]
+        Some
+            { Base = digitos.Substring(0, 8)
+              FiscalRegion = regiao
+              States = estadosPorRegiaoFiscal.[regiao]
+              CheckDigits = digitos.Substring(9) }
