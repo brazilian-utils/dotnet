@@ -201,3 +201,41 @@ let Parse (value: obj) : string =
 /// Remove os símbolos de formatação (espaço e ponto; mantém o restante).
 let RemoveSymbols (value: string) : string =
     if isNull value then "" else value.Replace(" ", "").Replace(".", "")
+
+/// Dados que os dígitos de um título de eleitor informam.
+type VoterIdInfo =
+    { SequentialNumber: string
+      FederativeUnion: string
+      StateCode: string option
+      CheckDigits: string }
+
+/// Estados na ordem do código do TSE: 01 é SP, 27 é TO; 28 é o exterior.
+let private estadosPorCodigoTse =
+    [ "SP"; "MG"; "RJ"; "RS"; "BA"; "PR"; "CE"; "PE"; "SC"; "GO"; "MA"; "PB"; "PA"; "ES"
+      "PI"; "RN"; "AL"; "MT"; "MS"; "DF"; "SE"; "AM"; "RO"; "AC"; "AP"; "RR"; "TO" ]
+
+/// Extrai os campos de um título de eleitor: o número sequencial, o código do
+/// TSE para a unidade da federação, a sigla do estado (None para o código 28,
+/// de títulos emitidos no exterior) e os dígitos verificadores.
+///
+/// Os zeros à esquerda do número sequencial podem ser omitidos. Devolve None
+/// quando o título é inválido.
+///
+/// Examples:
+///     (GetInfo "1023 8501 06 71").Value.StateCode = Some "PR"
+let GetInfo (value: string) : VoterIdInfo option =
+    let s = @"[\s.\-/]*"
+    let padrao = $@"\A{s}(?:(?:[0-9]{{1,4}}{s})?[0-9]{{4}}|[0-9]{{1,3}}){s}[0-9]{{2}}{s}[0-9]{{2}}{s}\z"
+    if isNull value || not (System.Text.RegularExpressions.Regex.IsMatch(value, padrao)) then
+        None
+    else
+        let titulo = (value |> String.filter Char.IsAsciiDigit).PadLeft(12, '0')
+        if not (isValid titulo) then
+            None
+        else
+            let unidade = titulo.Substring(8, 2)
+            Some
+                { SequentialNumber = titulo.Substring(0, 8)
+                  FederativeUnion = unidade
+                  StateCode = estadosPorCodigoTse |> List.tryItem (int unidade - 1)
+                  CheckDigits = titulo.Substring(10) }

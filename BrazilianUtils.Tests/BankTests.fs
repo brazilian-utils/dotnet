@@ -1,0 +1,27 @@
+module BrazilianUtils.Tests.BankTests
+
+open BrazilianUtils
+open Xunit
+
+[<Theory>]
+[<InlineData("001", "00000000", "Banco do Brasil S.A.")>]
+[<InlineData("007", "33657248", "BANCO NACIONAL DE DESENVOLVIMENTO ECONOMICO E SOCIAL")>]
+[<InlineData("260", "18236120", "NU PAGAMENTOS S.A. - INSTITUIÇÃO DE PAGAMENTO")>]
+let shouldGetBank (code: string) (ispb: string) (name: string) =
+    let esperado : Bank.BankInfo option = Some { Code = code; Ispb = ispb; Name = name }
+    Assert.Equal(esperado, Bank.GetByCode code)
+    Assert.Equal(esperado, Bank.GetByIspb ispb)
+
+[<Fact>]
+let shouldListBanksOnceInCodeOrder () =
+    let codigos = Bank.List () |> List.map (fun b -> b.Code)
+    Assert.Equal(463, codigos.Length)
+    Assert.Equal<string list>(codigos |> List.distinct |> List.sort, codigos)
+
+[<Fact>]
+let shouldFindEveryListedBank () =
+    for banco in Bank.List() do
+        Assert.Equal(Some banco, Bank.GetByCode banco.Code)
+        Assert.Equal(Some banco.Ispb, Bank.GetByIspb banco.Ispb |> Option.map (fun b -> b.Ispb))
+        // Zeros à esquerda são opcionais.
+        Assert.Equal(Some banco, Bank.GetByCode (int banco.Code))

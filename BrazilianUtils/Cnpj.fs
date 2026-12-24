@@ -106,3 +106,38 @@ let GenerateAlphanumeric () =
     let firstCheckDigit = calculateDigit firstCheckDigitWeights baseCnpjValues
     let secondCheckDigit = calculateDigit secondCheckDigitWeights (baseCnpjValues@[firstCheckDigit])
     (baseCnpj |> List.map string |> String.concat "") + firstCheckDigit.ToString() + secondCheckDigit.ToString()
+
+/// Partes de um CNPJ.
+type CnpjInfo =
+    { Root: string
+      Branch: string
+      CheckDigits: string
+      IsInitialHeadquarters: bool }
+
+/// Separa um CNPJ em raiz (8 caracteres), ordem do estabelecimento (4) e
+/// dígitos verificadores. `IsInitialHeadquarters` indica a ordem `0001`, dada à
+/// matriz na inscrição; a matriz pode ter mudado depois.
+///
+/// `version` 2 aceita também o CNPJ alfanumérico; por padrão (1), somente o
+/// numérico. Devolve None quando o CNPJ é inválido ou traz caracteres fora da
+/// máscara.
+///
+/// Examples:
+///     (GetInfo "12.345.678/0001-95" None).Value.Root = "12345678"
+///     (GetInfo "12.ABC.345/01DE-35" (Some 2)).Value.Branch = "01DE"
+let GetInfo (value: string) (version: int option) : CnpjInfo option =
+    let c = if version = Some 2 then "[0-9A-Za-z]" else "[0-9]"
+    let s = @"[\s.\-/]*"
+    let padrao = $@"\A{c}{{2}}{s}{c}{{3}}{s}{c}{{3}}{s}{c}{{4}}{s}[0-9]{{2}}\z"
+    if isNull value
+       || not (System.Text.RegularExpressions.Regex.IsMatch(value.Trim(), padrao))
+       || not (IsValid value) then
+        None
+    else
+        let cnpj = (onlyAlphanumeric value).ToUpperInvariant()
+        let ordem = cnpj.Substring(8, 4)
+        Some
+            { Root = cnpj.Substring(0, 8)
+              Branch = ordem
+              CheckDigits = cnpj.Substring(12)
+              IsInitialHeadquarters = (ordem = "0001") }

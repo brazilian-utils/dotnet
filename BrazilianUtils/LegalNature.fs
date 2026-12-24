@@ -130,12 +130,14 @@ let private emVigor =
 // Códigos aposentados por revisões anteriores (best-effort, ver
 // contract-data/README.md).
 let private aposentados =
-    [ "2208", "Entidade Binacional Itaipu", Some "2275"
+    [ "2076", "Sociedade Empresária em Nome Coletivo", Some "2070"
+      "2208", "Entidade Binacional Itaipu", Some "2275"
       "2100", "Sociedade Mercantil de Capital e Indústria", None
       "3042", "Organização Social", Some "3301"
       "3050", "Organização da Sociedade Civil de Interesse Público (Oscip)", None
       "3093", "Unidade Executora (Programa Dinheiro Direto na Escola)", Some "3999"
-      "3123", "Partido Político", None ]
+      "3123", "Partido Político", None
+      "5002", "Organização Internacional e Outras Instituições Extraterritoriais", Some "5010" ]
     |> List.map (fun (codigo, descricao, codigoAtual) ->
         { Code = codigo
           Description = descricao
