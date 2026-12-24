@@ -103,7 +103,7 @@ let private codigoNumericoProibido (codigo: string) (numero: string) : bool =
 let IsValid (value: string) : bool =
     let texto = (lerCodigo value).Trim()
     let escrita = (removerPrefixo texto).TrimStart()
-    let chave = (apenasAlfanumericos escrita).ToUpperInvariant()
+    let chave = apenasAlfanumericos escrita
     if not (Regex.IsMatch(escrita, @"\A[0-9A-Za-z]{4}(?:[\s.\-/]*[0-9A-Za-z]{4})*\z")
             && Regex.IsMatch(chave, @"\A[0-9]{6}[0-9A-Z]{12}[0-9]{26}\z")) then
         false
