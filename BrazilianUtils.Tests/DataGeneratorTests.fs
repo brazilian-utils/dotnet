@@ -155,6 +155,7 @@ let shouldReadFileInsideZip () =
     Assert.Equal("conteúdo", lerUtf8 (lerArquivoDoZip "a.csv" (memoria.ToArray())))
     deveFalhar (fun () -> lerArquivoDoZip "b.csv" (memoria.ToArray()))
 
+[<Fact>]
 let shouldKeepLastRowOfRepeatedCode () =
     let itens = (tabela [ "1", "primeira"; "2", "b"; "1", "última" ]).Itens
     Assert.Equal<string list>([ "2|b"; "1|última" ], emTexto (manterUltimo itens))
@@ -293,8 +294,16 @@ let shouldReadServiceItems () =
 
 [<Fact>]
 let shouldFindServiceItemsWorkbook () =
-    let html = "<a href=\"/nfse/a.pdf\"></a><a href=\"/nfse/ANEXO_B-NBS2-LISTA_SERVICO_NACIONAL-v1&amp;2.xlsx\">Anexo B</a>"
-    Assert.Equal("https://www.gov.br/nfse/ANEXO_B-NBS2-LISTA_SERVICO_NACIONAL-v1&2.xlsx", ServiceItem.lerEndereco html)
+    let anexo nome = @"{""url"":""https:\u002F\u002Fwww.gov.br\u002Fnfse\u002Fdocs\u002F" + nome + @"""}"
+    let html =
+        anexo "a.pdf"
+        + anexo "anexo_b-nbs2-lista_servico_nacional-snnfse-v1-01-20260122.xlsx"
+        + anexo "anexo-b-nbs2-lista-servico-nacional-snnfse-v1.02-20260601.xlsx"
+        + anexo "anexo-b-nbs2-lista-servico-nacional-snnfse-v1.01-20260122.xlsx"
+    Assert.Equal(
+        "https://www.gov.br/nfse/docs/anexo-b-nbs2-lista-servico-nacional-snnfse-v1.02-20260601.xlsx/@@download/file",
+        ServiceItem.lerEndereco html
+    )
     deveFalhar (fun () -> ServiceItem.lerEndereco "<a href=\"/nfse/a.pdf\"></a>")
 
 [<Fact>]
