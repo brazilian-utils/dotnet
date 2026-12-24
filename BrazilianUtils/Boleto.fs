@@ -152,3 +152,127 @@ let Generate () : string =
     banco @ moeda @ campo1Parte @ [ dv1 ] @ campo2 @ [ dv2 ] @ campo3 @ [ dv3 ] @ [ dac ] @ fatorVencimento @ valor
     |> List.map string
     |> String.concat ""
+
+/// Dados de um boleto. `Type`, `Segment`, `Value` e `HasEffectiveValue` só são
+/// preenchidos em um boleto de arrecadação (convênios e tributos), e `Ispb` só
+/// em um boleto que identifica a instituição pelo ISPB.
+type BoletoInfo =
+    { /// Valor em centavos.
+      Amount: int64
+      ExpirationDate: DateTime option
+      BankCode: string
+      Ispb: string option
+      Type: string option
+      Segment: int option
+      Value: decimal option
+      HasEffectiveValue: bool option }
+
+/// Módulo 11 da arrecadação: pesos 2 a 9 a partir da direita; resto 0 ou 1 vira 0.
+let private calcularModulo11Arrecadacao (value: int list) =
+    let soma = value |> List.rev |> List.mapi (fun i digito -> digito * (i % 8 + 2)) |> List.sum
+    match soma % 11 with
+    | 0 | 1 -> 0
+    | resto -> 11 - resto
+
+/// Lê um boleto de arrecadação (linha digitável de 48 dígitos ou código de
+/// barras de 44) e devolve os 44 dígitos do código de barras, com os dígitos
+/// verificadores conferidos.
+let private lerArrecadacao (digitos: int list) : int list option =
+    let calcularDigito =
+        // O identificador de valor diz também qual módulo o boleto usa.
+        match digitos |> List.tryItem 2 with
+        | Some 6 | Some 7 -> Some calculatePartialDigit
+        | Some 8 | Some 9 -> Some calcularModulo11Arrecadacao
+        | _ -> None
+    match calcularDigito with
+    | Some calcular when digitos.[0] = 8 && digitos.[1] <> 0 && digitos.[1] <> 8 ->
+        let codigoDeBarras =
+            match digitos.Length with
+            | 44 -> Some digitos
+            | 48 ->
+                let blocos = digitos |> List.chunkBySize 12
+                if blocos |> List.forall (fun bloco -> calcular bloco.[0..10] = bloco.[11]) then
+                    Some (blocos |> List.collect (fun bloco -> bloco.[0..10]))
+                else
+                    None
+            | _ -> None
+        codigoDeBarras
+        |> Option.filter (fun codigo -> calcular (codigo.[0..2] @ codigo.[4..43]) = codigo.[3])
+    | _ -> None
+
+let private dataBaseDoFator = DateTime(1997, 10, 7)
+let private cicloDoFator = 9000
+
+/// Data de vencimento de um fator. O fator voltou a 1000 em 22/02/2025, depois
+/// de 9999, então o mesmo fator serve a uma data a cada 9000 dias: vale a que
+/// estiver entre 3000 dias antes e 5500 dias depois da data de referência.
+let private calcularVencimento (fator: int) (referencia: DateTime) : DateTime option =
+    if fator < 1000 then
+        None
+    else
+        let dias = (referencia.Date - dataBaseDoFator).Days - fator
+        let ciclo = max 0 (int (floor (float dias / float cicloDoFator)))
+        let candidatos =
+            [ ciclo; ciclo + 1 ] |> List.map (fun c -> dataBaseDoFator.AddDays(float (c * cicloDoFator + fator)))
+        let diferenca (data: DateTime) = (data - referencia.Date).Days
+        candidatos
+        |> List.tryFind (fun data -> diferenca data >= -3000 && diferenca data <= 5500)
+        |> Option.orElse (Some (candidatos |> List.minBy (fun data -> abs (diferenca data))))
+
+/// Extrai os dados de um boleto (linha digitável ou código de barras): valor em
+/// centavos, vencimento, banco e, em um boleto de arrecadação, o segmento e se
+/// o valor é efetivo. Devolve None quando o boleto é inválido.
+///
+/// `referenceDate` (padrão: hoje) resolve o vencimento, porque o fator de
+/// vencimento se repete a cada 9000 dias. Diferente de `IsValid`, reconhece o
+/// boleto de arrecadação, exige o código de moeda 9 (real) e rejeita letras em
+/// volta dos dígitos.
+///
+/// Examples:
+///     (GetInfo "00190000090114971860168524522114675860000102656" None).Value.Amount = 102656L
+let GetInfo (value: string) (referenceDate: DateTime option) : BoletoInfo option =
+    let padrao = @"\A[0-9]+(?:[\s.\-/]+[0-9]+)*\z"
+    if isNull value || not (System.Text.RegularExpressions.Regex.IsMatch(value.Trim(), padrao)) then
+        None
+    else
+        let digitos = stringToIntList value
+        let paraNumero (parte: int list) = parte |> List.fold (fun total digito -> total * 10L + int64 digito) 0L
+        match lerArrecadacao digitos with
+        | Some codigo ->
+            let valor = paraNumero codigo.[4..14]
+            Some
+                { Amount = valor
+                  ExpirationDate = None
+                  BankCode = ""
+                  Ispb = None
+                  Type = Some "arrecadacao"
+                  Segment = Some codigo.[1]
+                  Value = Some (decimal valor / 100M)
+                  HasEffectiveValue = Some (codigo.[2] = 6 || codigo.[2] = 8) }
+        | None ->
+            let codigoDeBarras =
+                match digitos.Length with
+                | 47 when validateDigitableLine digitos -> Some (convertDigitableLineToBoleto digitos)
+                // Um código de barras que começa com 8 é sempre de arrecadação.
+                | 44 when digitos.[0] <> 8 && validateBoleto digitos -> Some digitos
+                | _ -> None
+            match codigoDeBarras with
+            | None -> None
+            | Some codigo ->
+                // Sem código COMPE, a instituição vem como 988, moeda 0 e fator
+                // 0000, e o ISPB ocupa o lugar do valor.
+                let usaIspb = codigo.[0..3] = [ 9; 8; 8; 0 ] && codigo.[5..10] |> List.forall ((=) 0)
+                if not usaIspb && codigo.[3] <> 9 then
+                    None
+                else
+                    let texto (parte: int list) = parte |> List.map string |> String.concat ""
+                    Some
+                        { Amount = if usaIspb then 0L else paraNumero codigo.[9..18]
+                          ExpirationDate =
+                            calcularVencimento (int (paraNumero codigo.[5..8])) (defaultArg referenceDate DateTime.Today)
+                          BankCode = texto codigo.[0..2]
+                          Ispb = if usaIspb then Some (texto codigo.[11..18]) else None
+                          Type = None
+                          Segment = None
+                          Value = None
+                          HasEffectiveValue = None }

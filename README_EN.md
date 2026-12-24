@@ -310,6 +310,16 @@ Boleto.Format("03694928065284362782017695692230200005860034350");
 Boleto.Generate();  // "03694928065284362782017695692230200005860034350"
 ```
 
+#### Query
+
+Reads the amount (in cents), due date and bank, and also the "arrecadação" slips (utilities and taxes). The second parameter is the reference date (default: today), because the due date factor repeats every 9000 days.
+
+```csharp
+Boleto.GetInfo("00190000090114971860168524522114675860000102656", None).Value.Amount;    // 102656L
+Boleto.GetInfo("00190000090114971860168524522114675860000102656", None).Value.BankCode;  // "001"
+Boleto.GetInfo("846100000005246100291102005460339004695895061080", None).Value.Value;    // Some 24.61M
+```
+
 ---
 
 ### Credit Card
@@ -417,6 +427,22 @@ var payload = "00020101021126380014br.gov.bcb.pix0116user@example.com52040000530
 
 PixPayload.IsValid(payload);  // true
 PixPayload.GetInfo(payload).Value.MerchantName;  // "LOJA TESTE"
+```
+
+#### Generate
+
+Provide `Key` (static) or `Url` (dynamic), never both. Returns `None` when a field is invalid.
+
+```fsharp
+PixPayload.Generate
+    { Key = Some "123.456.789-09"
+      Url = None
+      MerchantName = "Fulano de Tal"
+      MerchantCity = "Brasília"
+      Amount = Some 123.45M
+      Txid = None
+      Description = None }
+// Some "00020126330014br.gov.bcb.pix0111123456789095204000053039865406123.455802BR5913Fulano de Tal6008Brasilia62070503***630479EE"
 ```
 
 ---
