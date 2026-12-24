@@ -542,6 +542,51 @@
             "returns": null
           },
           "note": "JavaScript's own test: when the amount does not fit in 13 characters"
+        },
+        {
+          "id": "pixPayload.generate#whole-amount",
+          "args": [
+            {
+              "key": "123e4567-e12b-12d1-a456-426655440000",
+              "merchantName": "Fulano",
+              "merchantCity": "Brasilia",
+              "amount": 10
+            }
+          ],
+          "expect": {
+            "returns": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-426655440000520400005303986540510.005802BR5906Fulano6008Brasilia62070503***6304314F"
+          },
+          "note": "an amount without cents is written with two decimals"
+        },
+        {
+          "id": "pixPayload.generate#one-real",
+          "args": [
+            {
+              "key": "123e4567-e12b-12d1-a456-426655440000",
+              "merchantName": "Fulano",
+              "merchantCity": "Brasilia",
+              "amount": 1
+            }
+          ],
+          "expect": {
+            "returns": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-42665544000052040000530398654041.005802BR5906Fulano6008Brasilia62070503***63046FD5"
+          },
+          "note": "an amount without cents is written with two decimals"
+        },
+        {
+          "id": "pixPayload.generate#large-whole-amount",
+          "args": [
+            {
+              "key": "123e4567-e12b-12d1-a456-426655440000",
+              "merchantName": "Fulano",
+              "merchantCity": "Brasilia",
+              "amount": 1000
+            }
+          ],
+          "expect": {
+            "returns": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-42665544000052040000530398654071000.005802BR5906Fulano6008Brasilia62070503***630438C3"
+          },
+          "note": "an amount without cents is written with two decimals"
         }
       ]
     },
@@ -973,6 +1018,22 @@
             "returns": null
           },
           "note": "JavaScript's own test: when it is null"
+        },
+        {
+          "id": "pixPayload.getInfo#amount-without-decimals",
+          "args": [
+            "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865402105802BR5906Fulano6008Brasilia62070503***6304E70B"
+          ],
+          "expect": {
+            "returns": {
+              "merchantName": "Fulano",
+              "merchantCity": "Brasilia",
+              "pointOfInitiation": "static",
+              "key": "123e4567-e12b-12d1-a456-426655440000",
+              "amount": 10
+            }
+          },
+          "note": "the amount object can be written without decimals (\"10\")"
         }
       ]
     },
