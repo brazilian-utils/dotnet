@@ -95,6 +95,8 @@ Cpf.IsValid(null);              // false
 
 ```csharp
 Cpf.Format("52945557789");  // "529.455.577-89"
+Cpf.FormatWithOptions("52945557789", None, Some true);  // "***.455.577-**" (esconde parte dos dígitos)
+Cpf.FormatWithOptions("123456789", Some true, None);    // "001.234.567-89" (completa com zeros)
 ```
 
 #### Remover Formatação
@@ -108,6 +110,7 @@ Cpf.Parse("943.895.751-04");          // "94389575104"
 
 ```csharp
 Cpf.Generate();  // "38041016588"
+Cpf.GenerateWithOptions(Some "SP");  // "26051553827" (dígito da região fiscal de SP)
 ```
 
 #### Consultar
@@ -137,12 +140,15 @@ Cnpj.IsValid("AA.BBB.CCC/DDDD-01");  // true (se os dígitos verificadores forem
 Cnpj.IsValid("cnpj-invalido");       // false
 Cnpj.IsValid("");                    // false
 Cnpj.IsValid(null);                  // false
+Cnpj.IsValidWithOptions("12.ABC.345/01DE-35", Some 2);  // true (versão 2: aceita o alfanumérico)
+Cnpj.IsValidWithOptions("12.ABC.345/01DE-35", Some 1);  // false (versão 1: só dígitos)
 ```
 
 #### Formatar
 
 ```csharp
 Cnpj.Format("11886541000185");  // "11.886.541/0001-85"
+Cnpj.FormatWithOptions("11886541000185", None, None, Some true);  // "**.886.541/0001-**"
 ```
 
 #### Remover Formatação
@@ -160,6 +166,7 @@ Cnpj.Generate();             // "13401551551768"
 
 // Gerar CNPJ alfanumérico
 Cnpj.GenerateAlphanumeric(); // "AB12CD34EF5601"
+Cnpj.GenerateWithOptions(Some 1, Some 2);  // "04136013000224" (filial 0002)
 ```
 
 #### Consultar
@@ -348,6 +355,7 @@ Boleto.Format("03694928065284362782017695692230200005860034350");
 
 ```csharp
 Boleto.Generate();  // "03694928065284362782017695692230200005860034350"
+Boleto.GenerateWithOptions(Some "arrecadacao");  // 48 dígitos (contas e tributos)
 ```
 
 #### Consultar
@@ -510,6 +518,7 @@ Phone.IsValid("1234567");          // false (tamanho incorreto)
 // Validação específica por tipo
 Phone.IsValidMobile("(51) 99922-3344");    // true
 Phone.IsValidLandline("(11) 3344-5566");   // true
+Phone.IsValidWithOptions("0800 123 4567", None, Some ["service"]);  // true
 ```
 
 #### Remover Formatação
@@ -524,6 +533,9 @@ Phone.Parse("+55 11 98888-7777");       // "11988887777"
 ```csharp
 Phone.Format("988887777");   // "98888-7777"
 Phone.Format("1130000000");  // "11300-0000"
+Phone.FormatWithOptions("11987654321", Some "nanp", None);           // "(11) 98765-4321"
+Phone.FormatWithOptions("11987654321", Some "international", None);  // "+55 11 98765-4321"
+Phone.FormatWithOptions("11987654321", Some "nanp", Some true);      // "(11) *****-**21"
 ```
 
 #### Gerar
@@ -560,24 +572,24 @@ A CNH (Carteira Nacional de Habilitação) é a carteira de motorista brasileira
 ```csharp
 using BrazilianUtils;
 
-Cnh.isValidCnh("98765432100");   // true
-Cnh.isValidCnh("987654321-00");  // true (símbolos são ignorados)
+Cnh.IsValid("73918433737");   // true
+Cnh.IsValid("739184337-37");  // true (símbolos são ignorados)
 
-Cnh.isValidCnh("12345678901");   // false (dígitos verificadores inválidos)
-Cnh.isValidCnh("00000000000");   // false (dígitos repetidos)
-Cnh.isValidCnh("A2C45678901");   // false (não numérico)
+Cnh.IsValid("12345678901");   // false (dígitos verificadores inválidos)
+Cnh.IsValid("00000000000");   // false (dígitos repetidos)
+Cnh.IsValid("A2C45678901");   // false (não numérico)
 ```
 
 #### Formatar
 
 ```csharp
-Cnh.Format("98765432100");  // "987654321-00"
+Cnh.Format("73918433737");  // "739184337-37"
 ```
 
 #### Remover Formatação
 
 ```csharp
-Cnh.Parse("987654321-00");  // "98765432100"
+Cnh.Parse("739184337-37");  // "73918433737"
 ```
 
 #### Gerar
@@ -601,6 +613,8 @@ Vin.IsValid("1HGCM82633A004352");  // true
 
 Vin.IsValid("IO1CM82633A004352");     // false (letras I/O/Q não são permitidas)
 Vin.IsValid("11111111111111111");    // false (caracteres repetidos)
+Vin.IsValidWithOptions("9BWZZZ377VT004251", None);       // true (não confere o dígito verificador)
+Vin.IsValidWithOptions("9BWZZZ377VT004251", Some true);  // false
 ```
 
 ---
@@ -614,29 +628,29 @@ O PIS (Programa de Integração Social) é o número de identificação do progr
 ```csharp
 using BrazilianUtils;
 
-Pis.isValid("82178537464");  // true
-Pis.isValid("55550207753");  // true
+Pis.IsValid("55984775363");  // true
+Pis.IsValid("36365790380");  // true
 
-Pis.isValid("12345678901");  // false (dígito verificador inválido)
-Pis.isValid("1234567");      // false (tamanho incorreto)
+Pis.IsValid("12345678901");  // false (dígito verificador inválido)
+Pis.IsValid("1234567");      // false (tamanho incorreto)
 ```
 
 #### Formatar
 
 ```csharp
-Pis.formatPis("12345678909");  // Some "123.45678.90-9"
+Pis.Format("12345678909");  // "123.45678.90-9"
 ```
 
 #### Remover Formatação
 
 ```csharp
-Pis.parse("123.45678.90-1");  // "12345678901"
+Pis.Parse("123.45678.90-1");  // "12345678901"
 ```
 
 #### Gerar
 
 ```csharp
-Pis.generate();  // "82178537464"
+Pis.Generate();  // "55984775363"
 ```
 
 ---
@@ -650,11 +664,11 @@ O RENAVAM (Registro Nacional de Veículos Automotores) é o número de registro 
 ```csharp
 using BrazilianUtils;
 
-Renavam.isValidRenavam("86769597308");  // true
+Renavam.IsValid("86769597308");  // true
 
-Renavam.isValidRenavam("12345678901");  // false (dígito verificador inválido)
-Renavam.isValidRenavam("11111111111");  // false (dígitos repetidos)
-Renavam.isValidRenavam("1234567");      // false (tamanho incorreto)
+Renavam.IsValid("12345678901");  // false (dígito verificador inválido)
+Renavam.IsValid("11111111111");  // false (dígitos repetidos)
+Renavam.IsValid("1234567");      // false (tamanho incorreto)
 ```
 
 #### Gerar
@@ -714,17 +728,17 @@ O Título de Eleitor é o documento de registro eleitoral brasileiro.
 ```csharp
 using BrazilianUtils;
 
-VoterId.isValid("690847092828");  // true
-VoterId.isValid("163204010922");  // true
+VoterId.IsValid("690847092828");  // true
+VoterId.IsValid("163204010922");  // true
 
-VoterId.isValid("123456789012");  // false (dígitos verificadores inválidos)
-VoterId.isValid("12345");         // false (tamanho incorreto)
+VoterId.IsValid("123456789012");  // false (dígitos verificadores inválidos)
+VoterId.IsValid("12345");         // false (tamanho incorreto)
 ```
 
 #### Formatar
 
 ```csharp
-VoterId.formatVoterId("690847092828");  // Some "6908 4709 28 28"
+VoterId.Format("690847092828");  // "6908 4709 28 28"
 ```
 
 #### Remover Formatação
@@ -737,9 +751,9 @@ VoterId.RemoveSymbols("6908 4709 28 28"); // "690847092828"
 #### Gerar
 
 ```csharp
-VoterId.generate("SP");  // Some "123456780101" (São Paulo)
-VoterId.generate("RJ");  // Some "987654320352" (Rio de Janeiro)
-VoterId.generate("ZZ");  // Some "112233440028" (Estrangeiros)
+VoterId.Generate(Some "SP");  // "382468120116" (São Paulo)
+VoterId.Generate(Some "RJ");  // "897770050361" (Rio de Janeiro)
+VoterId.Generate(None);       // "054120452844" (Estrangeiros)
 ```
 
 #### Consultar
@@ -768,30 +782,30 @@ Formato: `NNNNNNN-DD.AAAA.J.TR.OOOO`
 ```csharp
 using BrazilianUtils;
 
-LegalProcess.isValid("6847650-61.2023.3.03.0000");  // true
-LegalProcess.isValid("68476506120233030000");       // true
+LegalProcess.IsValid("0002080-25.2012.5.15.0049");  // true
+LegalProcess.IsValid("00020802520125150049");       // true
 
-LegalProcess.isValid("68476506020233030000");       // false (dígito verificador incorreto)
-LegalProcess.isValid("123");                         // false (tamanho incorreto)
+LegalProcess.IsValid("00020802620125150049");       // false (dígito verificador incorreto)
+LegalProcess.IsValid("123");                         // false (tamanho incorreto)
 ```
 
 #### Formatar
 
 ```csharp
-LegalProcess.formatLegalProcess("68476506120233030000");  // Some "6847650-61.2023.3.03.0000"
+LegalProcess.Format("00020802520125150049");  // "0002080-25.2012.5.15.0049"
 ```
 
 #### Remover Formatação
 
 ```csharp
-LegalProcess.parse("0002080-25.2012.5.15.0049");  // "00020802520125150049"
+LegalProcess.Parse("0002080-25.2012.5.15.0049");  // "00020802520125150049"
 ```
 
 #### Gerar
 
 ```csharp
-LegalProcess.generate(Some 2024, Some 5);  // Some "12345678720245050000"
-LegalProcess.generate(None, None);          // ID de processo jurídico válido aleatório
+LegalProcess.Generate(Some { Year = Some 2030; Court = Some 5 });  // Some "85516947520305059513"
+LegalProcess.Generate(None);  // ID de processo jurídico válido aleatório
 ```
 
 #### Consultar
@@ -799,8 +813,8 @@ LegalProcess.generate(None, None);          // ID de processo jurídico válido 
 A unidade de origem (`OOOO`) é devolvida sem conferir se existe.
 
 ```csharp
-LegalProcess.getInfo("0002080-25.2012.5.15.0049").Value.Segment;  // "labor"
-LegalProcess.getInfo("0002080-25.2012.5.15.0049").Value.Year;     // 2012
+LegalProcess.GetInfo("0002080-25.2012.5.15.0049").Value.Segment;  // "labor"
+LegalProcess.GetInfo("0002080-25.2012.5.15.0049").Value.Year;     // 2012
 ```
 
 ---
@@ -1006,42 +1020,42 @@ Valida e formata placas de veículos brasileiros no formato antigo (LLLNNNN) e n
 using BrazilianUtils;
 
 // Formato antigo (LLLNNNN)
-LicensePlate.isValid("ABC1234", Some "old_format");  // true
-LicensePlate.isValid("ABC1234", None);               // true
+LicensePlate.IsValidWithOptions("ABC1234", Some "LLLNNNN");  // true
+LicensePlate.IsValid("ABC1234");               // true
 
 // Formato Mercosul (LLLNLNN)
-LicensePlate.isValid("ABC1D23", Some "mercosul");    // true
-LicensePlate.isValid("ABC1D23", None);               // true
+LicensePlate.IsValidWithOptions("ABC1D23", Some "LLLNLNN");    // true
+LicensePlate.IsValid("ABC1D23");               // true
 
-LicensePlate.isValid("ABCD123", None);               // false
+LicensePlate.IsValid("ABCD123");               // false
 ```
 
 #### Formatar
 
 ```csharp
-LicensePlate.formatLicensePlate("ABC1234");  // Some "ABC-1234" (formato antigo)
-LicensePlate.formatLicensePlate("abc1e34");  // Some "ABC1E34"  (Mercosul)
+LicensePlate.Format("ABC1234");  // "ABC-1234" (formato antigo)
+LicensePlate.Format("abc1e34");  // "ABC1E34"  (Mercosul)
 ```
 
 #### Converter para Mercosul
 
 ```csharp
-LicensePlate.convertToMercosul("ABC4567");  // Some "ABC4F67"
+LicensePlate.ConvertToMercosul("ABC4567");  // "ABC4F67"
 ```
 
 #### Obter Formato
 
 ```csharp
-LicensePlate.getFormat("ABC1234");  // Some "LLLNNNN"
-LicensePlate.getFormat("ABC1D23");  // Some "LLLNLNN"
+LicensePlate.GetFormat("ABC1234");  // Some "LLLNNNN"
+LicensePlate.GetFormat("ABC1D23");  // Some "LLLNLNN"
 ```
 
 #### Gerar
 
 ```csharp
-LicensePlate.generate(None);                // Some "ABC1D23" (Mercosul por padrão)
-LicensePlate.generate(Some "LLLNLNN");      // Some "XYZ2E45" (Mercosul)
-LicensePlate.generate(Some "LLLNNNN");      // Some "ABC1234" (Formato antigo)
+LicensePlate.Generate(None);                // "ABC1D23" (Mercosul por padrão)
+LicensePlate.Generate(Some "LLLNLNN");      // "XYZ2E45" (Mercosul)
+LicensePlate.Generate(Some "LLLNNNN");      // "ABC1234" (Formato antigo)
 ```
 
 ---
@@ -1324,6 +1338,8 @@ using BrazilianUtils;
 Currency.formatCurrency(1234.56M);   // Some "R$ 1.234,56"
 Currency.formatCurrency(-1234.56M);  // Some "R$ -1.234,56"
 Currency.formatCurrency(0M);         // Some "R$ 0,00"
+Currency.FormatWithOptions(1234.56M, Some true, None);     // "R$ 1.234,56"
+Currency.FormatWithOptions(-1234.56M, None, Some 3);       // "-1.234,560"
 ```
 
 #### Converter para Texto
@@ -1361,6 +1377,7 @@ using BrazilianUtils;
 
 Number.ConvertToWords(1235.0);  // "mil duzentos e trinta e cinco"
 Number.ConvertToWords(-3.0);    // "menos três"
+Number.ConvertToWordsWithOptions(2.0, Some "feminine");  // "duas"
 ```
 
 ---
@@ -1376,6 +1393,7 @@ using BrazilianUtils;
 
 Date.IsBusinessDay(DateTime(2026, 9, 29), None);  // true
 Date.IsHoliday(Some { Date = DateTime(2026, 1, 1); State = None });  // true
+Date.GetHolidaysWithOptions(2026, Some "SP");  // os feriados nacionais e os de São Paulo
 ```
 
 #### Somar e Subtrair Dias Úteis
@@ -1392,6 +1410,7 @@ Date.DifferenceInBusinessDays(DateTime(2026, 10, 10), DateTime(2026, 9, 29), Non
 
 ```csharp
 Date.ConvertToWords("01/01/2024");  // "primeiro de janeiro de dois mil e vinte e quatro"
+Date.ConvertToWordsWithOptions("01/03/2024", Some "month", Some true);  // "sexta-feira, 1º de março de 2024"
 ```
 
 ---
@@ -1423,6 +1442,7 @@ using BrazilianUtils;
 
 Text.Capitalize("jose da silva");  // "Jose da Silva"
 Text.Capitalize("empresa ltda");   // "Empresa LTDA"
+Text.CapitalizeWithOptions("ana dos santos", Some [], None);  // "Ana Dos Santos"
 ```
 
 #### Remover Acentos

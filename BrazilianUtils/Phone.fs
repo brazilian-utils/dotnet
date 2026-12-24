@@ -2,6 +2,8 @@ module BrazilianUtils.Phone
 
 open System
 open BrazilianUtils
+open System.Text.RegularExpressions
+open Helpers
 
 let private areaCodes =
     [ [ 1; 1 ]
@@ -72,8 +74,6 @@ let private areaCodes =
       [ 9; 8 ]
       [ 9; 9 ] ]
 
-
-
 let private mobilePhoneLength = 11
 
 let private landlinePhoneLength = 10
@@ -99,6 +99,160 @@ let private isValidDigit (phone : int list) =
 let private isValidCode (phone: int list) =
     areaCodes
     |> List.exists (fun x -> x.[0] = phone.[0] && x.[1] = phone.[1])
+
+let private prefixosNaoGeograficos = [ "0300"; "0303"; "0500"; "0800"; "0900" ]
+let private raizesAbreviadas = [ "300"; "400" ]
+
+let private codigosDeUtilidadePublica =
+    set [ "100"; "102"; "103"; "104"; "105"; "106"; "111"; "112"; "115"; "116"; "117"; "118"; "121"; "123"
+          "125"; "127"; "128"; "129"; "130"; "132"; "133"; "134"; "135"; "136"; "138"; "141"; "142"; "145"
+          "146"; "147"; "148"; "150"; "151"; "152"; "153"; "154"; "155"; "156"; "157"; "158"; "159"; "160"
+          "161"; "162"; "163"; "164"; "165"; "166"; "167"; "168"; "174"; "180"; "181"; "185"; "188"; "190"
+          "191"; "192"; "193"; "194"; "195"; "196"; "197"; "198"; "199" ]
+
+let private ehServico (digitos: string) : bool =
+    match digitos.Length with
+    | 11 -> List.contains (digitos.Substring(0, 4)) prefixosNaoGeograficos
+    | 8 -> List.contains (digitos.Substring(0, 3)) raizesAbreviadas
+    | _ -> codigosDeUtilidadePublica.Contains digitos
+
+/// Remove o código do Brasil escrito como tal (`+55` ou `0055`).
+let private removerCodigoExplicito (texto: string) : string =
+    let encontrado = Regex.Match(texto, @"\A\s*(?:\+|00)\s*55")
+    apenasDigitos (texto.Substring encontrado.Length)
+
+/// Dígitos do número nacional. Um 55 sem `+` só é o código do país quando o que
+/// sobra tem o tamanho de um telefone com DDD.
+let private numeroNacional (texto: string) : string =
+    let digitos = apenasDigitos texto
+    let semCodigo = removerCodigoExplicito texto
+    if semCodigo.Length <> digitos.Length then
+        semCodigo
+    else
+        [ "0055"; "55" ]
+        |> List.tryPick (fun prefixo ->
+            let resto = if digitos.StartsWith(prefixo, StringComparison.Ordinal) then digitos.Substring prefixo.Length else ""
+            if resto.Length = landlinePhoneLength || resto.Length = mobilePhoneLength then Some resto else None)
+        |> Option.defaultValue digitos
+
+let private digitosDeServico (texto: string) : string =
+    let nacional = numeroNacional texto
+    if ehServico nacional then nacional else removerCodigoExplicito texto
+
+let private temSoCaracteresDeTelefone (texto: string) : bool =
+    texto |> Seq.forall (fun c -> Char.IsAsciiDigit c || Char.IsWhiteSpace c || "()+./-".Contains c)
+
+let private temDdd (nacional: string) : bool =
+    nacional |> Seq.map charToInt |> Seq.toList |> isValidCode
+
+let private ehFixo (nacional: string) : bool =
+    nacional.Length = landlinePhoneLength && temDdd nacional && nacional.[2] >= '2' && nacional.[2] <= '6'
+
+let private ehCelular (nacional: string) (version: int option) : bool =
+    nacional.Length = mobilePhoneLength
+    && temDdd nacional
+    && nacional.[2] >= '7'
+    && (version <> Some 2 || nacional.Substring(2, 3) <> "700")
+
+/// Verifica se um celular é válido: DDD existente e 9 dígitos começados por 7, 8
+/// ou 9, com ou sem máscara e código do país. `version` 2 recusa também os
+/// números de satélite (começados por 700).
+///
+/// Examples:
+///     IsValidMobileWithOptions "(11) 98765-4321" None = true
+///     IsValidMobileWithOptions "(11) 70012-3456" (Some 2) = false
+let IsValidMobileWithOptions (value: string) (version: int option) : bool =
+    not (isNull value) && temSoCaracteresDeTelefone value && ehCelular (numeroNacional value) version
+
+/// Verifica se um telefone é válido, com ou sem máscara e código do país.
+/// `accept` diz os tipos aceitos: "mobile", "landline" e "service" (sem ele, os
+/// dois primeiros). `version` 2 recusa os celulares de satélite (começados por
+/// 700).
+///
+/// Examples:
+///     IsValidWithOptions "0800 123 4567" None (Some [ "service" ]) = true
+///     IsValidWithOptions "(11) 98765-4321" None (Some [ "landline" ]) = false
+let IsValidWithOptions (value: string) (version: int option) (accept: string list option) : bool =
+    if isNull value || not (temSoCaracteresDeTelefone value) then
+        false
+    else
+        let aceita tipo = accept |> Option.defaultValue [ "mobile"; "landline" ] |> List.contains tipo
+        let nacional = numeroNacional value
+        (aceita "service" && ehServico (digitosDeServico value))
+        || (aceita "landline" && ehFixo nacional)
+        || (aceita "mobile" && ehCelular nacional version)
+
+let private formatarServico (esconder: bool) (digitos: string) : string =
+    let comecaCom prefixos = prefixos |> List.exists (fun (p: string) -> digitos.StartsWith(p, StringComparison.Ordinal))
+    if comecaCom prefixosNaoGeograficos then
+        aplicarMascara (if esconder then "0000 *** **00" else "0000 000 0000") None digitos
+    elif comecaCom raizesAbreviadas then
+        aplicarMascara (if esconder then "0000-**00" else "0000-0000") None digitos
+    elif esconder && not (ehServico digitos) then
+        String('*', digitos.Length)
+    else
+        digitos
+
+/// Formata um telefone, aplicando a máscara até onde os dígitos alcançarem.
+/// Aceita texto ou número inteiro e não valida (use `IsValid`). `mask` é uma de:
+///
+///   - "sn": só o número do assinante, `00000-0000` (o padrão)
+///   - "nanp": com DDD, `(00) 00000-0000`
+///   - "international": `+55 00 00000-0000`
+///   - "e164": `+5500000000000`
+///   - "service": `0000 000 0000`, `0000-0000` ou o código de 3 dígitos
+///   - "auto": escolhe pelo número
+///
+/// `obfuscate` esconde parte dos dígitos.
+///
+/// Examples:
+///     FormatWithOptions "11987654321" (Some "nanp") None = "(11) 98765-4321"
+///     FormatWithOptions "11987654321" (Some "nanp") (Some true) = "(11) *****-**21"
+///     FormatWithOptions "08001234567" (Some "auto") None = "0800 123 4567"
+let FormatWithOptions (value: obj) (mask: string option) (obfuscate: bool option) : string =
+    let texto = lerCodigo value
+    let esconder = obfuscate = Some true
+    let nacional = numeroNacional texto
+    let servico = digitosDeServico texto
+    let digitos = apenasDigitos texto
+
+    let mascara =
+        match mask with
+        | Some "auto" when ehServico servico -> "service"
+        | Some "auto" when nacional <> digitos -> "international"
+        | Some "auto" when digitos.Length > 9 -> "nanp"
+        | Some ("e164" | "international" | "nanp" | "service" as escolhida) -> escolhida
+        | _ -> "sn"
+
+    let ehCurto (numero: string) = numero.Length <= landlinePhoneLength
+    let escolher (padrao: string) (escondida: string) = if esconder then escondida else padrao
+
+    match mascara with
+    | "service" -> formatarServico esconder servico
+    | "e164" | "international" when ehServico servico -> formatarServico esconder servico
+    | "e164" | "international" when nacional = "" -> ""
+    | "e164" ->
+        "+55"
+        + aplicarMascara
+            (if ehCurto nacional then escolher "00000000000" "00******00" else escolher "00000000000" "00*******00")
+            None
+            nacional
+    | "international" ->
+        "+55 "
+        + aplicarMascara
+            (if ehCurto nacional then escolher "00 0000-0000" "00 ****-**00" else escolher "00 00000-0000" "00 *****-**00")
+            None
+            nacional
+    | "nanp" ->
+        let numero = removerCodigoExplicito texto
+        aplicarMascara
+            (if numero.Length = landlinePhoneLength then
+                 escolher "(00) 0000-0000" "(00) ****-**00"
+             else
+                 escolher "(00) 00000-0000" "(00) *****-**00")
+            None
+            numero
+    | _ -> aplicarMascara (escolher "00000-0000" "*****-**00") None (removerCodigoExplicito texto)
 
 let IsValid phone =
     let clearValue = Helpers.stringToIntList phone

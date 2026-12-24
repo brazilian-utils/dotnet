@@ -17,7 +17,6 @@ let private partialPositions =
       new PartialPosition(10, 19, 20)
       new PartialPosition(21, 30, 31) ]
 
-
 let private calculatePartialDigit (value : int list) =
     let weights = [ 2; 1 ]
     let accumulatorRule index digit =
@@ -103,6 +102,24 @@ let Parse (value: obj) : string =
     let apenasDigitos = OnlyNumbers (paraTexto value)
     let limite = if apenasDigitos.Length > 0 && apenasDigitos.[0] = '8' then 48 else 47
     if apenasDigitos.Length > limite then apenasDigitos.Substring(0, limite) else apenasDigitos
+
+/// Formata a linha digitável de um boleto bancário
+/// (`00000.00000 00000.000000 00000.000000 0 00000000000000`) ou, quando são 48
+/// dígitos começados por 8, de um boleto de arrecadação (4 blocos de
+/// `00000000000-0`), aplicando a máscara até onde os dígitos alcançarem. Aceita
+/// texto ou número inteiro e não valida (use `IsValid`). `pad` preenche com zeros
+/// à esquerda.
+///
+/// Examples:
+///     FormatWithOptions "0019000009" None = "00190.00009"
+let FormatWithOptions (value: obj) (pad: bool option) : string =
+    let digitos = apenasDigitos (lerCodigo value)
+    let mascara =
+        if digitos.Length = 48 && digitos.[0] = '8' then
+            "00000000000-0 00000000000-0 00000000000-0 00000000000-0"
+        else
+            "00000.00000 00000.000000 00000.000000 0 00000000000000"
+    aplicarMascara mascara pad digitos
 
 /// Formata um boleto com sua máscara impressa. Não valida (use `IsValid`).
 ///
@@ -279,3 +296,24 @@ let GetInfo (value: string) (referenceDate: DateTime option) : BoletoInfo option
                           Segment = None
                           Value = None
                           HasEffectiveValue = None }
+
+/// Gera a linha digitável de um boleto aleatório e válido, sem formatação.
+/// `tipo` é "bancario" (o padrão, 47 dígitos) ou "arrecadacao" (48 dígitos).
+let GenerateWithOptions (tipo: string option) : string =
+    if tipo <> Some "arrecadacao" then
+        Generate()
+    else
+        let calcular, identificador =
+            if Random.Shared.Next 2 = 0 then
+                calculatePartialDigit, Random.Shared.Next(6, 8)
+            else
+                calcularModulo11Arrecadacao, Random.Shared.Next(8, 10)
+
+        let inicio = [ 8; Random.Shared.Next(1, 8); identificador ]
+        let corpo = generateRandomNumbers 40
+        let codigo = inicio @ [ calcular (inicio @ corpo) ] @ corpo
+        codigo
+        |> List.chunkBySize 11
+        |> List.collect (fun bloco -> bloco @ [ calcular bloco ])
+        |> List.map string
+        |> String.concat ""

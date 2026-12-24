@@ -32,6 +32,7 @@
         <Compile Include="Pis.fs" />
         <Compile Include="LicensePlate.fs" />
         <Compile Include="LegalProcess.fs" />
+        <Compile Include="NumberWords.fs" />
         <Compile Include="Currency.fs" />
         <Compile Include="Cnh.fs" />
         <Compile Include="Boleto.fs" />
@@ -41,7 +42,6 @@
         <Compile Include="Email.fs" />
         <Compile Include="LegalNature.fs" />
         <Compile Include="Text.fs" />
-        <Compile Include="NumberWords.fs" />
         <Compile Include="Gtin.fs" />
         <Compile Include="Isbn.fs" />
         <Compile Include="CreditCard.fs" />

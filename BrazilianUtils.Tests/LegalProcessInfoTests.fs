@@ -34,7 +34,7 @@ let shouldGetInfo (value: string) (sequentialNumber: string) (checkDigits: strin
               SegmentCode = segmentCode
               TribunalCode = tribunalCode
               OriginUnit = originUnit }
-    Assert.Equal(esperado, LegalProcess.getInfo value)
+    Assert.Equal(esperado, LegalProcess.GetInfo value)
 
 [<Theory>]
 [<InlineData("0000100-23.2008.8.28.0000")>]
@@ -52,4 +52,4 @@ let shouldGetInfo (value: string) (sequentialNumber: string) (checkDigits: strin
 [<InlineData("0002080_25.2012.5.15.0049")>]
 [<InlineData(" ")>]
 let shouldGetInfoReturnNone (value: string) =
-    Assert.Equal(None, LegalProcess.getInfo value)
+    Assert.Equal(None, LegalProcess.GetInfo value)

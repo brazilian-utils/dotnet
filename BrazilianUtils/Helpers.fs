@@ -72,26 +72,67 @@ let internal lerCodigoParaConsulta (tamanho: int) (padrao: string) (value: obj) 
     else
         None
 
-/// Aplica uma máscara (cada `0` é um dígito) até onde os dígitos alcançarem:
-/// um separador só é escrito quando há dígito depois dele, e os dígitos que
-/// sobram são descartados. `preencher` completa com zeros à esquerda.
-let internal formatarCodigo (mascara: string) (preencher: bool option) (value: obj) : string =
-    let tamanho = mascara |> Seq.filter ((=) '0') |> Seq.length
-    let digitos = digitosDoCodigo tamanho value
-    if digitos = "" then
+/// Siglas das 27 unidades da federação.
+let internal siglasDosEstados =
+    set [ "AC"; "AL"; "AP"; "AM"; "BA"; "CE"; "DF"; "ES"; "GO"; "MA"; "MT"; "MS"; "MG"; "PA"; "PB"; "PR"; "PE"
+          "PI"; "RJ"; "RN"; "RS"; "RO"; "RR"; "SC"; "SP"; "SE"; "TO" ]
+
+/// Separadores que as máscaras aceitam entre os grupos, em qualquer quantidade.
+let internal separadores = @"[\s.\-/]*"
+
+/// Monta a expressão que aceita grupos de dígitos escritos juntos ou
+/// separados por espaço, `.`, `-` ou `/`.
+///
+/// Examples:
+///     formatoDeDigitos [ 3; 3; 3; 2 ] aceita "12345678909" e "123.456.789-09"
+let internal formatoDeDigitos (grupos: int list) =
+    let corpo = grupos |> List.map (sprintf "[0-9]{%d}") |> String.concat separadores
+    System.Text.RegularExpressions.Regex($@"\A{corpo}\z")
+
+/// Remove os separadores das máscaras: espaço, `.`, `-` e `/`.
+let internal removerSeparadores (texto: string) : string =
+    texto |> String.filter (fun c -> not (Char.IsWhiteSpace c || c = '.' || c = '-' || c = '/'))
+
+/// Mantém apenas os dígitos de 0 a 9.
+let internal apenasDigitos (texto: string) : string =
+    texto |> String.filter Char.IsAsciiDigit
+
+/// Mantém apenas letras sem acento e dígitos, em maiúsculas.
+let internal apenasAlfanumericos (texto: string) : string =
+    (texto |> String.filter Char.IsAsciiLetterOrDigit).ToUpperInvariant()
+
+let internal cortar (tamanho: int) (texto: string) : string =
+    if texto.Length > tamanho then texto.Substring(0, tamanho) else texto
+
+/// Sorteia `quantidade` dígitos.
+let internal sortearDigitos (quantidade: int) : string =
+    String.init quantidade (fun _ -> string (Random.Shared.Next 10))
+
+/// Aplica uma máscara a um valor já limpo, até onde os caracteres alcançarem:
+/// cada `0` copia um caractere e cada `*` esconde um. Um separador só é escrito
+/// quando há caractere depois dele, e os que sobram são descartados.
+/// `preencher` completa com zeros à esquerda.
+let internal aplicarMascara (mascara: string) (preencher: bool option) (valor: string) : string =
+    if valor = "" then
         ""
     else
-        let codigo = if preencher = Some true then digitos.PadLeft(tamanho, '0') else digitos
+        let tamanho = mascara |> Seq.filter (fun c -> c = '0' || c = '*') |> Seq.length
+        let completo = if preencher = Some true then valor.PadLeft(tamanho, '0') else valor
         let sb = System.Text.StringBuilder()
         let mutable indice = 0
         for c in mascara do
-            if indice < codigo.Length then
-                if c = '0' then
-                    sb.Append(codigo.[indice]) |> ignore
+            if indice < completo.Length then
+                if c = '0' || c = '*' then
+                    sb.Append(if c = '*' then c else completo.[indice]) |> ignore
                     indice <- indice + 1
                 else
                     sb.Append(c) |> ignore
         sb.ToString()
+
+/// Aplica uma máscara aos dígitos de um código. `preencher` completa com zeros
+/// à esquerda.
+let internal formatarCodigo (mascara: string) (preencher: bool option) (value: obj) : string =
+    lerCodigo value |> apenasDigitos |> aplicarMascara mascara preencher
 
 /// Carrega uma tabela oficial (`data` do recurso incorporado) uma única vez,
 /// indexada pelo código.
