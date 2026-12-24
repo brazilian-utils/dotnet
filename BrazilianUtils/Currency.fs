@@ -97,7 +97,8 @@ let private formatarModulo (casas: int) (numero: float) : string =
 
 /// Formata um valor em reais no padrão brasileiro. Aceita número ou texto.
 /// `symbol` inclui o `R$` e `precision` é o número de casas decimais, de 0 a 20
-/// (o padrão é 2). Devolve "" quando o valor não é um número finito.
+/// (o padrão é 2). Um valor negativo que arredonda para zero não tem sinal.
+/// Devolve "" quando o valor não é um número finito.
 ///
 /// Examples:
 ///     FormatWithOptions 1234.5 (Some true) None = "R$ 1.234,50"
@@ -122,7 +123,8 @@ let FormatWithOptions (value: obj) (symbol: bool option) (precision: int option)
     match numero with
     | None -> ""
     | Some(negativo, texto) ->
-        (if negativo then "-" else "") + (if symbol = Some true then "R$ " else "") + texto
+        let temSinal = negativo && texto |> Seq.exists (fun c -> c >= '1' && c <= '9')
+        (if temSinal then "-" else "") + (if symbol = Some true then "R$ " else "") + texto
 
 /// Formata um valor (string ou número) como moeda brasileira (BRL), padrão `1.234,56`.
 ///
