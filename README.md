@@ -231,6 +231,15 @@ Cep.Parse("01001-000");          // "01001000"
 Cep.Generate();  // "06156069"
 ```
 
+#### Consultar
+
+Estado de um CEP, pela faixa dos Correios (sem acesso à rede).
+
+```csharp
+Cep.GetState("01310-100").Value.Code;  // "SP"
+Cep.GetState("78900-000");             // None (fora das faixas)
+```
+
 ---
 
 ### Município
@@ -244,6 +253,8 @@ using BrazilianUtils;
 
 Municipality.GetByCode("5200050");  // Some { Code = "5200050"; Name = "Abadia de Goiás"; StateCode = "GO" }
 Municipality.List(Some "GO");       // todos os municípios de Goiás, ordenados por nome
+Municipality.GetCodeByName("São Paulo", "SP");  // Some "3550308"
+Municipality.ListByAreaCode(61);                // Brasília (DF) e os municípios de Goiás com DDD 61
 ```
 
 ---
@@ -260,6 +271,9 @@ using BrazilianUtils;
 State.GetNameByCode("SP");         // Some "São Paulo"
 State.GetCodeByName("São Paulo");  // Some "SP"
 State.GetTimezone("SP");           // Some "America/Sao_Paulo"
+State.GetCapital("SP");   // Some { Code = "3550308"; Name = "São Paulo"; StateCode = "SP" }
+State.GetRegions();       // as 5 regiões: Norte, Nordeste, Sudeste, Sul e Centro-Oeste
+State.ListByRegion("S");  // Paraná, Rio Grande do Sul e Santa Catarina
 ```
 
 ---
@@ -275,6 +289,7 @@ using BrazilianUtils;
 
 AreaCode.GetInfo(11).Value.StateName;  // "São Paulo"
 AreaCode.ListByState("SP");            // [11; 12; 13; 14; 15; 16; 17; 18; 19]
+AreaCode.GetByMunicipalityCode("3550308");  // Some 11
 ```
 
 ---

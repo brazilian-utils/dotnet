@@ -22,6 +22,9 @@
     <Compile Include="VoterIdTests.fs" />
     <Compile Include="BoletoTests.fs" />
     <Compile Include="CepTests.fs" />
+    <Compile Include="AreaCodeTests.fs" />
+    <Compile Include="MunicipalityTests.fs" />
+    <Compile Include="StateTests.fs" />
     <Compile Include="CnpjTests.fs" />
     <Compile Include="CpfTests.fs" />
     <Compile Include="HelpersTests.fs" />

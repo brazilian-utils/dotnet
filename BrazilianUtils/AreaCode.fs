@@ -1,6 +1,8 @@
 module BrazilianUtils.AreaCode
 
 open System
+open System.Text.Json
+open Helpers
 
 type AreaCodeInfo =
     { AreaCode: int
@@ -107,3 +109,38 @@ let ListByState (stateCode: string) : int list =
         |> List.filter (fun c -> c.StateCodes |> List.contains alvo)
         |> List.map (fun c -> c.AreaCode)
         |> List.sort
+
+let private tamanhoCodigoIbge = 7
+
+/// DDD de cada município brasileiro, por código IBGE de 7 dígitos, carregado
+/// uma única vez a partir do recurso incorporado `municipality-area-codes.json`.
+let internal dddPorMunicipio : Lazy<System.Collections.Generic.Dictionary<string, int>> =
+    lazy (
+        let json = lerRecursoEmbutido "municipality-area-codes.json"
+        use documento = JsonDocument.Parse(json)
+        let dicionario = System.Collections.Generic.Dictionary<string, int>()
+        for item in documento.RootElement.GetProperty("data").EnumerateArray() do
+            dicionario.[item.GetProperty("code").GetString()] <- item.GetProperty("areaCode").GetInt32()
+        dicionario
+    )
+
+/// Retorna o DDD de um município brasileiro a partir do seu código IBGE de 7
+/// dígitos, ou None quando nenhum município tiver o código. De uma string são
+/// lidos apenas os dígitos; um número negativo ou fracionário é rejeitado.
+///
+/// Examples:
+///     GetByMunicipalityCode "3550308" = Some 11
+///     GetByMunicipalityCode 5212501 = Some 61
+let GetByMunicipalityCode (code: obj) : int option =
+    let texto =
+        match code with
+        | :? string as s -> OnlyNumbers s
+        | :? int as i when i >= 0 -> string i
+        | :? int64 as i when i >= 0L -> string i
+        | _ -> ""
+    if texto.Length <> tamanhoCodigoIbge then
+        None
+    else
+        match dddPorMunicipio.Value.TryGetValue(texto) with
+        | true, ddd -> Some ddd
+        | false, _ -> None
