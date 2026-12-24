@@ -274,6 +274,42 @@
             "returns": ""
           },
           "note": "not a finite number"
+        },
+        {
+          "id": "number.convertToWords#feminine-one-million",
+          "args": [
+            1000000,
+            {
+              "gender": "feminine"
+            }
+          ],
+          "expect": {
+            "returns": "um milhão"
+          }
+        },
+        {
+          "id": "number.convertToWords#feminine-two-million",
+          "args": [
+            2000000,
+            {
+              "gender": "feminine"
+            }
+          ],
+          "expect": {
+            "returns": "dois milhões"
+          }
+        },
+        {
+          "id": "number.convertToWords#feminine-million-and-hundreds",
+          "args": [
+            1000200,
+            {
+              "gender": "feminine"
+            }
+          ],
+          "expect": {
+            "returns": "um milhão e duzentas"
+          }
         }
       ]
     }

@@ -373,6 +373,15 @@
             "returns": true
           },
           "note": "decided by the maintainer on 2026-12-24, as the reference (JS) does: lowercase is accepted"
+        },
+        {
+          "id": "passport.isValid#[\"AB1234560\"]",
+          "args": [
+            "AB1234560"
+          ],
+          "expect": {
+            "returns": false
+          }
         }
       ]
     },
