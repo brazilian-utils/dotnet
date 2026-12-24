@@ -3,7 +3,6 @@
 module BrazilianUtils.DataGenerator.ServiceItem
 
 open System
-open System.Net
 open System.Text.Json.Nodes
 open System.Text.RegularExpressions
 open Common
@@ -18,11 +17,18 @@ let private cabecalhoEsperado =
 let private ultimoItemDaLei = 40
 
 /// Endereço do Anexo B. O nome do arquivo tem a versão e a data, então é lido
-/// da página de documentação.
+/// da página de documentação, que traz o conteúdo em JSON, com cada barra
+/// escrita como `\u002F`. Os nomes só mudam na versão e na data: o último em
+/// ordem é o mais recente.
 let lerEndereco (html: string) : string =
-    let m = Regex.Match(html, @"href=""([^""]*anexo_b-nbs2-lista_servico_nacional[^""]*\.xlsx)""", RegexOptions.IgnoreCase)
-    if not m.Success then failwith "A página da NFS-e não tem mais o link do Anexo B"
-    Uri(Uri pagina, WebUtility.HtmlDecode m.Groups.[1].Value).AbsoluteUri
+    let padrao =
+        @"https://www\.gov\.br/nfse/[^""\\\s]*/(anexo[-_]b-nbs2-lista[-_]servico[-_]nacional[^""\\\s/]*\.xlsx)"
+    let enderecos =
+        [ for m in Regex.Matches(html.Replace(@"\u002F", "/"), padrao, RegexOptions.IgnoreCase) do
+              m.Groups.[1].Value.ToLowerInvariant().Replace('_', '-'), m.Value ]
+    if enderecos.IsEmpty then failwith "A página da NFS-e não tem mais o link do Anexo B"
+    // Sem o final, o portal responde com uma página sobre o arquivo.
+    snd (List.maxBy fst enderecos) + "/@@download/file"
 
 /// Lê os subitens da lei. A planilha tem também os itens (`SUBITEM` 0) e os
 /// desdobramentos nacionais de cada subitem, que ficam de fora.
