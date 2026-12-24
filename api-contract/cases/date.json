@@ -1156,6 +1156,65 @@
           "expect": {
             "returns": null
           }
+        },
+        {
+          "id": "date.differenceInBusinessDays#reversed-half-a-year",
+          "args": [
+            {
+              "$date": "2014-01-10"
+            },
+            {
+              "$date": "2014-07-20"
+            }
+          ],
+          "expect": {
+            "returns": -129
+          }
+        },
+        {
+          "id": "date.differenceInBusinessDays#reversed-over-a-weekend",
+          "args": [
+            {
+              "$date": "2024-01-05"
+            },
+            {
+              "$date": "2024-01-08"
+            }
+          ],
+          "expect": {
+            "returns": -1
+          }
+        },
+        {
+          "id": "date.differenceInBusinessDays#reversed-from-a-weekend",
+          "args": [
+            {
+              "$date": "2024-01-06"
+            },
+            {
+              "$date": "2024-01-10"
+            }
+          ],
+          "expect": {
+            "returns": -3
+          }
+        },
+        {
+          "id": "date.differenceInBusinessDays#reversed-over-a-state-holiday",
+          "args": [
+            {
+              "$date": "2024-07-08"
+            },
+            {
+              "$date": "2024-07-10"
+            },
+            {
+              "stateCode": "SP"
+            }
+          ],
+          "expect": {
+            "returns": -1
+          }
         }
       ]
     },
