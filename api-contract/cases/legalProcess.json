@@ -449,6 +449,7 @@
           "expect": {
             "returns": null
           },
+          "repeat": 20,
           "note": "JavaScript's own test: should return null for years above 9999"
         },
         {
@@ -461,6 +462,7 @@
           "expect": {
             "returns": null
           },
+          "repeat": 20,
           "note": "JavaScript's own test: should return null for years above 9999"
         },
         {
@@ -473,6 +475,7 @@
           "expect": {
             "returns": null
           },
+          "repeat": 20,
           "note": "JavaScript's own test: should return null for invalid courts"
         },
         {
@@ -485,6 +488,7 @@
           "expect": {
             "returns": null
           },
+          "repeat": 20,
           "note": "JavaScript's own test: should return null for invalid courts"
         },
         {
@@ -497,6 +501,7 @@
           "expect": {
             "returns": null
           },
+          "repeat": 20,
           "note": "JavaScript's own test: should return null for invalid courts"
         },
         {
@@ -509,6 +514,7 @@
           "expect": {
             "returns": null
           },
+          "repeat": 20,
           "note": "JavaScript's own test: should return null for invalid courts"
         },
         {
