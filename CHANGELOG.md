@@ -87,6 +87,7 @@ The functions that already existed now follow the contract shared by every brazi
 | `Date.GetHolidays` | 13 holidays in every year, with today's list | Only the holidays whose law was in force in that year, and also `Páscoa` and `Eleições (primeiro turno)` |
 | `Date.GetHolidays` | Names such as `Confraternização Universal` and `Dia do Trabalho` | `Ano novo`, `Dia do trabalhador` |
 | `Date.IsHoliday`, `Date.IsBusinessDay`, `Date.AddBusinessDays`, `Date.SubBusinessDays`, `Date.DifferenceInBusinessDays` | Ignored `State` | Read the holidays of the state. An unknown state returns `false` or `None` |
+| `Date.DifferenceInBusinessDays` | With `laterDate` before `earlierDate`, counted `laterDate` and not `earlierDate` | Counts `earlierDate` and never `laterDate`, in both directions |
 | `Date.BusinessDayOptions` | Two fields | Also `IncludeSaturday`. Add `IncludeSaturday = None` where the record is built |
 | `Email.IsValid` | Rejected `xn--` top-level domains; had no length limit | Accepts them; at most 254 characters, with 64 before the `@`, which cannot follow `'` |
 | `Text.Capitalize` | Knew 6 prepositions and 7 abbreviations; read only spaces as separators; any word with only roman numeral letters was uppercase (`MC`) | The full lists; hyphens, slashes, apostrophes and punctuation start a word (`Mogi-Guaçu`, `Dias d'Ávila`, `Recife/PE`); roman numerals up to XXXIX |
