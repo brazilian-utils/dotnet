@@ -30,6 +30,12 @@
     <Compile Include="PisTests.fs" />
     <Compile Include="RenavamTests.fs" />
     <Compile Include="VoterIdTests.fs" />
+    <Compile Include="CnpjInfoTests.fs" />
+    <Compile Include="VoterIdInfoTests.fs" />
+    <Compile Include="LegalProcessInfoTests.fs" />
+    <Compile Include="SuframaTests.fs" />
+    <Compile Include="NfseKeyTests.fs" />
+    <Compile Include="CpfInfoTests.fs" />
     <Compile Include="BoletoTests.fs" />
     <Compile Include="CepTests.fs" />
     <Compile Include="AreaCodeTests.fs" />

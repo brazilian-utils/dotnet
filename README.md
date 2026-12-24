@@ -45,8 +45,10 @@ PM> Install-Package BrazilianUtils
 - [Título de Eleitor](#título-de-eleitor)
 - [Processo Jurídico](#processo-jurídico)
 - [Chave de Acesso da NF-e](#chave-de-acesso-da-nf-e)
+- [Chave de Acesso da NFS-e](#chave-de-acesso-da-nfs-e)
 - [Certidão de Registro Civil](#certidão-de-registro-civil)
 - [Passaporte](#passaporte)
+- [SUFRAMA](#suframa)
 - [Registro Profissional](#registro-profissional)
 - [CNS](#cns)
 - [CID-10](#cid-10)
@@ -108,6 +110,13 @@ Cpf.Parse("943.895.751-04");          // "94389575104"
 Cpf.Generate();  // "38041016588"
 ```
 
+#### Consultar
+
+```csharp
+Cpf.GetInfo("123.456.789-09").Value.FiscalRegion;  // "9"
+Cpf.GetInfo("123.456.789-09").Value.States;        // ["PR"; "SC"]
+```
+
 ---
 
 ### CNPJ
@@ -151,6 +160,15 @@ Cnpj.Generate();             // "13401551551768"
 
 // Gerar CNPJ alfanumérico
 Cnpj.GenerateAlphanumeric(); // "AB12CD34EF5601"
+```
+
+#### Consultar
+
+O segundo parâmetro é a versão: `Some 2` aceita também o CNPJ alfanumérico.
+
+```csharp
+Cnpj.GetInfo("12.345.678/0001-95", None).Value.Root;      // "12345678"
+Cnpj.GetInfo("12.ABC.345/01DE-35", Some 2).Value.Branch;  // "01DE"
 ```
 
 ---
@@ -698,6 +716,12 @@ VoterId.generate("RJ");  // Some "987654320352" (Rio de Janeiro)
 VoterId.generate("ZZ");  // Some "112233440028" (Estrangeiros)
 ```
 
+#### Consultar
+
+```csharp
+VoterId.GetInfo("1023 8501 06 71").Value.StateCode;  // Some "PR"
+```
+
 ---
 
 ### Processo Jurídico
@@ -744,6 +768,15 @@ LegalProcess.generate(Some 2024, Some 5);  // Some "12345678720245050000"
 LegalProcess.generate(None, None);          // ID de processo jurídico válido aleatório
 ```
 
+#### Consultar
+
+A unidade de origem (`OOOO`) é devolvida sem conferir se existe.
+
+```csharp
+LegalProcess.getInfo("0002080-25.2012.5.15.0049").Value.Segment;  // "labor"
+LegalProcess.getInfo("0002080-25.2012.5.15.0049").Value.Year;     // 2012
+```
+
 ---
 
 ### Chave de Acesso da NF-e
@@ -769,6 +802,33 @@ NfeKey.Format("35240912345678000199570010000000011111111114");
 
 ```csharp
 NfeKey.GetInfo("35240912345678000199570010000000011111111114").Value.StateCode;  // "SP"
+```
+
+---
+
+### Chave de Acesso da NFS-e
+
+Valida e lê a chave de acesso de 50 posições da NFS-e de padrão nacional.
+
+#### Validar
+
+```csharp
+using BrazilianUtils;
+
+NfseKey.IsValid("35503082258716523000119000000000001226011357924683");  // true
+```
+
+#### Consultar
+
+```csharp
+NfseKey.GetInfo("35503082258716523000119000000000001226011357924683").Value.TaxId;      // "58716523000119"
+NfseKey.GetInfo("35503082258716523000119000000000001226011357924683").Value.StateCode;  // "SP"
+```
+
+#### Remover Formatação
+
+```csharp
+NfseKey.Parse("NFS35503082258716523000119000000000001226011357924683");  // "35503082258716523000119000000000001226011357924683"
 ```
 
 ---
@@ -811,6 +871,38 @@ Passport.IsValid("12345678");  // false (a forma decimal nunca é válida)
 
 ```csharp
 Passport.Generate();  // "IH753095"
+```
+
+---
+
+### SUFRAMA
+
+Valida a inscrição na SUFRAMA (Superintendência da Zona Franca de Manaus), de 9 dígitos.
+
+#### Validar
+
+```csharp
+using BrazilianUtils;
+
+Suframa.IsValid("12.3456.789");  // true
+```
+
+#### Formatar
+
+```csharp
+Suframa.Format("123456789", None);  // "12.3456.789"
+```
+
+#### Remover Formatação
+
+```csharp
+Suframa.Parse("12.3456.789");  // "123456789"
+```
+
+#### Gerar
+
+```csharp
+Suframa.Generate();  // "123456789"
 ```
 
 ---
