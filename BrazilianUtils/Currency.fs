@@ -67,7 +67,8 @@ let Format (value: obj) : string =
     | None -> ""
     | Some numero ->
         try
-            let cultura = CultureInfo("pt-BR")
+            // Sem `CultureInfo`, que falha no modo invariante de globalização.
+            let cultura = NumberFormatInfo(NumberDecimalSeparator = ",", NumberGroupSeparator = ".")
             numero.ToString("N2", cultura)
         with _ -> ""
 

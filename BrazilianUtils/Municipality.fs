@@ -24,8 +24,14 @@ let private todos : Lazy<MunicipalityInfo list> =
               StateCode = item.GetProperty("stateCode").GetString() } ]
     )
 
-let private comparadorPtBr =
-    StringComparer.Create(Globalization.CultureInfo("pt-BR"), true)
+/// Ordem alfabética em português. O modo invariante de globalização, o padrão das
+/// imagens Alpine do .NET, não tem a cultura pt-BR: nele, os acentos são ignorados.
+let private compararNomes : string -> string -> int =
+    try
+        let comparador = StringComparer.Create(Globalization.CultureInfo("pt-BR"), true)
+        fun a b -> comparador.Compare(a, b)
+    with :? Globalization.CultureNotFoundException ->
+        fun a b -> StringComparer.OrdinalIgnoreCase.Compare(Text.RemoveAccents a, Text.RemoveAccents b)
 
 /// Consulta um município pelo seu código IBGE de 7 dígitos.
 let GetByCode (code: obj) : MunicipalityInfo option =
@@ -97,7 +103,7 @@ let ListByAreaCode (areaCode: obj) : MunicipalityInfo list =
         |> List.collect (fun uf ->
             municipios
             |> List.filter (fun m -> m.StateCode = uf)
-            |> List.sortWith (fun a b -> comparadorPtBr.Compare(a.Name, b.Name)))
+            |> List.sortWith (fun a b -> compararNomes a.Name b.Name))
 
 /// Retorna os municípios brasileiros publicados pelo IBGE, ordenados pelo
 /// nome: todos, ou apenas os de um estado (comparação sensível a maiúsculas,
@@ -108,4 +114,4 @@ let List (stateCode: string option) : MunicipalityInfo list =
         | None -> todos.Value
         | Some uf when uf = "" -> []
         | Some uf -> todos.Value |> List.filter (fun m -> m.StateCode = uf)
-    filtrados |> List.sortWith (fun a b -> comparadorPtBr.Compare(a.Name, b.Name))
+    filtrados |> List.sortWith (fun a b -> compararNomes a.Name b.Name)
