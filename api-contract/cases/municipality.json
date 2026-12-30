@@ -151,6 +151,20 @@
             }
           },
           "note": "from the maintainer briefing, #596: every non-digit is removed from a string, as in 2.4.0"
+        },
+        {
+          "id": "municipality.getByCode#renamed",
+          "args": [
+            "2104552"
+          ],
+          "expect": {
+            "returns": {
+              "code": "2104552",
+              "name": "Ribeirãozinho do Maranhão",
+              "stateCode": "MA"
+            }
+          },
+          "note": "IBGE renamed 2104552, from Governador Edison Lobão; JavaScript dataset of 2026-12-28 (#661)"
         }
       ]
     },
@@ -158,7 +172,7 @@
       "id": "municipality.getCodeByName",
       "level": "core",
       "summary": "Looks up the 7-digit IBGE code of a municipality by its name and state.",
-      "description": "Returns the 7-digit IBGE code of a municipality, given its name and the code of its state.\n\n- Takes one object with `municipalityName` and `stateCode`, both required. The same name can belong to municipalities of different states (`Bom Jesus` exists in PI, RS and other states), so the state is required.\n- The name ignores accents, the cedilla and letter case (`ß` reads as `SS`). Runs of whitespace collapse into one space and the surrounding whitespace is trimmed, but a name written without a space the IBGE name has does not match (`saopaulo`). The hyphen of a name is kept.\n- `stateCode` ignores letter case and surrounding whitespace, as every function that takes a state does.\n- Returns the code as a string. Returns `null` when the state code is not a state, when no municipality of that state has that name, when the name is not a string or is empty, and when the parameters are missing or malformed.\n- The JavaScript function is synchronous and offline: it reads the bundled table of 5,571 municipalities, the same as `municipality.getByCode`. The Python function of the same name (`get_code_by_municipality_name(municipality_name, uf)`) asks the IBGE API over the network.\n- JavaScript also keeps `getMunicipality({ municipalityName, uf })`, deprecated, which answers the same way and returns a Promise.",
+      "description": "Returns the 7-digit IBGE code of a municipality, given its name and the code of its state.\n\n- Takes one object with `municipalityName` and `stateCode`, both required. The same name can belong to municipalities of different states (`Bom Jesus` exists in PI, RS and other states), so the state is required.\n- The name ignores accents, the cedilla and letter case (`ß` reads as `SS`). Runs of whitespace collapse into one space and the surrounding whitespace is trimmed, but a name written without a space the IBGE name has does not match (`saopaulo`). The hyphen of a name is kept. The apostrophe of `d'Oeste` can also be `’`, `‘`, `´` or a grave accent.\n- `stateCode` ignores letter case and surrounding whitespace, as every function that takes a state does.\n- Returns the code as a string. Returns `null` when the state code is not a state, when no municipality of that state has that name, when the name is not a string or is empty, and when the parameters are missing or malformed.\n- The JavaScript function is synchronous and offline: it reads the bundled table of 5,571 municipalities, the same as `municipality.getByCode`. The Python function of the same name (`get_code_by_municipality_name(municipality_name, uf)`) asks the IBGE API over the network.\n- JavaScript also keeps `getMunicipality({ municipalityName, uf })`, deprecated, which answers the same way and returns a Promise.",
       "params": [
         {
           "name": "params",
@@ -465,6 +479,84 @@
             "returns": null
           },
           "note": "JavaScript's own test: should return null for arguments that are not strings"
+        },
+        {
+          "id": "municipality.getCodeByName#apostrophe-right-quote",
+          "args": [
+            {
+              "municipalityName": "Santa Bárbara d’Oeste",
+              "stateCode": "SP"
+            }
+          ],
+          "expect": {
+            "returns": "3545803"
+          },
+          "note": "javascript#663: every way to write the apostrophe reads as the straight one"
+        },
+        {
+          "id": "municipality.getCodeByName#apostrophe-left-quote",
+          "args": [
+            {
+              "municipalityName": "Santa Bárbara d‘Oeste",
+              "stateCode": "SP"
+            }
+          ],
+          "expect": {
+            "returns": "3545803"
+          },
+          "note": "javascript#663: every way to write the apostrophe reads as the straight one"
+        },
+        {
+          "id": "municipality.getCodeByName#apostrophe-acute-accent",
+          "args": [
+            {
+              "municipalityName": "Santa Bárbara d´Oeste",
+              "stateCode": "SP"
+            }
+          ],
+          "expect": {
+            "returns": "3545803"
+          },
+          "note": "javascript#663: every way to write the apostrophe reads as the straight one"
+        },
+        {
+          "id": "municipality.getCodeByName#apostrophe-grave-accent",
+          "args": [
+            {
+              "municipalityName": "Santa Bárbara d`Oeste",
+              "stateCode": "SP"
+            }
+          ],
+          "expect": {
+            "returns": "3545803"
+          },
+          "note": "javascript#663: every way to write the apostrophe reads as the straight one"
+        },
+        {
+          "id": "municipality.getCodeByName#renamed-new-name",
+          "args": [
+            {
+              "municipalityName": "Ribeirãozinho do Maranhão",
+              "stateCode": "MA"
+            }
+          ],
+          "expect": {
+            "returns": "2104552"
+          },
+          "note": "IBGE renamed 2104552, from Governador Edison Lobão; JavaScript dataset of 2026-12-28 (#661)"
+        },
+        {
+          "id": "municipality.getCodeByName#renamed-old-name",
+          "args": [
+            {
+              "municipalityName": "Governador Edison Lobão",
+              "stateCode": "MA"
+            }
+          ],
+          "expect": {
+            "returns": null
+          },
+          "note": "IBGE renamed 2104552, from Governador Edison Lobão; JavaScript dataset of 2026-12-28 (#661)"
         }
       ]
     },
