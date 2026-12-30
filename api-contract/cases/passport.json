@@ -472,6 +472,16 @@
             "returns": "AB123456"
           },
           "note": "JavaScript docs example"
+        },
+        {
+          "id": "passport.parse#[null]",
+          "args": [
+            null
+          ],
+          "expect": {
+            "returns": ""
+          },
+          "note": "a value that is not a string"
         }
       ]
     }

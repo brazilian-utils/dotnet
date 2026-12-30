@@ -914,6 +914,230 @@
             "returns": null
           },
           "note": "JavaScript's own test: should return null for a value that is neither a string nor a number"
+        },
+        {
+          "id": "cep.getState#[\"57020000\"]",
+          "args": [
+            "57020000"
+          ],
+          "expect": {
+            "returns": {
+              "code": "AL",
+              "name": "Alagoas",
+              "regionCode": "NE",
+              "regionName": "Nordeste",
+              "ibgeCode": 27
+            }
+          },
+          "note": "every state"
+        },
+        {
+          "id": "cep.getState#[\"40010000\"]",
+          "args": [
+            "40010000"
+          ],
+          "expect": {
+            "returns": {
+              "code": "BA",
+              "name": "Bahia",
+              "regionCode": "NE",
+              "regionName": "Nordeste",
+              "ibgeCode": 29
+            }
+          },
+          "note": "every state"
+        },
+        {
+          "id": "cep.getState#[\"60010000\"]",
+          "args": [
+            "60010000"
+          ],
+          "expect": {
+            "returns": {
+              "code": "CE",
+              "name": "Ceará",
+              "regionCode": "NE",
+              "regionName": "Nordeste",
+              "ibgeCode": 23
+            }
+          },
+          "note": "every state"
+        },
+        {
+          "id": "cep.getState#[\"29010000\"]",
+          "args": [
+            "29010000"
+          ],
+          "expect": {
+            "returns": {
+              "code": "ES",
+              "name": "Espírito Santo",
+              "regionCode": "SE",
+              "regionName": "Sudeste",
+              "ibgeCode": 32
+            }
+          },
+          "note": "every state"
+        },
+        {
+          "id": "cep.getState#[\"65010000\"]",
+          "args": [
+            "65010000"
+          ],
+          "expect": {
+            "returns": {
+              "code": "MA",
+              "name": "Maranhão",
+              "regionCode": "NE",
+              "regionName": "Nordeste",
+              "ibgeCode": 21
+            }
+          },
+          "note": "every state"
+        },
+        {
+          "id": "cep.getState#[\"30110000\"]",
+          "args": [
+            "30110000"
+          ],
+          "expect": {
+            "returns": {
+              "code": "MG",
+              "name": "Minas Gerais",
+              "regionCode": "SE",
+              "regionName": "Sudeste",
+              "ibgeCode": 31
+            }
+          },
+          "note": "every state"
+        },
+        {
+          "id": "cep.getState#[\"58010000\"]",
+          "args": [
+            "58010000"
+          ],
+          "expect": {
+            "returns": {
+              "code": "PB",
+              "name": "Paraíba",
+              "regionCode": "NE",
+              "regionName": "Nordeste",
+              "ibgeCode": 25
+            }
+          },
+          "note": "every state"
+        },
+        {
+          "id": "cep.getState#[\"80010000\"]",
+          "args": [
+            "80010000"
+          ],
+          "expect": {
+            "returns": {
+              "code": "PR",
+              "name": "Paraná",
+              "regionCode": "S",
+              "regionName": "Sul",
+              "ibgeCode": 41
+            }
+          },
+          "note": "every state"
+        },
+        {
+          "id": "cep.getState#[\"50010000\"]",
+          "args": [
+            "50010000"
+          ],
+          "expect": {
+            "returns": {
+              "code": "PE",
+              "name": "Pernambuco",
+              "regionCode": "NE",
+              "regionName": "Nordeste",
+              "ibgeCode": 26
+            }
+          },
+          "note": "every state"
+        },
+        {
+          "id": "cep.getState#[\"64000000\"]",
+          "args": [
+            "64000000"
+          ],
+          "expect": {
+            "returns": {
+              "code": "PI",
+              "name": "Piauí",
+              "regionCode": "NE",
+              "regionName": "Nordeste",
+              "ibgeCode": 22
+            }
+          },
+          "note": "every state"
+        },
+        {
+          "id": "cep.getState#[\"59010000\"]",
+          "args": [
+            "59010000"
+          ],
+          "expect": {
+            "returns": {
+              "code": "RN",
+              "name": "Rio Grande do Norte",
+              "regionCode": "NE",
+              "regionName": "Nordeste",
+              "ibgeCode": 24
+            }
+          },
+          "note": "every state"
+        },
+        {
+          "id": "cep.getState#[\"88010000\"]",
+          "args": [
+            "88010000"
+          ],
+          "expect": {
+            "returns": {
+              "code": "SC",
+              "name": "Santa Catarina",
+              "regionCode": "S",
+              "regionName": "Sul",
+              "ibgeCode": 42
+            }
+          },
+          "note": "every state"
+        },
+        {
+          "id": "cep.getState#[\"49010000\"]",
+          "args": [
+            "49010000"
+          ],
+          "expect": {
+            "returns": {
+              "code": "SE",
+              "name": "Sergipe",
+              "regionCode": "NE",
+              "regionName": "Nordeste",
+              "ibgeCode": 28
+            }
+          },
+          "note": "every state"
+        },
+        {
+          "id": "cep.getState#[\"77001000\"]",
+          "args": [
+            "77001000"
+          ],
+          "expect": {
+            "returns": {
+              "code": "TO",
+              "name": "Tocantins",
+              "regionCode": "N",
+              "regionName": "Norte",
+              "ibgeCode": 17
+            }
+          },
+          "note": "every state"
         }
       ]
     },

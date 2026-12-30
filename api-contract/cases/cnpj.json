@@ -2184,6 +2184,16 @@
             "returns": true
           },
           "note": "decided by the maintainer on 2026-12-24, as the reference (JS) does: isValid accepts masked input"
+        },
+        {
+          "id": "cnpj.isValid#[null]",
+          "args": [
+            null
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "a value that is not a string"
         }
       ]
     },

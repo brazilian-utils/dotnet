@@ -3106,6 +3106,203 @@
             "returns": false
           },
           "note": "JavaScript docs example"
+        },
+        {
+          "id": "phone.isValid#[\"11987654321\",{\"accept\":\"service\"}]",
+          "args": [
+            "11987654321",
+            {
+              "accept": "service"
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "an accept that is not a list is ignored: mobile and landline count"
+        },
+        {
+          "id": "phone.isValid#[\"08001234567\",{\"accept\":\"service\"}]",
+          "args": [
+            "08001234567",
+            {
+              "accept": "service"
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "an accept that is not a list is ignored: mobile and landline count"
+        },
+        {
+          "id": "phone.isValid#[\"11987654321\",{\"accept\":null}]",
+          "args": [
+            "11987654321",
+            {
+              "accept": null
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "an accept that is not a list is ignored: mobile and landline count"
+        },
+        {
+          "id": "phone.isValid#[\"08001234567\",{\"accept\":null}]",
+          "args": [
+            "08001234567",
+            {
+              "accept": null
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "an accept that is not a list is ignored: mobile and landline count"
+        },
+        {
+          "id": "phone.isValid#[\"11987654321\",{\"accept\":{}}]",
+          "args": [
+            "11987654321",
+            {
+              "accept": {}
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "an accept that is not a list is ignored: mobile and landline count"
+        },
+        {
+          "id": "phone.isValid#[\"08001234567\",{\"accept\":{}}]",
+          "args": [
+            "08001234567",
+            {
+              "accept": {}
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "an accept that is not a list is ignored: mobile and landline count"
+        },
+        {
+          "id": "phone.isValid#[\"11987654321\",{\"accept\":7}]",
+          "args": [
+            "11987654321",
+            {
+              "accept": 7
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "an accept that is not a list is ignored: mobile and landline count"
+        },
+        {
+          "id": "phone.isValid#[\"08001234567\",{\"accept\":7}]",
+          "args": [
+            "08001234567",
+            {
+              "accept": 7
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "an accept that is not a list is ignored: mobile and landline count"
+        },
+        {
+          "id": "phone.isValid#[\"1130000000\",{\"accept\":\"mobile\"}]",
+          "args": [
+            "1130000000",
+            {
+              "accept": "mobile"
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "an accept that is not a list is ignored: mobile and landline count"
+        },
+        {
+          "id": "phone.isValid#[\"11987654321\",{\"accept\":[\"nope\"]}]",
+          "args": [
+            "11987654321",
+            {
+              "accept": [
+                "nope"
+              ]
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "an unknown type in accept matches no phone"
+        },
+        {
+          "id": "phone.isValid#[\"11700123456\",{\"version\":3}]",
+          "args": [
+            "11700123456",
+            {
+              "version": 3
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "the 700 series counts without a version and with version 1 only"
+        },
+        {
+          "id": "phone.isValid#[\"11700123456\",{\"version\":0}]",
+          "args": [
+            "11700123456",
+            {
+              "version": 0
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "the 700 series counts without a version and with version 1 only"
+        },
+        {
+          "id": "phone.isValid#[\"11700123456\",{\"version\":\"2\"}]",
+          "args": [
+            "11700123456",
+            {
+              "version": "2"
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "the 700 series counts without a version and with version 1 only"
+        },
+        {
+          "id": "phone.isValid#[\"11700123456\",{\"version\":\"1\"}]",
+          "args": [
+            "11700123456",
+            {
+              "version": "1"
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "the 700 series counts without a version and with version 1 only"
+        },
+        {
+          "id": "phone.isValid#[\"11700123456\",{\"version\":null}]",
+          "args": [
+            "11700123456",
+            {
+              "version": null
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "the 700 series counts without a version and with version 1 only"
         }
       ]
     },
@@ -3667,6 +3864,84 @@
             "returns": false
           },
           "note": "JavaScript's own test: when the value holds a character that is not part of a phone mask"
+        },
+        {
+          "id": "phone.isValidMobile#[\"11700123456\",{\"version\":3}]",
+          "args": [
+            "11700123456",
+            {
+              "version": 3
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "the 700 series counts without a version and with version 1 only"
+        },
+        {
+          "id": "phone.isValidMobile#[\"11700123456\",{\"version\":0}]",
+          "args": [
+            "11700123456",
+            {
+              "version": 0
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "the 700 series counts without a version and with version 1 only"
+        },
+        {
+          "id": "phone.isValidMobile#[\"11700123456\",{\"version\":\"2\"}]",
+          "args": [
+            "11700123456",
+            {
+              "version": "2"
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "the 700 series counts without a version and with version 1 only"
+        },
+        {
+          "id": "phone.isValidMobile#[\"11700123456\",{\"version\":\"1\"}]",
+          "args": [
+            "11700123456",
+            {
+              "version": "1"
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "the 700 series counts without a version and with version 1 only"
+        },
+        {
+          "id": "phone.isValidMobile#[\"11700123456\",{\"version\":null}]",
+          "args": [
+            "11700123456",
+            {
+              "version": null
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "the 700 series counts without a version and with version 1 only"
+        },
+        {
+          "id": "phone.isValidMobile#[\"11987654321\",{\"version\":3}]",
+          "args": [
+            "11987654321",
+            {
+              "version": 3
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "an unknown version leaves out the 700 series only"
         }
       ]
     },

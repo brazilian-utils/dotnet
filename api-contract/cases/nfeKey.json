@@ -657,6 +657,1069 @@
             }
           },
           "note": "GTV-e (64) with tpEmis 7 (#593, back to the 2.4.0 behaviour)"
+        },
+        {
+          "id": "nfeKey.getInfo#[\"12260758716523000119550010000001231000123450\"]",
+          "args": [
+            "12260758716523000119550010000001231000123450"
+          ],
+          "expect": {
+            "returns": {
+              "stateCode": "AC",
+              "year": 2026,
+              "month": 7,
+              "taxId": "58716523000119",
+              "model": "55",
+              "series": 1,
+              "number": 123,
+              "emissionType": 1,
+              "code": "00012345",
+              "checkDigit": 0
+            }
+          },
+          "note": "every state"
+        },
+        {
+          "id": "nfeKey.getInfo#[\"27260758716523000119550010000001231000123452\"]",
+          "args": [
+            "27260758716523000119550010000001231000123452"
+          ],
+          "expect": {
+            "returns": {
+              "stateCode": "AL",
+              "year": 2026,
+              "month": 7,
+              "taxId": "58716523000119",
+              "model": "55",
+              "series": 1,
+              "number": 123,
+              "emissionType": 1,
+              "code": "00012345",
+              "checkDigit": 2
+            }
+          },
+          "note": "every state"
+        },
+        {
+          "id": "nfeKey.getInfo#[\"16260758716523000119550010000001231000123459\"]",
+          "args": [
+            "16260758716523000119550010000001231000123459"
+          ],
+          "expect": {
+            "returns": {
+              "stateCode": "AP",
+              "year": 2026,
+              "month": 7,
+              "taxId": "58716523000119",
+              "model": "55",
+              "series": 1,
+              "number": 123,
+              "emissionType": 1,
+              "code": "00012345",
+              "checkDigit": 9
+            }
+          },
+          "note": "every state"
+        },
+        {
+          "id": "nfeKey.getInfo#[\"13260758716523000119550010000001231000123457\"]",
+          "args": [
+            "13260758716523000119550010000001231000123457"
+          ],
+          "expect": {
+            "returns": {
+              "stateCode": "AM",
+              "year": 2026,
+              "month": 7,
+              "taxId": "58716523000119",
+              "model": "55",
+              "series": 1,
+              "number": 123,
+              "emissionType": 1,
+              "code": "00012345",
+              "checkDigit": 7
+            }
+          },
+          "note": "every state"
+        },
+        {
+          "id": "nfeKey.getInfo#[\"29260758716523000119550010000001231000123457\"]",
+          "args": [
+            "29260758716523000119550010000001231000123457"
+          ],
+          "expect": {
+            "returns": {
+              "stateCode": "BA",
+              "year": 2026,
+              "month": 7,
+              "taxId": "58716523000119",
+              "model": "55",
+              "series": 1,
+              "number": 123,
+              "emissionType": 1,
+              "code": "00012345",
+              "checkDigit": 7
+            }
+          },
+          "note": "every state"
+        },
+        {
+          "id": "nfeKey.getInfo#[\"23260758716523000119550010000001231000123453\"]",
+          "args": [
+            "23260758716523000119550010000001231000123453"
+          ],
+          "expect": {
+            "returns": {
+              "stateCode": "CE",
+              "year": 2026,
+              "month": 7,
+              "taxId": "58716523000119",
+              "model": "55",
+              "series": 1,
+              "number": 123,
+              "emissionType": 1,
+              "code": "00012345",
+              "checkDigit": 3
+            }
+          },
+          "note": "every state"
+        },
+        {
+          "id": "nfeKey.getInfo#[\"53260758716523000119550010000001231000123452\"]",
+          "args": [
+            "53260758716523000119550010000001231000123452"
+          ],
+          "expect": {
+            "returns": {
+              "stateCode": "DF",
+              "year": 2026,
+              "month": 7,
+              "taxId": "58716523000119",
+              "model": "55",
+              "series": 1,
+              "number": 123,
+              "emissionType": 1,
+              "code": "00012345",
+              "checkDigit": 2
+            }
+          },
+          "note": "every state"
+        },
+        {
+          "id": "nfeKey.getInfo#[\"32260758716523000119550010000001231000123452\"]",
+          "args": [
+            "32260758716523000119550010000001231000123452"
+          ],
+          "expect": {
+            "returns": {
+              "stateCode": "ES",
+              "year": 2026,
+              "month": 7,
+              "taxId": "58716523000119",
+              "model": "55",
+              "series": 1,
+              "number": 123,
+              "emissionType": 1,
+              "code": "00012345",
+              "checkDigit": 2
+            }
+          },
+          "note": "every state"
+        },
+        {
+          "id": "nfeKey.getInfo#[\"52260758716523000119550010000001231000123455\"]",
+          "args": [
+            "52260758716523000119550010000001231000123455"
+          ],
+          "expect": {
+            "returns": {
+              "stateCode": "GO",
+              "year": 2026,
+              "month": 7,
+              "taxId": "58716523000119",
+              "model": "55",
+              "series": 1,
+              "number": 123,
+              "emissionType": 1,
+              "code": "00012345",
+              "checkDigit": 5
+            }
+          },
+          "note": "every state"
+        },
+        {
+          "id": "nfeKey.getInfo#[\"21260758716523000119550010000001231000123459\"]",
+          "args": [
+            "21260758716523000119550010000001231000123459"
+          ],
+          "expect": {
+            "returns": {
+              "stateCode": "MA",
+              "year": 2026,
+              "month": 7,
+              "taxId": "58716523000119",
+              "model": "55",
+              "series": 1,
+              "number": 123,
+              "emissionType": 1,
+              "code": "00012345",
+              "checkDigit": 9
+            }
+          },
+          "note": "every state"
+        },
+        {
+          "id": "nfeKey.getInfo#[\"51260758716523000119550010000001231000123458\"]",
+          "args": [
+            "51260758716523000119550010000001231000123458"
+          ],
+          "expect": {
+            "returns": {
+              "stateCode": "MT",
+              "year": 2026,
+              "month": 7,
+              "taxId": "58716523000119",
+              "model": "55",
+              "series": 1,
+              "number": 123,
+              "emissionType": 1,
+              "code": "00012345",
+              "checkDigit": 8
+            }
+          },
+          "note": "every state"
+        },
+        {
+          "id": "nfeKey.getInfo#[\"50260758716523000119550010000001231000123450\"]",
+          "args": [
+            "50260758716523000119550010000001231000123450"
+          ],
+          "expect": {
+            "returns": {
+              "stateCode": "MS",
+              "year": 2026,
+              "month": 7,
+              "taxId": "58716523000119",
+              "model": "55",
+              "series": 1,
+              "number": 123,
+              "emissionType": 1,
+              "code": "00012345",
+              "checkDigit": 0
+            }
+          },
+          "note": "every state"
+        },
+        {
+          "id": "nfeKey.getInfo#[\"31260758716523000119550010000001231000123455\"]",
+          "args": [
+            "31260758716523000119550010000001231000123455"
+          ],
+          "expect": {
+            "returns": {
+              "stateCode": "MG",
+              "year": 2026,
+              "month": 7,
+              "taxId": "58716523000119",
+              "model": "55",
+              "series": 1,
+              "number": 123,
+              "emissionType": 1,
+              "code": "00012345",
+              "checkDigit": 5
+            }
+          },
+          "note": "every state"
+        },
+        {
+          "id": "nfeKey.getInfo#[\"15260758716523000119550010000001231000123451\"]",
+          "args": [
+            "15260758716523000119550010000001231000123451"
+          ],
+          "expect": {
+            "returns": {
+              "stateCode": "PA",
+              "year": 2026,
+              "month": 7,
+              "taxId": "58716523000119",
+              "model": "55",
+              "series": 1,
+              "number": 123,
+              "emissionType": 1,
+              "code": "00012345",
+              "checkDigit": 1
+            }
+          },
+          "note": "every state"
+        },
+        {
+          "id": "nfeKey.getInfo#[\"25260758716523000119550010000001231000123458\"]",
+          "args": [
+            "25260758716523000119550010000001231000123458"
+          ],
+          "expect": {
+            "returns": {
+              "stateCode": "PB",
+              "year": 2026,
+              "month": 7,
+              "taxId": "58716523000119",
+              "model": "55",
+              "series": 1,
+              "number": 123,
+              "emissionType": 1,
+              "code": "00012345",
+              "checkDigit": 8
+            }
+          },
+          "note": "every state"
+        },
+        {
+          "id": "nfeKey.getInfo#[\"41260758716523000119550010000001231000123451\"]",
+          "args": [
+            "41260758716523000119550010000001231000123451"
+          ],
+          "expect": {
+            "returns": {
+              "stateCode": "PR",
+              "year": 2026,
+              "month": 7,
+              "taxId": "58716523000119",
+              "model": "55",
+              "series": 1,
+              "number": 123,
+              "emissionType": 1,
+              "code": "00012345",
+              "checkDigit": 1
+            }
+          },
+          "note": "every state"
+        },
+        {
+          "id": "nfeKey.getInfo#[\"26260758716523000119550010000001231000123455\"]",
+          "args": [
+            "26260758716523000119550010000001231000123455"
+          ],
+          "expect": {
+            "returns": {
+              "stateCode": "PE",
+              "year": 2026,
+              "month": 7,
+              "taxId": "58716523000119",
+              "model": "55",
+              "series": 1,
+              "number": 123,
+              "emissionType": 1,
+              "code": "00012345",
+              "checkDigit": 5
+            }
+          },
+          "note": "every state"
+        },
+        {
+          "id": "nfeKey.getInfo#[\"22260758716523000119550010000001231000123456\"]",
+          "args": [
+            "22260758716523000119550010000001231000123456"
+          ],
+          "expect": {
+            "returns": {
+              "stateCode": "PI",
+              "year": 2026,
+              "month": 7,
+              "taxId": "58716523000119",
+              "model": "55",
+              "series": 1,
+              "number": 123,
+              "emissionType": 1,
+              "code": "00012345",
+              "checkDigit": 6
+            }
+          },
+          "note": "every state"
+        },
+        {
+          "id": "nfeKey.getInfo#[\"33260758716523000119550010000001231000123450\"]",
+          "args": [
+            "33260758716523000119550010000001231000123450"
+          ],
+          "expect": {
+            "returns": {
+              "stateCode": "RJ",
+              "year": 2026,
+              "month": 7,
+              "taxId": "58716523000119",
+              "model": "55",
+              "series": 1,
+              "number": 123,
+              "emissionType": 1,
+              "code": "00012345",
+              "checkDigit": 0
+            }
+          },
+          "note": "every state"
+        },
+        {
+          "id": "nfeKey.getInfo#[\"24260758716523000119550010000001231000123450\"]",
+          "args": [
+            "24260758716523000119550010000001231000123450"
+          ],
+          "expect": {
+            "returns": {
+              "stateCode": "RN",
+              "year": 2026,
+              "month": 7,
+              "taxId": "58716523000119",
+              "model": "55",
+              "series": 1,
+              "number": 123,
+              "emissionType": 1,
+              "code": "00012345",
+              "checkDigit": 0
+            }
+          },
+          "note": "every state"
+        },
+        {
+          "id": "nfeKey.getInfo#[\"11260758716523000119550010000001231000123452\"]",
+          "args": [
+            "11260758716523000119550010000001231000123452"
+          ],
+          "expect": {
+            "returns": {
+              "stateCode": "RO",
+              "year": 2026,
+              "month": 7,
+              "taxId": "58716523000119",
+              "model": "55",
+              "series": 1,
+              "number": 123,
+              "emissionType": 1,
+              "code": "00012345",
+              "checkDigit": 2
+            }
+          },
+          "note": "every state"
+        },
+        {
+          "id": "nfeKey.getInfo#[\"14260758716523000119550010000001231000123454\"]",
+          "args": [
+            "14260758716523000119550010000001231000123454"
+          ],
+          "expect": {
+            "returns": {
+              "stateCode": "RR",
+              "year": 2026,
+              "month": 7,
+              "taxId": "58716523000119",
+              "model": "55",
+              "series": 1,
+              "number": 123,
+              "emissionType": 1,
+              "code": "00012345",
+              "checkDigit": 4
+            }
+          },
+          "note": "every state"
+        },
+        {
+          "id": "nfeKey.getInfo#[\"42260758716523000119550010000001231000123459\"]",
+          "args": [
+            "42260758716523000119550010000001231000123459"
+          ],
+          "expect": {
+            "returns": {
+              "stateCode": "SC",
+              "year": 2026,
+              "month": 7,
+              "taxId": "58716523000119",
+              "model": "55",
+              "series": 1,
+              "number": 123,
+              "emissionType": 1,
+              "code": "00012345",
+              "checkDigit": 9
+            }
+          },
+          "note": "every state"
+        },
+        {
+          "id": "nfeKey.getInfo#[\"28260758716523000119550010000001231000123450\"]",
+          "args": [
+            "28260758716523000119550010000001231000123450"
+          ],
+          "expect": {
+            "returns": {
+              "stateCode": "SE",
+              "year": 2026,
+              "month": 7,
+              "taxId": "58716523000119",
+              "model": "55",
+              "series": 1,
+              "number": 123,
+              "emissionType": 1,
+              "code": "00012345",
+              "checkDigit": 0
+            }
+          },
+          "note": "every state"
+        },
+        {
+          "id": "nfeKey.getInfo#[\"17260758716523000119550010000001231000123456\"]",
+          "args": [
+            "17260758716523000119550010000001231000123456"
+          ],
+          "expect": {
+            "returns": {
+              "stateCode": "TO",
+              "year": 2026,
+              "month": 7,
+              "taxId": "58716523000119",
+              "model": "55",
+              "series": 1,
+              "number": 123,
+              "emissionType": 1,
+              "code": "00012345",
+              "checkDigit": 6
+            }
+          },
+          "note": "every state"
+        },
+        {
+          "id": "nfeKey.getInfo#[\"35260758716523000119570010000001231102030401\"]",
+          "args": [
+            "35260758716523000119570010000001231102030401"
+          ],
+          "expect": {
+            "returns": {
+              "stateCode": "SP",
+              "year": 2026,
+              "month": 7,
+              "taxId": "58716523000119",
+              "model": "57",
+              "series": 1,
+              "number": 123,
+              "emissionType": 1,
+              "code": "10203040",
+              "checkDigit": 1
+            }
+          },
+          "note": "model 57, emission type 1"
+        },
+        {
+          "id": "nfeKey.getInfo#[\"35260758716523000119570010000001233102030408\"]",
+          "args": [
+            "35260758716523000119570010000001233102030408"
+          ],
+          "expect": {
+            "returns": {
+              "stateCode": "SP",
+              "year": 2026,
+              "month": 7,
+              "taxId": "58716523000119",
+              "model": "57",
+              "series": 1,
+              "number": 123,
+              "emissionType": 3,
+              "code": "10203040",
+              "checkDigit": 8
+            }
+          },
+          "note": "model 57, emission type 3"
+        },
+        {
+          "id": "nfeKey.getInfo#[\"35260758716523000119570010000001234102030406\"]",
+          "args": [
+            "35260758716523000119570010000001234102030406"
+          ],
+          "expect": {
+            "returns": {
+              "stateCode": "SP",
+              "year": 2026,
+              "month": 7,
+              "taxId": "58716523000119",
+              "model": "57",
+              "series": 1,
+              "number": 123,
+              "emissionType": 4,
+              "code": "10203040",
+              "checkDigit": 6
+            }
+          },
+          "note": "model 57, emission type 4"
+        },
+        {
+          "id": "nfeKey.getInfo#[\"35260758716523000119570010000001235102030404\"]",
+          "args": [
+            "35260758716523000119570010000001235102030404"
+          ],
+          "expect": {
+            "returns": {
+              "stateCode": "SP",
+              "year": 2026,
+              "month": 7,
+              "taxId": "58716523000119",
+              "model": "57",
+              "series": 1,
+              "number": 123,
+              "emissionType": 5,
+              "code": "10203040",
+              "checkDigit": 4
+            }
+          },
+          "note": "model 57, emission type 5"
+        },
+        {
+          "id": "nfeKey.getInfo#[\"35260758716523000119570010000001237102030400\"]",
+          "args": [
+            "35260758716523000119570010000001237102030400"
+          ],
+          "expect": {
+            "returns": {
+              "stateCode": "SP",
+              "year": 2026,
+              "month": 7,
+              "taxId": "58716523000119",
+              "model": "57",
+              "series": 1,
+              "number": 123,
+              "emissionType": 7,
+              "code": "10203040",
+              "checkDigit": 0
+            }
+          },
+          "note": "model 57, emission type 7"
+        },
+        {
+          "id": "nfeKey.getInfo#[\"35260758716523000119570010000001238102030409\"]",
+          "args": [
+            "35260758716523000119570010000001238102030409"
+          ],
+          "expect": {
+            "returns": {
+              "stateCode": "SP",
+              "year": 2026,
+              "month": 7,
+              "taxId": "58716523000119",
+              "model": "57",
+              "series": 1,
+              "number": 123,
+              "emissionType": 8,
+              "code": "10203040",
+              "checkDigit": 9
+            }
+          },
+          "note": "model 57, emission type 8"
+        },
+        {
+          "id": "nfeKey.getInfo#[\"35260758716523000119580010000001231102030405\"]",
+          "args": [
+            "35260758716523000119580010000001231102030405"
+          ],
+          "expect": {
+            "returns": {
+              "stateCode": "SP",
+              "year": 2026,
+              "month": 7,
+              "taxId": "58716523000119",
+              "model": "58",
+              "series": 1,
+              "number": 123,
+              "emissionType": 1,
+              "code": "10203040",
+              "checkDigit": 5
+            }
+          },
+          "note": "model 58, emission type 1"
+        },
+        {
+          "id": "nfeKey.getInfo#[\"35260758716523000119580010000001232102030403\"]",
+          "args": [
+            "35260758716523000119580010000001232102030403"
+          ],
+          "expect": {
+            "returns": {
+              "stateCode": "SP",
+              "year": 2026,
+              "month": 7,
+              "taxId": "58716523000119",
+              "model": "58",
+              "series": 1,
+              "number": 123,
+              "emissionType": 2,
+              "code": "10203040",
+              "checkDigit": 3
+            }
+          },
+          "note": "model 58, emission type 2"
+        },
+        {
+          "id": "nfeKey.getInfo#[\"35260758716523000119580010000001233102030401\"]",
+          "args": [
+            "35260758716523000119580010000001233102030401"
+          ],
+          "expect": {
+            "returns": {
+              "stateCode": "SP",
+              "year": 2026,
+              "month": 7,
+              "taxId": "58716523000119",
+              "model": "58",
+              "series": 1,
+              "number": 123,
+              "emissionType": 3,
+              "code": "10203040",
+              "checkDigit": 1
+            }
+          },
+          "note": "model 58, emission type 3"
+        },
+        {
+          "id": "nfeKey.getInfo#[\"35260758716523000119630010000001231102030400\"]",
+          "args": [
+            "35260758716523000119630010000001231102030400"
+          ],
+          "expect": {
+            "returns": {
+              "stateCode": "SP",
+              "year": 2026,
+              "month": 7,
+              "taxId": "58716523000119",
+              "model": "63",
+              "series": 1,
+              "number": 123,
+              "emissionType": 1,
+              "code": "10203040",
+              "checkDigit": 0
+            }
+          },
+          "note": "model 63, emission type 1"
+        },
+        {
+          "id": "nfeKey.getInfo#[\"35260758716523000119640010000001231102030403\"]",
+          "args": [
+            "35260758716523000119640010000001231102030403"
+          ],
+          "expect": {
+            "returns": {
+              "stateCode": "SP",
+              "year": 2026,
+              "month": 7,
+              "taxId": "58716523000119",
+              "model": "64",
+              "series": 1,
+              "number": 123,
+              "emissionType": 1,
+              "code": "10203040",
+              "checkDigit": 3
+            }
+          },
+          "note": "model 64, emission type 1"
+        },
+        {
+          "id": "nfeKey.getInfo#[\"35260758716523000119650010000001231102030407\"]",
+          "args": [
+            "35260758716523000119650010000001231102030407"
+          ],
+          "expect": {
+            "returns": {
+              "stateCode": "SP",
+              "year": 2026,
+              "month": 7,
+              "taxId": "58716523000119",
+              "model": "65",
+              "series": 1,
+              "number": 123,
+              "emissionType": 1,
+              "code": "10203040",
+              "checkDigit": 7
+            }
+          },
+          "note": "model 65, emission type 1"
+        },
+        {
+          "id": "nfeKey.getInfo#[\"35260758716523000119660010000001231102030400\"]",
+          "args": [
+            "35260758716523000119660010000001231102030400"
+          ],
+          "expect": {
+            "returns": {
+              "stateCode": "SP",
+              "year": 2026,
+              "month": 7,
+              "taxId": "58716523000119",
+              "model": "66",
+              "series": 1,
+              "number": 123,
+              "emissionType": 1,
+              "code": "0203040",
+              "checkDigit": 0,
+              "authorizationSite": 1
+            }
+          },
+          "note": "model 66, emission type 1"
+        },
+        {
+          "id": "nfeKey.getInfo#[\"35260758716523000119670010000001231102030404\"]",
+          "args": [
+            "35260758716523000119670010000001231102030404"
+          ],
+          "expect": {
+            "returns": {
+              "stateCode": "SP",
+              "year": 2026,
+              "month": 7,
+              "taxId": "58716523000119",
+              "model": "67",
+              "series": 1,
+              "number": 123,
+              "emissionType": 1,
+              "code": "10203040",
+              "checkDigit": 4
+            }
+          },
+          "note": "model 67, emission type 1"
+        },
+        {
+          "id": "nfeKey.getInfo#[\"35260758716523000119550010000001232102030402\"]",
+          "args": [
+            "35260758716523000119550010000001232102030402"
+          ],
+          "expect": {
+            "returns": {
+              "stateCode": "SP",
+              "year": 2026,
+              "month": 7,
+              "taxId": "58716523000119",
+              "model": "55",
+              "series": 1,
+              "number": 123,
+              "emissionType": 2,
+              "code": "10203040",
+              "checkDigit": 2
+            }
+          },
+          "note": "model 55, emission type 2"
+        },
+        {
+          "id": "nfeKey.getInfo#[\"35260758716523000119550010000001233102030400\"]",
+          "args": [
+            "35260758716523000119550010000001233102030400"
+          ],
+          "expect": {
+            "returns": {
+              "stateCode": "SP",
+              "year": 2026,
+              "month": 7,
+              "taxId": "58716523000119",
+              "model": "55",
+              "series": 1,
+              "number": 123,
+              "emissionType": 3,
+              "code": "10203040",
+              "checkDigit": 0
+            }
+          },
+          "note": "model 55, emission type 3"
+        },
+        {
+          "id": "nfeKey.getInfo#[\"35260758716523000119550010000001234102030409\"]",
+          "args": [
+            "35260758716523000119550010000001234102030409"
+          ],
+          "expect": {
+            "returns": {
+              "stateCode": "SP",
+              "year": 2026,
+              "month": 7,
+              "taxId": "58716523000119",
+              "model": "55",
+              "series": 1,
+              "number": 123,
+              "emissionType": 4,
+              "code": "10203040",
+              "checkDigit": 9
+            }
+          },
+          "note": "model 55, emission type 4"
+        },
+        {
+          "id": "nfeKey.getInfo#[\"35260758716523000119550010000001235102030407\"]",
+          "args": [
+            "35260758716523000119550010000001235102030407"
+          ],
+          "expect": {
+            "returns": {
+              "stateCode": "SP",
+              "year": 2026,
+              "month": 7,
+              "taxId": "58716523000119",
+              "model": "55",
+              "series": 1,
+              "number": 123,
+              "emissionType": 5,
+              "code": "10203040",
+              "checkDigit": 7
+            }
+          },
+          "note": "model 55, emission type 5"
+        },
+        {
+          "id": "nfeKey.getInfo#[\"35260758716523000119550010000001236102030405\"]",
+          "args": [
+            "35260758716523000119550010000001236102030405"
+          ],
+          "expect": {
+            "returns": {
+              "stateCode": "SP",
+              "year": 2026,
+              "month": 7,
+              "taxId": "58716523000119",
+              "model": "55",
+              "series": 1,
+              "number": 123,
+              "emissionType": 6,
+              "code": "10203040",
+              "checkDigit": 5
+            }
+          },
+          "note": "model 55, emission type 6"
+        },
+        {
+          "id": "nfeKey.getInfo#[\"35260758716523000119550010000001237102030403\"]",
+          "args": [
+            "35260758716523000119550010000001237102030403"
+          ],
+          "expect": {
+            "returns": {
+              "stateCode": "SP",
+              "year": 2026,
+              "month": 7,
+              "taxId": "58716523000119",
+              "model": "55",
+              "series": 1,
+              "number": 123,
+              "emissionType": 7,
+              "code": "10203040",
+              "checkDigit": 3
+            }
+          },
+          "note": "model 55, emission type 7"
+        },
+        {
+          "id": "nfeKey.getInfo#[\"35260758716523000119550010000001239102030400\"]",
+          "args": [
+            "35260758716523000119550010000001239102030400"
+          ],
+          "expect": {
+            "returns": {
+              "stateCode": "SP",
+              "year": 2026,
+              "month": 7,
+              "taxId": "58716523000119",
+              "model": "55",
+              "series": 1,
+              "number": 123,
+              "emissionType": 9,
+              "code": "10203040",
+              "checkDigit": 0
+            }
+          },
+          "note": "model 55, emission type 9"
+        },
+        {
+          "id": "nfeKey.getInfo#[\"35260758716523000119620010000001231102030406\"]",
+          "args": [
+            "35260758716523000119620010000001231102030406"
+          ],
+          "expect": {
+            "returns": {
+              "stateCode": "SP",
+              "year": 2026,
+              "month": 7,
+              "taxId": "58716523000119",
+              "model": "62",
+              "series": 1,
+              "number": 123,
+              "emissionType": 1,
+              "code": "0203040",
+              "checkDigit": 6,
+              "authorizationSite": 1
+            }
+          },
+          "note": "an authorizationSite other than 0"
+        },
+        {
+          "id": "nfeKey.getInfo#[\"35260758716523000119620010000001231202030408\"]",
+          "args": [
+            "35260758716523000119620010000001231202030408"
+          ],
+          "expect": {
+            "returns": {
+              "stateCode": "SP",
+              "year": 2026,
+              "month": 7,
+              "taxId": "58716523000119",
+              "model": "62",
+              "series": 1,
+              "number": 123,
+              "emissionType": 1,
+              "code": "0203040",
+              "checkDigit": 8,
+              "authorizationSite": 2
+            }
+          },
+          "note": "an authorizationSite other than 0"
+        },
+        {
+          "id": "nfeKey.getInfo#[\"35260758716523000119660010000001231202030402\"]",
+          "args": [
+            "35260758716523000119660010000001231202030402"
+          ],
+          "expect": {
+            "returns": {
+              "stateCode": "SP",
+              "year": 2026,
+              "month": 7,
+              "taxId": "58716523000119",
+              "model": "66",
+              "series": 1,
+              "number": 123,
+              "emissionType": 1,
+              "code": "0203040",
+              "checkDigit": 2,
+              "authorizationSite": 2
+            }
+          },
+          "note": "an authorizationSite other than 0"
+        },
+        {
+          "id": "nfeKey.getInfo#[\"99260758716523000119550010000001231102030401\"]",
+          "args": [
+            "99260758716523000119550010000001231102030401"
+          ],
+          "expect": {
+            "returns": null
+          },
+          "note": "no state has the code 99, even with a right check digit"
+        },
+        {
+          "id": "nfeKey.getInfo#[\"35260058716523000119550010000001231102030409\"]",
+          "args": [
+            "35260058716523000119550010000001231102030409"
+          ],
+          "expect": {
+            "returns": null
+          },
+          "note": "month 00 does not exist, even with a right check digit"
+        },
+        {
+          "id": "nfeKey.getInfo#[\"35261358716523000119550010000001231102030402\"]",
+          "args": [
+            "35261358716523000119550010000001231102030402"
+          ],
+          "expect": {
+            "returns": null
+          },
+          "note": "month 13 does not exist, even with a right check digit"
         }
       ]
     },
@@ -1266,6 +2329,66 @@
             "returns": false
           },
           "note": "a number is not a valid access key: the type is a string"
+        },
+        {
+          "id": "nfeKey.isValid#[\"35170458716523000119550010000000121000123458x\"]",
+          "args": [
+            "35170458716523000119550010000000121000123458x"
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "a character after the key"
+        },
+        {
+          "id": "nfeKey.isValid#[\"3517_0458716523000119550010000000121000123458\"]",
+          "args": [
+            "3517_0458716523000119550010000000121000123458"
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "an unsupported separator"
+        },
+        {
+          "id": "nfeKey.isValid#[\"99260758716523000119550010000001231102030401\"]",
+          "args": [
+            "99260758716523000119550010000001231102030401"
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "no state has the code 99, even with a right check digit"
+        },
+        {
+          "id": "nfeKey.isValid#[\"35260058716523000119550010000001231102030409\"]",
+          "args": [
+            "35260058716523000119550010000001231102030409"
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "month 00 does not exist, even with a right check digit"
+        },
+        {
+          "id": "nfeKey.isValid#[\"35261358716523000119550010000001231102030402\"]",
+          "args": [
+            "35261358716523000119550010000001231102030402"
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "month 13 does not exist, even with a right check digit"
+        },
+        {
+          "id": "nfeKey.isValid#[\"352607587165230001195500100000012311A2030401\"]",
+          "args": [
+            "352607587165230001195500100000012311A2030401"
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "a letter outside the taxpayer number"
         }
       ]
     },

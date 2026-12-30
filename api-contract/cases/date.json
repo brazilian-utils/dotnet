@@ -353,6 +353,88 @@
           "expect": {
             "returns": null
           }
+        },
+        {
+          "id": "date.addBusinessDays#[{\"$date\":\"2026-02-16\"},1,{\"stateCode\":\"RJ\",\"includeOptional\":false}]",
+          "args": [
+            {
+              "$date": "2026-02-16"
+            },
+            1,
+            {
+              "stateCode": "RJ",
+              "includeOptional": false
+            }
+          ],
+          "expect": {
+            "returns": "2026-02-18"
+          },
+          "note": "Carnaval Tuesday is a state holiday in RJ"
+        },
+        {
+          "id": "date.addBusinessDays#[{\"$date\":\"2026-02-16\"},1,{\"stateCode\":\"SP\",\"includeOptional\":false}]",
+          "args": [
+            {
+              "$date": "2026-02-16"
+            },
+            1,
+            {
+              "stateCode": "SP",
+              "includeOptional": false
+            }
+          ],
+          "expect": {
+            "returns": "2026-02-17"
+          },
+          "note": "in SP Carnaval Tuesday is optional"
+        },
+        {
+          "id": "date.addBusinessDays#[{\"$date\":\"2026-07-07\"},1,{\"stateCode\":\"SE\"}]",
+          "args": [
+            {
+              "$date": "2026-07-07"
+            },
+            1,
+            {
+              "stateCode": "SE"
+            }
+          ],
+          "expect": {
+            "returns": "2026-07-09"
+          },
+          "note": "8 July is a holiday in SE"
+        },
+        {
+          "id": "date.addBusinessDays#[{\"$date\":\"2026-07-07\"},1,{\"stateCode\":\"BA\"}]",
+          "args": [
+            {
+              "$date": "2026-07-07"
+            },
+            1,
+            {
+              "stateCode": "BA"
+            }
+          ],
+          "expect": {
+            "returns": "2026-07-08"
+          },
+          "note": "8 July is not a holiday in BA"
+        },
+        {
+          "id": "date.addBusinessDays#[{\"$date\":\"2024-02-09\"},1,{\"includeOptional\":null}]",
+          "args": [
+            {
+              "$date": "2024-02-09"
+            },
+            1,
+            {
+              "includeOptional": null
+            }
+          ],
+          "expect": {
+            "returns": "2024-02-14"
+          },
+          "note": "a null includeOptional is the default, true"
         }
       ]
     },
@@ -773,6 +855,422 @@
             "returns": "vinte e cinco de dezembro de dois mil e vinte e quatro"
           },
           "note": "a date value, not a string"
+        },
+        {
+          "id": "date.convertToWords#[{\"$date\":\"2024-01-01\"},{\"style\":\"month\"}]",
+          "args": [
+            {
+              "$date": "2024-01-01"
+            },
+            {
+              "style": "month"
+            }
+          ],
+          "expect": {
+            "returns": "1º de janeiro de 2024"
+          },
+          "note": "a date with options"
+        },
+        {
+          "id": "date.convertToWords#[{\"$date\":\"2024-03-02\"},{\"weekday\":true}]",
+          "args": [
+            {
+              "$date": "2024-03-02"
+            },
+            {
+              "weekday": true
+            }
+          ],
+          "expect": {
+            "returns": "sábado, dois de março de dois mil e vinte e quatro"
+          },
+          "note": "a date with options"
+        },
+        {
+          "id": "date.convertToWords#[{\"$date\":\"2024-01-01\"},{\"style\":\"month\",\"weekday\":true}]",
+          "args": [
+            {
+              "$date": "2024-01-01"
+            },
+            {
+              "style": "month",
+              "weekday": true
+            }
+          ],
+          "expect": {
+            "returns": "segunda-feira, 1º de janeiro de 2024"
+          },
+          "note": "a date with options"
+        },
+        {
+          "id": "date.convertToWords#[{\"$date\":\"2000-02-29\"}]",
+          "args": [
+            {
+              "$date": "2000-02-29"
+            }
+          ],
+          "expect": {
+            "returns": "vinte e nove de fevereiro de dois mil"
+          },
+          "note": "a date on a leap day"
+        },
+        {
+          "id": "date.convertToWords#[{\"$date\":\"1999-05-10\"}]",
+          "args": [
+            {
+              "$date": "1999-05-10"
+            }
+          ],
+          "expect": {
+            "returns": "dez de maio de mil novecentos e noventa e nove"
+          },
+          "note": "a date"
+        },
+        {
+          "id": "date.convertToWords#[\"10/01/2024\",{\"weekday\":true}]",
+          "args": [
+            "10/01/2024",
+            {
+              "weekday": true
+            }
+          ],
+          "expect": {
+            "returns": "quarta-feira, dez de janeiro de dois mil e vinte e quatro"
+          },
+          "note": "every month name"
+        },
+        {
+          "id": "date.convertToWords#[\"10/02/2024\",{\"weekday\":true}]",
+          "args": [
+            "10/02/2024",
+            {
+              "weekday": true
+            }
+          ],
+          "expect": {
+            "returns": "sábado, dez de fevereiro de dois mil e vinte e quatro"
+          },
+          "note": "every month name"
+        },
+        {
+          "id": "date.convertToWords#[\"10/03/2024\",{\"weekday\":true}]",
+          "args": [
+            "10/03/2024",
+            {
+              "weekday": true
+            }
+          ],
+          "expect": {
+            "returns": "domingo, dez de março de dois mil e vinte e quatro"
+          },
+          "note": "every month name"
+        },
+        {
+          "id": "date.convertToWords#[\"10/04/2024\",{\"weekday\":true}]",
+          "args": [
+            "10/04/2024",
+            {
+              "weekday": true
+            }
+          ],
+          "expect": {
+            "returns": "quarta-feira, dez de abril de dois mil e vinte e quatro"
+          },
+          "note": "every month name"
+        },
+        {
+          "id": "date.convertToWords#[\"10/05/2024\",{\"weekday\":true}]",
+          "args": [
+            "10/05/2024",
+            {
+              "weekday": true
+            }
+          ],
+          "expect": {
+            "returns": "sexta-feira, dez de maio de dois mil e vinte e quatro"
+          },
+          "note": "every month name"
+        },
+        {
+          "id": "date.convertToWords#[\"10/06/2024\",{\"weekday\":true}]",
+          "args": [
+            "10/06/2024",
+            {
+              "weekday": true
+            }
+          ],
+          "expect": {
+            "returns": "segunda-feira, dez de junho de dois mil e vinte e quatro"
+          },
+          "note": "every month name"
+        },
+        {
+          "id": "date.convertToWords#[\"10/07/2024\",{\"weekday\":true}]",
+          "args": [
+            "10/07/2024",
+            {
+              "weekday": true
+            }
+          ],
+          "expect": {
+            "returns": "quarta-feira, dez de julho de dois mil e vinte e quatro"
+          },
+          "note": "every month name"
+        },
+        {
+          "id": "date.convertToWords#[\"10/08/2024\",{\"weekday\":true}]",
+          "args": [
+            "10/08/2024",
+            {
+              "weekday": true
+            }
+          ],
+          "expect": {
+            "returns": "sábado, dez de agosto de dois mil e vinte e quatro"
+          },
+          "note": "every month name"
+        },
+        {
+          "id": "date.convertToWords#[\"10/09/2024\",{\"weekday\":true}]",
+          "args": [
+            "10/09/2024",
+            {
+              "weekday": true
+            }
+          ],
+          "expect": {
+            "returns": "terça-feira, dez de setembro de dois mil e vinte e quatro"
+          },
+          "note": "every month name"
+        },
+        {
+          "id": "date.convertToWords#[\"10/10/2024\",{\"weekday\":true}]",
+          "args": [
+            "10/10/2024",
+            {
+              "weekday": true
+            }
+          ],
+          "expect": {
+            "returns": "quinta-feira, dez de outubro de dois mil e vinte e quatro"
+          },
+          "note": "every month name"
+        },
+        {
+          "id": "date.convertToWords#[\"10/11/2024\",{\"weekday\":true}]",
+          "args": [
+            "10/11/2024",
+            {
+              "weekday": true
+            }
+          ],
+          "expect": {
+            "returns": "domingo, dez de novembro de dois mil e vinte e quatro"
+          },
+          "note": "every month name"
+        },
+        {
+          "id": "date.convertToWords#[\"10/12/2024\",{\"weekday\":true}]",
+          "args": [
+            "10/12/2024",
+            {
+              "weekday": true
+            }
+          ],
+          "expect": {
+            "returns": "terça-feira, dez de dezembro de dois mil e vinte e quatro"
+          },
+          "note": "every month name"
+        },
+        {
+          "id": "date.convertToWords#[{\"$date\":\"2024-06-03\"},{\"weekday\":true}]",
+          "args": [
+            {
+              "$date": "2024-06-03"
+            },
+            {
+              "weekday": true
+            }
+          ],
+          "expect": {
+            "returns": "segunda-feira, três de junho de dois mil e vinte e quatro"
+          },
+          "note": "every weekday name"
+        },
+        {
+          "id": "date.convertToWords#[{\"$date\":\"2024-06-04\"},{\"weekday\":true}]",
+          "args": [
+            {
+              "$date": "2024-06-04"
+            },
+            {
+              "weekday": true
+            }
+          ],
+          "expect": {
+            "returns": "terça-feira, quatro de junho de dois mil e vinte e quatro"
+          },
+          "note": "every weekday name"
+        },
+        {
+          "id": "date.convertToWords#[{\"$date\":\"2024-06-05\"},{\"weekday\":true}]",
+          "args": [
+            {
+              "$date": "2024-06-05"
+            },
+            {
+              "weekday": true
+            }
+          ],
+          "expect": {
+            "returns": "quarta-feira, cinco de junho de dois mil e vinte e quatro"
+          },
+          "note": "every weekday name"
+        },
+        {
+          "id": "date.convertToWords#[{\"$date\":\"2024-06-06\"},{\"weekday\":true}]",
+          "args": [
+            {
+              "$date": "2024-06-06"
+            },
+            {
+              "weekday": true
+            }
+          ],
+          "expect": {
+            "returns": "quinta-feira, seis de junho de dois mil e vinte e quatro"
+          },
+          "note": "every weekday name"
+        },
+        {
+          "id": "date.convertToWords#[{\"$date\":\"2024-06-07\"},{\"weekday\":true}]",
+          "args": [
+            {
+              "$date": "2024-06-07"
+            },
+            {
+              "weekday": true
+            }
+          ],
+          "expect": {
+            "returns": "sexta-feira, sete de junho de dois mil e vinte e quatro"
+          },
+          "note": "every weekday name"
+        },
+        {
+          "id": "date.convertToWords#[{\"$date\":\"2024-06-08\"},{\"weekday\":true}]",
+          "args": [
+            {
+              "$date": "2024-06-08"
+            },
+            {
+              "weekday": true
+            }
+          ],
+          "expect": {
+            "returns": "sábado, oito de junho de dois mil e vinte e quatro"
+          },
+          "note": "every weekday name"
+        },
+        {
+          "id": "date.convertToWords#[{\"$date\":\"2024-06-09\"},{\"weekday\":true}]",
+          "args": [
+            {
+              "$date": "2024-06-09"
+            },
+            {
+              "weekday": true
+            }
+          ],
+          "expect": {
+            "returns": "domingo, nove de junho de dois mil e vinte e quatro"
+          },
+          "note": "every weekday name"
+        },
+        {
+          "id": "date.convertToWords#[null]",
+          "args": [
+            null
+          ],
+          "expect": {
+            "returns": ""
+          },
+          "note": "neither a date nor a string"
+        },
+        {
+          "id": "date.convertToWords#[20240101]",
+          "args": [
+            20240101
+          ],
+          "expect": {
+            "returns": ""
+          },
+          "note": "neither a date nor a string"
+        },
+        {
+          "id": "date.convertToWords#[\"02/03/2024\",{\"weekday\":\"true\"}]",
+          "args": [
+            "02/03/2024",
+            {
+              "weekday": "true"
+            }
+          ],
+          "expect": {
+            "returns": "dois de março de dois mil e vinte e quatro"
+          },
+          "note": "only true adds the weekday"
+        },
+        {
+          "id": "date.convertToWords#[\"02/03/2024\",{\"weekday\":\"yes\"}]",
+          "args": [
+            "02/03/2024",
+            {
+              "weekday": "yes"
+            }
+          ],
+          "expect": {
+            "returns": "dois de março de dois mil e vinte e quatro"
+          },
+          "note": "only true adds the weekday"
+        },
+        {
+          "id": "date.convertToWords#[\"02/03/2024\",{\"weekday\":1}]",
+          "args": [
+            "02/03/2024",
+            {
+              "weekday": 1
+            }
+          ],
+          "expect": {
+            "returns": "dois de março de dois mil e vinte e quatro"
+          },
+          "note": "only true adds the weekday"
+        },
+        {
+          "id": "date.convertToWords#[\"02/03/2024\",{\"weekday\":null}]",
+          "args": [
+            "02/03/2024",
+            {
+              "weekday": null
+            }
+          ],
+          "expect": {
+            "returns": "dois de março de dois mil e vinte e quatro"
+          },
+          "note": "only true adds the weekday"
+        },
+        {
+          "id": "date.convertToWords#[\"02/03/2024\",{\"weekday\":{}}]",
+          "args": [
+            "02/03/2024",
+            {
+              "weekday": {}
+            }
+          ],
+          "expect": {
+            "returns": "dois de março de dois mil e vinte e quatro"
+          },
+          "note": "only true adds the weekday"
         }
       ]
     },
@@ -1215,6 +1713,98 @@
           "expect": {
             "returns": -1
           }
+        },
+        {
+          "id": "date.differenceInBusinessDays#[{\"$date\":\"2026-02-20\"},{\"$date\":\"2026-02-13\"},{\"stateCode\":\"RJ\",\"includeOptional\":false}]",
+          "args": [
+            {
+              "$date": "2026-02-20"
+            },
+            {
+              "$date": "2026-02-13"
+            },
+            {
+              "stateCode": "RJ",
+              "includeOptional": false
+            }
+          ],
+          "expect": {
+            "returns": 4
+          },
+          "note": "Carnaval Tuesday is a state holiday in RJ"
+        },
+        {
+          "id": "date.differenceInBusinessDays#[{\"$date\":\"2026-02-20\"},{\"$date\":\"2026-02-13\"},{\"stateCode\":\"SP\",\"includeOptional\":false}]",
+          "args": [
+            {
+              "$date": "2026-02-20"
+            },
+            {
+              "$date": "2026-02-13"
+            },
+            {
+              "stateCode": "SP",
+              "includeOptional": false
+            }
+          ],
+          "expect": {
+            "returns": 5
+          },
+          "note": "in SP Carnaval Tuesday is optional"
+        },
+        {
+          "id": "date.differenceInBusinessDays#[{\"$date\":\"2026-07-10\"},{\"$date\":\"2026-07-06\"},{\"stateCode\":\"SE\"}]",
+          "args": [
+            {
+              "$date": "2026-07-10"
+            },
+            {
+              "$date": "2026-07-06"
+            },
+            {
+              "stateCode": "SE"
+            }
+          ],
+          "expect": {
+            "returns": 3
+          },
+          "note": "8 July is a holiday in SE"
+        },
+        {
+          "id": "date.differenceInBusinessDays#[{\"$date\":\"2026-07-10\"},{\"$date\":\"2026-07-06\"},{\"stateCode\":\"BA\"}]",
+          "args": [
+            {
+              "$date": "2026-07-10"
+            },
+            {
+              "$date": "2026-07-06"
+            },
+            {
+              "stateCode": "BA"
+            }
+          ],
+          "expect": {
+            "returns": 4
+          },
+          "note": "8 July is not a holiday in BA"
+        },
+        {
+          "id": "date.differenceInBusinessDays#[{\"$date\":\"2024-02-16\"},{\"$date\":\"2024-02-09\"},{\"includeOptional\":null}]",
+          "args": [
+            {
+              "$date": "2024-02-16"
+            },
+            {
+              "$date": "2024-02-09"
+            },
+            {
+              "includeOptional": null
+            }
+          ],
+          "expect": {
+            "returns": 3
+          },
+          "note": "a null includeOptional is the default, true"
         }
       ]
     },
@@ -1760,6 +2350,3190 @@
               }
             ]
           }
+        },
+        {
+          "id": "date.getHolidays#[{\"year\":2026,\"stateCode\":\"AC\"}]",
+          "args": [
+            {
+              "year": 2026,
+              "stateCode": "AC"
+            }
+          ],
+          "expect": {
+            "returns": [
+              {
+                "name": "Ano novo",
+                "date": "2026-01-01",
+                "type": "national"
+              },
+              {
+                "name": "Dia do Católico",
+                "date": "2026-01-20",
+                "type": "state"
+              },
+              {
+                "name": "Dia do Evangélico",
+                "date": "2026-01-23",
+                "type": "state"
+              },
+              {
+                "name": "Carnaval (segunda-feira)",
+                "date": "2026-02-16",
+                "type": "optional"
+              },
+              {
+                "name": "Carnaval (terça-feira)",
+                "date": "2026-02-17",
+                "type": "optional"
+              },
+              {
+                "name": "Dia Internacional da Mulher",
+                "date": "2026-03-08",
+                "type": "state"
+              },
+              {
+                "name": "Sexta-feira Santa",
+                "date": "2026-04-03",
+                "type": "national"
+              },
+              {
+                "name": "Páscoa",
+                "date": "2026-04-05",
+                "type": "religious"
+              },
+              {
+                "name": "Tiradentes",
+                "date": "2026-04-21",
+                "type": "national"
+              },
+              {
+                "name": "Dia do trabalhador",
+                "date": "2026-05-01",
+                "type": "national"
+              },
+              {
+                "name": "Corpus Christi",
+                "date": "2026-06-04",
+                "type": "optional"
+              },
+              {
+                "name": "Aniversário do Acre",
+                "date": "2026-06-15",
+                "type": "state"
+              },
+              {
+                "name": "Dia da Amazônia",
+                "date": "2026-09-05",
+                "type": "state"
+              },
+              {
+                "name": "Independência do Brasil",
+                "date": "2026-09-07",
+                "type": "national"
+              },
+              {
+                "name": "Eleições (primeiro turno)",
+                "date": "2026-10-04",
+                "type": "national"
+              },
+              {
+                "name": "Nossa Senhora Aparecida",
+                "date": "2026-10-12",
+                "type": "national"
+              },
+              {
+                "name": "Finados",
+                "date": "2026-11-02",
+                "type": "national"
+              },
+              {
+                "name": "Proclamação da República",
+                "date": "2026-11-15",
+                "type": "national"
+              },
+              {
+                "name": "Assinatura do Tratado de Petrópolis",
+                "date": "2026-11-17",
+                "type": "state"
+              },
+              {
+                "name": "Dia da Consciência Negra",
+                "date": "2026-11-20",
+                "type": "national"
+              },
+              {
+                "name": "Natal",
+                "date": "2026-12-25",
+                "type": "national"
+              }
+            ]
+          },
+          "note": "the holidays of AC in 2026"
+        },
+        {
+          "id": "date.getHolidays#[{\"year\":2026,\"stateCode\":\"AL\"}]",
+          "args": [
+            {
+              "year": 2026,
+              "stateCode": "AL"
+            }
+          ],
+          "expect": {
+            "returns": [
+              {
+                "name": "Ano novo",
+                "date": "2026-01-01",
+                "type": "national"
+              },
+              {
+                "name": "Carnaval (segunda-feira)",
+                "date": "2026-02-16",
+                "type": "optional"
+              },
+              {
+                "name": "Carnaval (terça-feira)",
+                "date": "2026-02-17",
+                "type": "optional"
+              },
+              {
+                "name": "Sexta-feira Santa",
+                "date": "2026-04-03",
+                "type": "national"
+              },
+              {
+                "name": "Páscoa",
+                "date": "2026-04-05",
+                "type": "religious"
+              },
+              {
+                "name": "Tiradentes",
+                "date": "2026-04-21",
+                "type": "national"
+              },
+              {
+                "name": "Dia do trabalhador",
+                "date": "2026-05-01",
+                "type": "national"
+              },
+              {
+                "name": "Corpus Christi",
+                "date": "2026-06-04",
+                "type": "optional"
+              },
+              {
+                "name": "São João",
+                "date": "2026-06-24",
+                "type": "state"
+              },
+              {
+                "name": "São Pedro",
+                "date": "2026-06-29",
+                "type": "state"
+              },
+              {
+                "name": "Independência do Brasil",
+                "date": "2026-09-07",
+                "type": "national"
+              },
+              {
+                "name": "Emancipação Política de Alagoas",
+                "date": "2026-09-16",
+                "type": "state"
+              },
+              {
+                "name": "Eleições (primeiro turno)",
+                "date": "2026-10-04",
+                "type": "national"
+              },
+              {
+                "name": "Nossa Senhora Aparecida",
+                "date": "2026-10-12",
+                "type": "national"
+              },
+              {
+                "name": "Finados",
+                "date": "2026-11-02",
+                "type": "national"
+              },
+              {
+                "name": "Proclamação da República",
+                "date": "2026-11-15",
+                "type": "national"
+              },
+              {
+                "name": "Dia da Consciência Negra",
+                "date": "2026-11-20",
+                "type": "national"
+              },
+              {
+                "name": "Dia Estadual do Evangélico",
+                "date": "2026-11-30",
+                "type": "state"
+              },
+              {
+                "name": "Natal",
+                "date": "2026-12-25",
+                "type": "national"
+              }
+            ]
+          },
+          "note": "the holidays of AL in 2026"
+        },
+        {
+          "id": "date.getHolidays#[{\"year\":2026,\"stateCode\":\"AP\"}]",
+          "args": [
+            {
+              "year": 2026,
+              "stateCode": "AP"
+            }
+          ],
+          "expect": {
+            "returns": [
+              {
+                "name": "Ano novo",
+                "date": "2026-01-01",
+                "type": "national"
+              },
+              {
+                "name": "Carnaval (segunda-feira)",
+                "date": "2026-02-16",
+                "type": "optional"
+              },
+              {
+                "name": "Carnaval (terça-feira)",
+                "date": "2026-02-17",
+                "type": "optional"
+              },
+              {
+                "name": "Dia de São José",
+                "date": "2026-03-19",
+                "type": "state"
+              },
+              {
+                "name": "Sexta-feira Santa",
+                "date": "2026-04-03",
+                "type": "national"
+              },
+              {
+                "name": "Páscoa",
+                "date": "2026-04-05",
+                "type": "religious"
+              },
+              {
+                "name": "Tiradentes",
+                "date": "2026-04-21",
+                "type": "national"
+              },
+              {
+                "name": "Dia do trabalhador",
+                "date": "2026-05-01",
+                "type": "national"
+              },
+              {
+                "name": "Dia de Cabralzinho",
+                "date": "2026-05-15",
+                "type": "state"
+              },
+              {
+                "name": "Corpus Christi",
+                "date": "2026-06-04",
+                "type": "optional"
+              },
+              {
+                "name": "Independência do Brasil",
+                "date": "2026-09-07",
+                "type": "national"
+              },
+              {
+                "name": "Criação do Território Federal do Amapá",
+                "date": "2026-09-13",
+                "type": "state"
+              },
+              {
+                "name": "Eleições (primeiro turno)",
+                "date": "2026-10-04",
+                "type": "national"
+              },
+              {
+                "name": "Nossa Senhora Aparecida",
+                "date": "2026-10-12",
+                "type": "national"
+              },
+              {
+                "name": "Finados",
+                "date": "2026-11-02",
+                "type": "national"
+              },
+              {
+                "name": "Proclamação da República",
+                "date": "2026-11-15",
+                "type": "national"
+              },
+              {
+                "name": "Dia da Consciência Negra",
+                "date": "2026-11-20",
+                "type": "national"
+              },
+              {
+                "name": "Natal",
+                "date": "2026-12-25",
+                "type": "national"
+              }
+            ]
+          },
+          "note": "the holidays of AP in 2026"
+        },
+        {
+          "id": "date.getHolidays#[{\"year\":2026,\"stateCode\":\"AM\"}]",
+          "args": [
+            {
+              "year": 2026,
+              "stateCode": "AM"
+            }
+          ],
+          "expect": {
+            "returns": [
+              {
+                "name": "Ano novo",
+                "date": "2026-01-01",
+                "type": "national"
+              },
+              {
+                "name": "Carnaval (segunda-feira)",
+                "date": "2026-02-16",
+                "type": "optional"
+              },
+              {
+                "name": "Carnaval (terça-feira)",
+                "date": "2026-02-17",
+                "type": "optional"
+              },
+              {
+                "name": "Sexta-feira Santa",
+                "date": "2026-04-03",
+                "type": "national"
+              },
+              {
+                "name": "Páscoa",
+                "date": "2026-04-05",
+                "type": "religious"
+              },
+              {
+                "name": "Tiradentes",
+                "date": "2026-04-21",
+                "type": "national"
+              },
+              {
+                "name": "Dia do trabalhador",
+                "date": "2026-05-01",
+                "type": "national"
+              },
+              {
+                "name": "Corpus Christi",
+                "date": "2026-06-04",
+                "type": "optional"
+              },
+              {
+                "name": "Elevação do Amazonas à categoria de Província",
+                "date": "2026-09-05",
+                "type": "state"
+              },
+              {
+                "name": "Independência do Brasil",
+                "date": "2026-09-07",
+                "type": "national"
+              },
+              {
+                "name": "Eleições (primeiro turno)",
+                "date": "2026-10-04",
+                "type": "national"
+              },
+              {
+                "name": "Nossa Senhora Aparecida",
+                "date": "2026-10-12",
+                "type": "national"
+              },
+              {
+                "name": "Finados",
+                "date": "2026-11-02",
+                "type": "national"
+              },
+              {
+                "name": "Proclamação da República",
+                "date": "2026-11-15",
+                "type": "national"
+              },
+              {
+                "name": "Dia da Consciência Negra",
+                "date": "2026-11-20",
+                "type": "national"
+              },
+              {
+                "name": "Nossa Senhora da Conceição",
+                "date": "2026-12-08",
+                "type": "optional"
+              },
+              {
+                "name": "Natal",
+                "date": "2026-12-25",
+                "type": "national"
+              }
+            ]
+          },
+          "note": "the holidays of AM in 2026"
+        },
+        {
+          "id": "date.getHolidays#[{\"year\":2026,\"stateCode\":\"BA\"}]",
+          "args": [
+            {
+              "year": 2026,
+              "stateCode": "BA"
+            }
+          ],
+          "expect": {
+            "returns": [
+              {
+                "name": "Ano novo",
+                "date": "2026-01-01",
+                "type": "national"
+              },
+              {
+                "name": "Carnaval (segunda-feira)",
+                "date": "2026-02-16",
+                "type": "optional"
+              },
+              {
+                "name": "Carnaval (terça-feira)",
+                "date": "2026-02-17",
+                "type": "optional"
+              },
+              {
+                "name": "Sexta-feira Santa",
+                "date": "2026-04-03",
+                "type": "national"
+              },
+              {
+                "name": "Páscoa",
+                "date": "2026-04-05",
+                "type": "religious"
+              },
+              {
+                "name": "Tiradentes",
+                "date": "2026-04-21",
+                "type": "national"
+              },
+              {
+                "name": "Dia do trabalhador",
+                "date": "2026-05-01",
+                "type": "national"
+              },
+              {
+                "name": "Corpus Christi",
+                "date": "2026-06-04",
+                "type": "optional"
+              },
+              {
+                "name": "Independência da Bahia",
+                "date": "2026-07-02",
+                "type": "state"
+              },
+              {
+                "name": "Independência do Brasil",
+                "date": "2026-09-07",
+                "type": "national"
+              },
+              {
+                "name": "Eleições (primeiro turno)",
+                "date": "2026-10-04",
+                "type": "national"
+              },
+              {
+                "name": "Nossa Senhora Aparecida",
+                "date": "2026-10-12",
+                "type": "national"
+              },
+              {
+                "name": "Finados",
+                "date": "2026-11-02",
+                "type": "national"
+              },
+              {
+                "name": "Proclamação da República",
+                "date": "2026-11-15",
+                "type": "national"
+              },
+              {
+                "name": "Dia da Consciência Negra",
+                "date": "2026-11-20",
+                "type": "national"
+              },
+              {
+                "name": "Natal",
+                "date": "2026-12-25",
+                "type": "national"
+              }
+            ]
+          },
+          "note": "the holidays of BA in 2026"
+        },
+        {
+          "id": "date.getHolidays#[{\"year\":2026,\"stateCode\":\"CE\"}]",
+          "args": [
+            {
+              "year": 2026,
+              "stateCode": "CE"
+            }
+          ],
+          "expect": {
+            "returns": [
+              {
+                "name": "Ano novo",
+                "date": "2026-01-01",
+                "type": "national"
+              },
+              {
+                "name": "Carnaval (segunda-feira)",
+                "date": "2026-02-16",
+                "type": "optional"
+              },
+              {
+                "name": "Carnaval (terça-feira)",
+                "date": "2026-02-17",
+                "type": "optional"
+              },
+              {
+                "name": "Abolição da Escravidão no Ceará",
+                "date": "2026-03-25",
+                "type": "state"
+              },
+              {
+                "name": "Sexta-feira Santa",
+                "date": "2026-04-03",
+                "type": "national"
+              },
+              {
+                "name": "Páscoa",
+                "date": "2026-04-05",
+                "type": "religious"
+              },
+              {
+                "name": "Tiradentes",
+                "date": "2026-04-21",
+                "type": "national"
+              },
+              {
+                "name": "Dia do trabalhador",
+                "date": "2026-05-01",
+                "type": "national"
+              },
+              {
+                "name": "Corpus Christi",
+                "date": "2026-06-04",
+                "type": "optional"
+              },
+              {
+                "name": "Independência do Brasil",
+                "date": "2026-09-07",
+                "type": "national"
+              },
+              {
+                "name": "Eleições (primeiro turno)",
+                "date": "2026-10-04",
+                "type": "national"
+              },
+              {
+                "name": "Nossa Senhora Aparecida",
+                "date": "2026-10-12",
+                "type": "national"
+              },
+              {
+                "name": "Finados",
+                "date": "2026-11-02",
+                "type": "national"
+              },
+              {
+                "name": "Proclamação da República",
+                "date": "2026-11-15",
+                "type": "national"
+              },
+              {
+                "name": "Dia da Consciência Negra",
+                "date": "2026-11-20",
+                "type": "national"
+              },
+              {
+                "name": "Natal",
+                "date": "2026-12-25",
+                "type": "national"
+              }
+            ]
+          },
+          "note": "the holidays of CE in 2026"
+        },
+        {
+          "id": "date.getHolidays#[{\"year\":2026,\"stateCode\":\"DF\"}]",
+          "args": [
+            {
+              "year": 2026,
+              "stateCode": "DF"
+            }
+          ],
+          "expect": {
+            "returns": [
+              {
+                "name": "Ano novo",
+                "date": "2026-01-01",
+                "type": "national"
+              },
+              {
+                "name": "Carnaval (segunda-feira)",
+                "date": "2026-02-16",
+                "type": "optional"
+              },
+              {
+                "name": "Carnaval (terça-feira)",
+                "date": "2026-02-17",
+                "type": "optional"
+              },
+              {
+                "name": "Sexta-feira Santa",
+                "date": "2026-04-03",
+                "type": "national"
+              },
+              {
+                "name": "Páscoa",
+                "date": "2026-04-05",
+                "type": "religious"
+              },
+              {
+                "name": "Tiradentes",
+                "date": "2026-04-21",
+                "type": "national"
+              },
+              {
+                "name": "Fundação de Brasília",
+                "date": "2026-04-21",
+                "type": "state"
+              },
+              {
+                "name": "Dia do trabalhador",
+                "date": "2026-05-01",
+                "type": "national"
+              },
+              {
+                "name": "Corpus Christi",
+                "date": "2026-06-04",
+                "type": "state"
+              },
+              {
+                "name": "Independência do Brasil",
+                "date": "2026-09-07",
+                "type": "national"
+              },
+              {
+                "name": "Eleições (primeiro turno)",
+                "date": "2026-10-04",
+                "type": "national"
+              },
+              {
+                "name": "Nossa Senhora Aparecida",
+                "date": "2026-10-12",
+                "type": "national"
+              },
+              {
+                "name": "Finados",
+                "date": "2026-11-02",
+                "type": "national"
+              },
+              {
+                "name": "Proclamação da República",
+                "date": "2026-11-15",
+                "type": "national"
+              },
+              {
+                "name": "Dia da Consciência Negra",
+                "date": "2026-11-20",
+                "type": "national"
+              },
+              {
+                "name": "Dia do Evangélico",
+                "date": "2026-11-30",
+                "type": "state"
+              },
+              {
+                "name": "Natal",
+                "date": "2026-12-25",
+                "type": "national"
+              }
+            ]
+          },
+          "note": "the holidays of DF in 2026"
+        },
+        {
+          "id": "date.getHolidays#[{\"year\":2026,\"stateCode\":\"ES\"}]",
+          "args": [
+            {
+              "year": 2026,
+              "stateCode": "ES"
+            }
+          ],
+          "expect": {
+            "returns": [
+              {
+                "name": "Ano novo",
+                "date": "2026-01-01",
+                "type": "national"
+              },
+              {
+                "name": "Carnaval (segunda-feira)",
+                "date": "2026-02-16",
+                "type": "optional"
+              },
+              {
+                "name": "Carnaval (terça-feira)",
+                "date": "2026-02-17",
+                "type": "optional"
+              },
+              {
+                "name": "Sexta-feira Santa",
+                "date": "2026-04-03",
+                "type": "national"
+              },
+              {
+                "name": "Páscoa",
+                "date": "2026-04-05",
+                "type": "religious"
+              },
+              {
+                "name": "Nossa Senhora da Penha",
+                "date": "2026-04-13",
+                "type": "state"
+              },
+              {
+                "name": "Tiradentes",
+                "date": "2026-04-21",
+                "type": "national"
+              },
+              {
+                "name": "Dia do trabalhador",
+                "date": "2026-05-01",
+                "type": "national"
+              },
+              {
+                "name": "Corpus Christi",
+                "date": "2026-06-04",
+                "type": "optional"
+              },
+              {
+                "name": "Independência do Brasil",
+                "date": "2026-09-07",
+                "type": "national"
+              },
+              {
+                "name": "Eleições (primeiro turno)",
+                "date": "2026-10-04",
+                "type": "national"
+              },
+              {
+                "name": "Nossa Senhora Aparecida",
+                "date": "2026-10-12",
+                "type": "national"
+              },
+              {
+                "name": "Finados",
+                "date": "2026-11-02",
+                "type": "national"
+              },
+              {
+                "name": "Proclamação da República",
+                "date": "2026-11-15",
+                "type": "national"
+              },
+              {
+                "name": "Dia da Consciência Negra",
+                "date": "2026-11-20",
+                "type": "national"
+              },
+              {
+                "name": "Natal",
+                "date": "2026-12-25",
+                "type": "national"
+              }
+            ]
+          },
+          "note": "the holidays of ES in 2026"
+        },
+        {
+          "id": "date.getHolidays#[{\"year\":2026,\"stateCode\":\"GO\"}]",
+          "args": [
+            {
+              "year": 2026,
+              "stateCode": "GO"
+            }
+          ],
+          "expect": {
+            "returns": [
+              {
+                "name": "Ano novo",
+                "date": "2026-01-01",
+                "type": "national"
+              },
+              {
+                "name": "Carnaval (segunda-feira)",
+                "date": "2026-02-16",
+                "type": "optional"
+              },
+              {
+                "name": "Carnaval (terça-feira)",
+                "date": "2026-02-17",
+                "type": "optional"
+              },
+              {
+                "name": "Sexta-feira Santa",
+                "date": "2026-04-03",
+                "type": "national"
+              },
+              {
+                "name": "Páscoa",
+                "date": "2026-04-05",
+                "type": "religious"
+              },
+              {
+                "name": "Tiradentes",
+                "date": "2026-04-21",
+                "type": "national"
+              },
+              {
+                "name": "Dia do trabalhador",
+                "date": "2026-05-01",
+                "type": "national"
+              },
+              {
+                "name": "Corpus Christi",
+                "date": "2026-06-04",
+                "type": "optional"
+              },
+              {
+                "name": "Fundação da Cidade de Goiás",
+                "date": "2026-07-26",
+                "type": "state"
+              },
+              {
+                "name": "Independência do Brasil",
+                "date": "2026-09-07",
+                "type": "national"
+              },
+              {
+                "name": "Eleições (primeiro turno)",
+                "date": "2026-10-04",
+                "type": "national"
+              },
+              {
+                "name": "Nossa Senhora Aparecida",
+                "date": "2026-10-12",
+                "type": "national"
+              },
+              {
+                "name": "Lançamento da Pedra Fundamental de Goiânia",
+                "date": "2026-10-24",
+                "type": "state"
+              },
+              {
+                "name": "Dia do Servidor Público",
+                "date": "2026-10-28",
+                "type": "state"
+              },
+              {
+                "name": "Finados",
+                "date": "2026-11-02",
+                "type": "national"
+              },
+              {
+                "name": "Proclamação da República",
+                "date": "2026-11-15",
+                "type": "national"
+              },
+              {
+                "name": "Dia da Consciência Negra",
+                "date": "2026-11-20",
+                "type": "national"
+              },
+              {
+                "name": "Natal",
+                "date": "2026-12-25",
+                "type": "national"
+              }
+            ]
+          },
+          "note": "the holidays of GO in 2026"
+        },
+        {
+          "id": "date.getHolidays#[{\"year\":2026,\"stateCode\":\"MA\"}]",
+          "args": [
+            {
+              "year": 2026,
+              "stateCode": "MA"
+            }
+          ],
+          "expect": {
+            "returns": [
+              {
+                "name": "Ano novo",
+                "date": "2026-01-01",
+                "type": "national"
+              },
+              {
+                "name": "Carnaval (segunda-feira)",
+                "date": "2026-02-16",
+                "type": "optional"
+              },
+              {
+                "name": "Carnaval (terça-feira)",
+                "date": "2026-02-17",
+                "type": "optional"
+              },
+              {
+                "name": "Sexta-feira Santa",
+                "date": "2026-04-03",
+                "type": "national"
+              },
+              {
+                "name": "Páscoa",
+                "date": "2026-04-05",
+                "type": "religious"
+              },
+              {
+                "name": "Tiradentes",
+                "date": "2026-04-21",
+                "type": "national"
+              },
+              {
+                "name": "Dia do trabalhador",
+                "date": "2026-05-01",
+                "type": "national"
+              },
+              {
+                "name": "Corpus Christi",
+                "date": "2026-06-04",
+                "type": "state"
+              },
+              {
+                "name": "Adesão do Maranhão à Independência",
+                "date": "2026-07-28",
+                "type": "state"
+              },
+              {
+                "name": "Independência do Brasil",
+                "date": "2026-09-07",
+                "type": "national"
+              },
+              {
+                "name": "Eleições (primeiro turno)",
+                "date": "2026-10-04",
+                "type": "national"
+              },
+              {
+                "name": "Nossa Senhora Aparecida",
+                "date": "2026-10-12",
+                "type": "national"
+              },
+              {
+                "name": "Finados",
+                "date": "2026-11-02",
+                "type": "national"
+              },
+              {
+                "name": "Proclamação da República",
+                "date": "2026-11-15",
+                "type": "national"
+              },
+              {
+                "name": "Dia da Consciência Negra",
+                "date": "2026-11-20",
+                "type": "national"
+              },
+              {
+                "name": "Natal",
+                "date": "2026-12-25",
+                "type": "national"
+              }
+            ]
+          },
+          "note": "the holidays of MA in 2026"
+        },
+        {
+          "id": "date.getHolidays#[{\"year\":2026,\"stateCode\":\"MT\"}]",
+          "args": [
+            {
+              "year": 2026,
+              "stateCode": "MT"
+            }
+          ],
+          "expect": {
+            "returns": [
+              {
+                "name": "Ano novo",
+                "date": "2026-01-01",
+                "type": "national"
+              },
+              {
+                "name": "Carnaval (segunda-feira)",
+                "date": "2026-02-16",
+                "type": "optional"
+              },
+              {
+                "name": "Carnaval (terça-feira)",
+                "date": "2026-02-17",
+                "type": "optional"
+              },
+              {
+                "name": "Sexta-feira Santa",
+                "date": "2026-04-03",
+                "type": "national"
+              },
+              {
+                "name": "Páscoa",
+                "date": "2026-04-05",
+                "type": "religious"
+              },
+              {
+                "name": "Tiradentes",
+                "date": "2026-04-21",
+                "type": "national"
+              },
+              {
+                "name": "Dia do trabalhador",
+                "date": "2026-05-01",
+                "type": "national"
+              },
+              {
+                "name": "Corpus Christi",
+                "date": "2026-06-04",
+                "type": "optional"
+              },
+              {
+                "name": "Independência do Brasil",
+                "date": "2026-09-07",
+                "type": "national"
+              },
+              {
+                "name": "Eleições (primeiro turno)",
+                "date": "2026-10-04",
+                "type": "national"
+              },
+              {
+                "name": "Nossa Senhora Aparecida",
+                "date": "2026-10-12",
+                "type": "national"
+              },
+              {
+                "name": "Finados",
+                "date": "2026-11-02",
+                "type": "national"
+              },
+              {
+                "name": "Proclamação da República",
+                "date": "2026-11-15",
+                "type": "national"
+              },
+              {
+                "name": "Dia da Consciência Negra",
+                "date": "2026-11-20",
+                "type": "national"
+              },
+              {
+                "name": "Natal",
+                "date": "2026-12-25",
+                "type": "national"
+              }
+            ]
+          },
+          "note": "the holidays of MT in 2026"
+        },
+        {
+          "id": "date.getHolidays#[{\"year\":2026,\"stateCode\":\"MS\"}]",
+          "args": [
+            {
+              "year": 2026,
+              "stateCode": "MS"
+            }
+          ],
+          "expect": {
+            "returns": [
+              {
+                "name": "Ano novo",
+                "date": "2026-01-01",
+                "type": "national"
+              },
+              {
+                "name": "Carnaval (segunda-feira)",
+                "date": "2026-02-16",
+                "type": "optional"
+              },
+              {
+                "name": "Carnaval (terça-feira)",
+                "date": "2026-02-17",
+                "type": "optional"
+              },
+              {
+                "name": "Sexta-feira Santa",
+                "date": "2026-04-03",
+                "type": "national"
+              },
+              {
+                "name": "Páscoa",
+                "date": "2026-04-05",
+                "type": "religious"
+              },
+              {
+                "name": "Tiradentes",
+                "date": "2026-04-21",
+                "type": "national"
+              },
+              {
+                "name": "Dia do trabalhador",
+                "date": "2026-05-01",
+                "type": "national"
+              },
+              {
+                "name": "Corpus Christi",
+                "date": "2026-06-04",
+                "type": "optional"
+              },
+              {
+                "name": "Independência do Brasil",
+                "date": "2026-09-07",
+                "type": "national"
+              },
+              {
+                "name": "Eleições (primeiro turno)",
+                "date": "2026-10-04",
+                "type": "national"
+              },
+              {
+                "name": "Criação do Estado de Mato Grosso do Sul",
+                "date": "2026-10-11",
+                "type": "state"
+              },
+              {
+                "name": "Nossa Senhora Aparecida",
+                "date": "2026-10-12",
+                "type": "national"
+              },
+              {
+                "name": "Finados",
+                "date": "2026-11-02",
+                "type": "national"
+              },
+              {
+                "name": "Proclamação da República",
+                "date": "2026-11-15",
+                "type": "national"
+              },
+              {
+                "name": "Dia da Consciência Negra",
+                "date": "2026-11-20",
+                "type": "national"
+              },
+              {
+                "name": "Natal",
+                "date": "2026-12-25",
+                "type": "national"
+              }
+            ]
+          },
+          "note": "the holidays of MS in 2026"
+        },
+        {
+          "id": "date.getHolidays#[{\"year\":2026,\"stateCode\":\"MG\"}]",
+          "args": [
+            {
+              "year": 2026,
+              "stateCode": "MG"
+            }
+          ],
+          "expect": {
+            "returns": [
+              {
+                "name": "Ano novo",
+                "date": "2026-01-01",
+                "type": "national"
+              },
+              {
+                "name": "Carnaval (segunda-feira)",
+                "date": "2026-02-16",
+                "type": "optional"
+              },
+              {
+                "name": "Carnaval (terça-feira)",
+                "date": "2026-02-17",
+                "type": "optional"
+              },
+              {
+                "name": "Sexta-feira Santa",
+                "date": "2026-04-03",
+                "type": "national"
+              },
+              {
+                "name": "Páscoa",
+                "date": "2026-04-05",
+                "type": "religious"
+              },
+              {
+                "name": "Tiradentes",
+                "date": "2026-04-21",
+                "type": "national"
+              },
+              {
+                "name": "Dia do trabalhador",
+                "date": "2026-05-01",
+                "type": "national"
+              },
+              {
+                "name": "Corpus Christi",
+                "date": "2026-06-04",
+                "type": "optional"
+              },
+              {
+                "name": "Independência do Brasil",
+                "date": "2026-09-07",
+                "type": "national"
+              },
+              {
+                "name": "Eleições (primeiro turno)",
+                "date": "2026-10-04",
+                "type": "national"
+              },
+              {
+                "name": "Nossa Senhora Aparecida",
+                "date": "2026-10-12",
+                "type": "national"
+              },
+              {
+                "name": "Finados",
+                "date": "2026-11-02",
+                "type": "national"
+              },
+              {
+                "name": "Proclamação da República",
+                "date": "2026-11-15",
+                "type": "national"
+              },
+              {
+                "name": "Dia da Consciência Negra",
+                "date": "2026-11-20",
+                "type": "national"
+              },
+              {
+                "name": "Natal",
+                "date": "2026-12-25",
+                "type": "national"
+              }
+            ]
+          },
+          "note": "the holidays of MG in 2026"
+        },
+        {
+          "id": "date.getHolidays#[{\"year\":2026,\"stateCode\":\"PA\"}]",
+          "args": [
+            {
+              "year": 2026,
+              "stateCode": "PA"
+            }
+          ],
+          "expect": {
+            "returns": [
+              {
+                "name": "Ano novo",
+                "date": "2026-01-01",
+                "type": "national"
+              },
+              {
+                "name": "Carnaval (segunda-feira)",
+                "date": "2026-02-16",
+                "type": "optional"
+              },
+              {
+                "name": "Carnaval (terça-feira)",
+                "date": "2026-02-17",
+                "type": "optional"
+              },
+              {
+                "name": "Sexta-feira Santa",
+                "date": "2026-04-03",
+                "type": "national"
+              },
+              {
+                "name": "Páscoa",
+                "date": "2026-04-05",
+                "type": "religious"
+              },
+              {
+                "name": "Tiradentes",
+                "date": "2026-04-21",
+                "type": "national"
+              },
+              {
+                "name": "Dia do trabalhador",
+                "date": "2026-05-01",
+                "type": "national"
+              },
+              {
+                "name": "Corpus Christi",
+                "date": "2026-06-04",
+                "type": "optional"
+              },
+              {
+                "name": "Adesão do Pará à Independência",
+                "date": "2026-08-15",
+                "type": "state"
+              },
+              {
+                "name": "Independência do Brasil",
+                "date": "2026-09-07",
+                "type": "national"
+              },
+              {
+                "name": "Eleições (primeiro turno)",
+                "date": "2026-10-04",
+                "type": "national"
+              },
+              {
+                "name": "Nossa Senhora Aparecida",
+                "date": "2026-10-12",
+                "type": "national"
+              },
+              {
+                "name": "Finados",
+                "date": "2026-11-02",
+                "type": "national"
+              },
+              {
+                "name": "Proclamação da República",
+                "date": "2026-11-15",
+                "type": "national"
+              },
+              {
+                "name": "Dia da Consciência Negra",
+                "date": "2026-11-20",
+                "type": "national"
+              },
+              {
+                "name": "Natal",
+                "date": "2026-12-25",
+                "type": "national"
+              }
+            ]
+          },
+          "note": "the holidays of PA in 2026"
+        },
+        {
+          "id": "date.getHolidays#[{\"year\":2026,\"stateCode\":\"PB\"}]",
+          "args": [
+            {
+              "year": 2026,
+              "stateCode": "PB"
+            }
+          ],
+          "expect": {
+            "returns": [
+              {
+                "name": "Ano novo",
+                "date": "2026-01-01",
+                "type": "national"
+              },
+              {
+                "name": "Carnaval (segunda-feira)",
+                "date": "2026-02-16",
+                "type": "optional"
+              },
+              {
+                "name": "Carnaval (terça-feira)",
+                "date": "2026-02-17",
+                "type": "optional"
+              },
+              {
+                "name": "Sexta-feira Santa",
+                "date": "2026-04-03",
+                "type": "national"
+              },
+              {
+                "name": "Páscoa",
+                "date": "2026-04-05",
+                "type": "religious"
+              },
+              {
+                "name": "Tiradentes",
+                "date": "2026-04-21",
+                "type": "national"
+              },
+              {
+                "name": "Dia do trabalhador",
+                "date": "2026-05-01",
+                "type": "national"
+              },
+              {
+                "name": "Corpus Christi",
+                "date": "2026-06-04",
+                "type": "optional"
+              },
+              {
+                "name": "Data Magna do Estado da Paraíba",
+                "date": "2026-08-05",
+                "type": "state"
+              },
+              {
+                "name": "Independência do Brasil",
+                "date": "2026-09-07",
+                "type": "national"
+              },
+              {
+                "name": "Eleições (primeiro turno)",
+                "date": "2026-10-04",
+                "type": "national"
+              },
+              {
+                "name": "Nossa Senhora Aparecida",
+                "date": "2026-10-12",
+                "type": "national"
+              },
+              {
+                "name": "Finados",
+                "date": "2026-11-02",
+                "type": "national"
+              },
+              {
+                "name": "Proclamação da República",
+                "date": "2026-11-15",
+                "type": "national"
+              },
+              {
+                "name": "Dia da Consciência Negra",
+                "date": "2026-11-20",
+                "type": "national"
+              },
+              {
+                "name": "Natal",
+                "date": "2026-12-25",
+                "type": "national"
+              }
+            ]
+          },
+          "note": "the holidays of PB in 2026"
+        },
+        {
+          "id": "date.getHolidays#[{\"year\":2026,\"stateCode\":\"PR\"}]",
+          "args": [
+            {
+              "year": 2026,
+              "stateCode": "PR"
+            }
+          ],
+          "expect": {
+            "returns": [
+              {
+                "name": "Ano novo",
+                "date": "2026-01-01",
+                "type": "national"
+              },
+              {
+                "name": "Carnaval (segunda-feira)",
+                "date": "2026-02-16",
+                "type": "optional"
+              },
+              {
+                "name": "Carnaval (terça-feira)",
+                "date": "2026-02-17",
+                "type": "optional"
+              },
+              {
+                "name": "Sexta-feira Santa",
+                "date": "2026-04-03",
+                "type": "national"
+              },
+              {
+                "name": "Páscoa",
+                "date": "2026-04-05",
+                "type": "religious"
+              },
+              {
+                "name": "Tiradentes",
+                "date": "2026-04-21",
+                "type": "national"
+              },
+              {
+                "name": "Dia do trabalhador",
+                "date": "2026-05-01",
+                "type": "national"
+              },
+              {
+                "name": "Corpus Christi",
+                "date": "2026-06-04",
+                "type": "optional"
+              },
+              {
+                "name": "Independência do Brasil",
+                "date": "2026-09-07",
+                "type": "national"
+              },
+              {
+                "name": "Eleições (primeiro turno)",
+                "date": "2026-10-04",
+                "type": "national"
+              },
+              {
+                "name": "Nossa Senhora Aparecida",
+                "date": "2026-10-12",
+                "type": "national"
+              },
+              {
+                "name": "Finados",
+                "date": "2026-11-02",
+                "type": "national"
+              },
+              {
+                "name": "Proclamação da República",
+                "date": "2026-11-15",
+                "type": "national"
+              },
+              {
+                "name": "Dia da Consciência Negra",
+                "date": "2026-11-20",
+                "type": "national"
+              },
+              {
+                "name": "Natal",
+                "date": "2026-12-25",
+                "type": "national"
+              }
+            ]
+          },
+          "note": "the holidays of PR in 2026"
+        },
+        {
+          "id": "date.getHolidays#[{\"year\":2026,\"stateCode\":\"PE\"}]",
+          "args": [
+            {
+              "year": 2026,
+              "stateCode": "PE"
+            }
+          ],
+          "expect": {
+            "returns": [
+              {
+                "name": "Ano novo",
+                "date": "2026-01-01",
+                "type": "national"
+              },
+              {
+                "name": "Carnaval (segunda-feira)",
+                "date": "2026-02-16",
+                "type": "optional"
+              },
+              {
+                "name": "Carnaval (terça-feira)",
+                "date": "2026-02-17",
+                "type": "optional"
+              },
+              {
+                "name": "Revolução Pernambucana",
+                "date": "2026-03-06",
+                "type": "state"
+              },
+              {
+                "name": "Sexta-feira Santa",
+                "date": "2026-04-03",
+                "type": "national"
+              },
+              {
+                "name": "Páscoa",
+                "date": "2026-04-05",
+                "type": "religious"
+              },
+              {
+                "name": "Tiradentes",
+                "date": "2026-04-21",
+                "type": "national"
+              },
+              {
+                "name": "Dia do trabalhador",
+                "date": "2026-05-01",
+                "type": "national"
+              },
+              {
+                "name": "Corpus Christi",
+                "date": "2026-06-04",
+                "type": "optional"
+              },
+              {
+                "name": "Independência do Brasil",
+                "date": "2026-09-07",
+                "type": "national"
+              },
+              {
+                "name": "Eleições (primeiro turno)",
+                "date": "2026-10-04",
+                "type": "national"
+              },
+              {
+                "name": "Nossa Senhora Aparecida",
+                "date": "2026-10-12",
+                "type": "national"
+              },
+              {
+                "name": "Finados",
+                "date": "2026-11-02",
+                "type": "national"
+              },
+              {
+                "name": "Proclamação da República",
+                "date": "2026-11-15",
+                "type": "national"
+              },
+              {
+                "name": "Dia da Consciência Negra",
+                "date": "2026-11-20",
+                "type": "national"
+              },
+              {
+                "name": "Natal",
+                "date": "2026-12-25",
+                "type": "national"
+              }
+            ]
+          },
+          "note": "the holidays of PE in 2026"
+        },
+        {
+          "id": "date.getHolidays#[{\"year\":2026,\"stateCode\":\"PI\"}]",
+          "args": [
+            {
+              "year": 2026,
+              "stateCode": "PI"
+            }
+          ],
+          "expect": {
+            "returns": [
+              {
+                "name": "Ano novo",
+                "date": "2026-01-01",
+                "type": "national"
+              },
+              {
+                "name": "Carnaval (segunda-feira)",
+                "date": "2026-02-16",
+                "type": "optional"
+              },
+              {
+                "name": "Carnaval (terça-feira)",
+                "date": "2026-02-17",
+                "type": "optional"
+              },
+              {
+                "name": "Sexta-feira Santa",
+                "date": "2026-04-03",
+                "type": "national"
+              },
+              {
+                "name": "Páscoa",
+                "date": "2026-04-05",
+                "type": "religious"
+              },
+              {
+                "name": "Tiradentes",
+                "date": "2026-04-21",
+                "type": "national"
+              },
+              {
+                "name": "Dia do trabalhador",
+                "date": "2026-05-01",
+                "type": "national"
+              },
+              {
+                "name": "Corpus Christi",
+                "date": "2026-06-04",
+                "type": "optional"
+              },
+              {
+                "name": "Independência do Brasil",
+                "date": "2026-09-07",
+                "type": "national"
+              },
+              {
+                "name": "Eleições (primeiro turno)",
+                "date": "2026-10-04",
+                "type": "national"
+              },
+              {
+                "name": "Nossa Senhora Aparecida",
+                "date": "2026-10-12",
+                "type": "national"
+              },
+              {
+                "name": "Dia do Piauí",
+                "date": "2026-10-19",
+                "type": "state"
+              },
+              {
+                "name": "Finados",
+                "date": "2026-11-02",
+                "type": "national"
+              },
+              {
+                "name": "Proclamação da República",
+                "date": "2026-11-15",
+                "type": "national"
+              },
+              {
+                "name": "Dia da Consciência Negra",
+                "date": "2026-11-20",
+                "type": "national"
+              },
+              {
+                "name": "Natal",
+                "date": "2026-12-25",
+                "type": "national"
+              }
+            ]
+          },
+          "note": "the holidays of PI in 2026"
+        },
+        {
+          "id": "date.getHolidays#[{\"year\":2026,\"stateCode\":\"RJ\"}]",
+          "args": [
+            {
+              "year": 2026,
+              "stateCode": "RJ"
+            }
+          ],
+          "expect": {
+            "returns": [
+              {
+                "name": "Ano novo",
+                "date": "2026-01-01",
+                "type": "national"
+              },
+              {
+                "name": "Carnaval (segunda-feira)",
+                "date": "2026-02-16",
+                "type": "optional"
+              },
+              {
+                "name": "Carnaval (terça-feira)",
+                "date": "2026-02-17",
+                "type": "state"
+              },
+              {
+                "name": "Sexta-feira Santa",
+                "date": "2026-04-03",
+                "type": "national"
+              },
+              {
+                "name": "Páscoa",
+                "date": "2026-04-05",
+                "type": "religious"
+              },
+              {
+                "name": "Tiradentes",
+                "date": "2026-04-21",
+                "type": "national"
+              },
+              {
+                "name": "São Jorge",
+                "date": "2026-04-23",
+                "type": "state"
+              },
+              {
+                "name": "Dia do trabalhador",
+                "date": "2026-05-01",
+                "type": "national"
+              },
+              {
+                "name": "Corpus Christi",
+                "date": "2026-06-04",
+                "type": "state"
+              },
+              {
+                "name": "Independência do Brasil",
+                "date": "2026-09-07",
+                "type": "national"
+              },
+              {
+                "name": "Eleições (primeiro turno)",
+                "date": "2026-10-04",
+                "type": "national"
+              },
+              {
+                "name": "Nossa Senhora Aparecida",
+                "date": "2026-10-12",
+                "type": "national"
+              },
+              {
+                "name": "Finados",
+                "date": "2026-11-02",
+                "type": "national"
+              },
+              {
+                "name": "Proclamação da República",
+                "date": "2026-11-15",
+                "type": "national"
+              },
+              {
+                "name": "Dia da Consciência Negra",
+                "date": "2026-11-20",
+                "type": "national"
+              },
+              {
+                "name": "Natal",
+                "date": "2026-12-25",
+                "type": "national"
+              }
+            ]
+          },
+          "note": "the holidays of RJ in 2026"
+        },
+        {
+          "id": "date.getHolidays#[{\"year\":2026,\"stateCode\":\"RN\"}]",
+          "args": [
+            {
+              "year": 2026,
+              "stateCode": "RN"
+            }
+          ],
+          "expect": {
+            "returns": [
+              {
+                "name": "Ano novo",
+                "date": "2026-01-01",
+                "type": "national"
+              },
+              {
+                "name": "Carnaval (segunda-feira)",
+                "date": "2026-02-16",
+                "type": "optional"
+              },
+              {
+                "name": "Carnaval (terça-feira)",
+                "date": "2026-02-17",
+                "type": "optional"
+              },
+              {
+                "name": "Sexta-feira Santa",
+                "date": "2026-04-03",
+                "type": "national"
+              },
+              {
+                "name": "Páscoa",
+                "date": "2026-04-05",
+                "type": "religious"
+              },
+              {
+                "name": "Tiradentes",
+                "date": "2026-04-21",
+                "type": "national"
+              },
+              {
+                "name": "Dia do trabalhador",
+                "date": "2026-05-01",
+                "type": "national"
+              },
+              {
+                "name": "Corpus Christi",
+                "date": "2026-06-04",
+                "type": "optional"
+              },
+              {
+                "name": "Independência do Brasil",
+                "date": "2026-09-07",
+                "type": "national"
+              },
+              {
+                "name": "Mártires de Cunhaú e Uruaçu",
+                "date": "2026-10-03",
+                "type": "state"
+              },
+              {
+                "name": "Eleições (primeiro turno)",
+                "date": "2026-10-04",
+                "type": "national"
+              },
+              {
+                "name": "Nossa Senhora Aparecida",
+                "date": "2026-10-12",
+                "type": "national"
+              },
+              {
+                "name": "Finados",
+                "date": "2026-11-02",
+                "type": "national"
+              },
+              {
+                "name": "Proclamação da República",
+                "date": "2026-11-15",
+                "type": "national"
+              },
+              {
+                "name": "Dia da Consciência Negra",
+                "date": "2026-11-20",
+                "type": "national"
+              },
+              {
+                "name": "Natal",
+                "date": "2026-12-25",
+                "type": "national"
+              }
+            ]
+          },
+          "note": "the holidays of RN in 2026"
+        },
+        {
+          "id": "date.getHolidays#[{\"year\":2026,\"stateCode\":\"RS\"}]",
+          "args": [
+            {
+              "year": 2026,
+              "stateCode": "RS"
+            }
+          ],
+          "expect": {
+            "returns": [
+              {
+                "name": "Ano novo",
+                "date": "2026-01-01",
+                "type": "national"
+              },
+              {
+                "name": "Carnaval (segunda-feira)",
+                "date": "2026-02-16",
+                "type": "optional"
+              },
+              {
+                "name": "Carnaval (terça-feira)",
+                "date": "2026-02-17",
+                "type": "optional"
+              },
+              {
+                "name": "Sexta-feira Santa",
+                "date": "2026-04-03",
+                "type": "national"
+              },
+              {
+                "name": "Páscoa",
+                "date": "2026-04-05",
+                "type": "religious"
+              },
+              {
+                "name": "Tiradentes",
+                "date": "2026-04-21",
+                "type": "national"
+              },
+              {
+                "name": "Dia do trabalhador",
+                "date": "2026-05-01",
+                "type": "national"
+              },
+              {
+                "name": "Corpus Christi",
+                "date": "2026-06-04",
+                "type": "optional"
+              },
+              {
+                "name": "Independência do Brasil",
+                "date": "2026-09-07",
+                "type": "national"
+              },
+              {
+                "name": "Revolução Farroupilha",
+                "date": "2026-09-20",
+                "type": "state"
+              },
+              {
+                "name": "Eleições (primeiro turno)",
+                "date": "2026-10-04",
+                "type": "national"
+              },
+              {
+                "name": "Nossa Senhora Aparecida",
+                "date": "2026-10-12",
+                "type": "national"
+              },
+              {
+                "name": "Finados",
+                "date": "2026-11-02",
+                "type": "national"
+              },
+              {
+                "name": "Proclamação da República",
+                "date": "2026-11-15",
+                "type": "national"
+              },
+              {
+                "name": "Dia da Consciência Negra",
+                "date": "2026-11-20",
+                "type": "national"
+              },
+              {
+                "name": "Natal",
+                "date": "2026-12-25",
+                "type": "national"
+              }
+            ]
+          },
+          "note": "the holidays of RS in 2026"
+        },
+        {
+          "id": "date.getHolidays#[{\"year\":2026,\"stateCode\":\"RO\"}]",
+          "args": [
+            {
+              "year": 2026,
+              "stateCode": "RO"
+            }
+          ],
+          "expect": {
+            "returns": [
+              {
+                "name": "Ano novo",
+                "date": "2026-01-01",
+                "type": "national"
+              },
+              {
+                "name": "Criação do Estado de Rondônia",
+                "date": "2026-01-04",
+                "type": "state"
+              },
+              {
+                "name": "Carnaval (segunda-feira)",
+                "date": "2026-02-16",
+                "type": "optional"
+              },
+              {
+                "name": "Carnaval (terça-feira)",
+                "date": "2026-02-17",
+                "type": "optional"
+              },
+              {
+                "name": "Sexta-feira Santa",
+                "date": "2026-04-03",
+                "type": "national"
+              },
+              {
+                "name": "Páscoa",
+                "date": "2026-04-05",
+                "type": "religious"
+              },
+              {
+                "name": "Tiradentes",
+                "date": "2026-04-21",
+                "type": "national"
+              },
+              {
+                "name": "Dia do trabalhador",
+                "date": "2026-05-01",
+                "type": "national"
+              },
+              {
+                "name": "Corpus Christi",
+                "date": "2026-06-04",
+                "type": "optional"
+              },
+              {
+                "name": "Independência do Brasil",
+                "date": "2026-09-07",
+                "type": "national"
+              },
+              {
+                "name": "Eleições (primeiro turno)",
+                "date": "2026-10-04",
+                "type": "national"
+              },
+              {
+                "name": "Nossa Senhora Aparecida",
+                "date": "2026-10-12",
+                "type": "national"
+              },
+              {
+                "name": "Finados",
+                "date": "2026-11-02",
+                "type": "national"
+              },
+              {
+                "name": "Proclamação da República",
+                "date": "2026-11-15",
+                "type": "national"
+              },
+              {
+                "name": "Dia da Consciência Negra",
+                "date": "2026-11-20",
+                "type": "national"
+              },
+              {
+                "name": "Natal",
+                "date": "2026-12-25",
+                "type": "national"
+              }
+            ]
+          },
+          "note": "the holidays of RO in 2026"
+        },
+        {
+          "id": "date.getHolidays#[{\"year\":2026,\"stateCode\":\"RR\"}]",
+          "args": [
+            {
+              "year": 2026,
+              "stateCode": "RR"
+            }
+          ],
+          "expect": {
+            "returns": [
+              {
+                "name": "Ano novo",
+                "date": "2026-01-01",
+                "type": "national"
+              },
+              {
+                "name": "Carnaval (segunda-feira)",
+                "date": "2026-02-16",
+                "type": "optional"
+              },
+              {
+                "name": "Carnaval (terça-feira)",
+                "date": "2026-02-17",
+                "type": "optional"
+              },
+              {
+                "name": "Sexta-feira Santa",
+                "date": "2026-04-03",
+                "type": "national"
+              },
+              {
+                "name": "Páscoa",
+                "date": "2026-04-05",
+                "type": "religious"
+              },
+              {
+                "name": "Tiradentes",
+                "date": "2026-04-21",
+                "type": "national"
+              },
+              {
+                "name": "Dia do trabalhador",
+                "date": "2026-05-01",
+                "type": "national"
+              },
+              {
+                "name": "Corpus Christi",
+                "date": "2026-06-04",
+                "type": "optional"
+              },
+              {
+                "name": "Independência do Brasil",
+                "date": "2026-09-07",
+                "type": "national"
+              },
+              {
+                "name": "Eleições (primeiro turno)",
+                "date": "2026-10-04",
+                "type": "national"
+              },
+              {
+                "name": "Criação do Estado de Roraima",
+                "date": "2026-10-05",
+                "type": "state"
+              },
+              {
+                "name": "Nossa Senhora Aparecida",
+                "date": "2026-10-12",
+                "type": "national"
+              },
+              {
+                "name": "Finados",
+                "date": "2026-11-02",
+                "type": "national"
+              },
+              {
+                "name": "Proclamação da República",
+                "date": "2026-11-15",
+                "type": "national"
+              },
+              {
+                "name": "Dia da Consciência Negra",
+                "date": "2026-11-20",
+                "type": "national"
+              },
+              {
+                "name": "Natal",
+                "date": "2026-12-25",
+                "type": "national"
+              }
+            ]
+          },
+          "note": "the holidays of RR in 2026"
+        },
+        {
+          "id": "date.getHolidays#[{\"year\":2026,\"stateCode\":\"SC\"}]",
+          "args": [
+            {
+              "year": 2026,
+              "stateCode": "SC"
+            }
+          ],
+          "expect": {
+            "returns": [
+              {
+                "name": "Ano novo",
+                "date": "2026-01-01",
+                "type": "national"
+              },
+              {
+                "name": "Carnaval (segunda-feira)",
+                "date": "2026-02-16",
+                "type": "optional"
+              },
+              {
+                "name": "Carnaval (terça-feira)",
+                "date": "2026-02-17",
+                "type": "optional"
+              },
+              {
+                "name": "Sexta-feira Santa",
+                "date": "2026-04-03",
+                "type": "national"
+              },
+              {
+                "name": "Páscoa",
+                "date": "2026-04-05",
+                "type": "religious"
+              },
+              {
+                "name": "Tiradentes",
+                "date": "2026-04-21",
+                "type": "national"
+              },
+              {
+                "name": "Dia do trabalhador",
+                "date": "2026-05-01",
+                "type": "national"
+              },
+              {
+                "name": "Corpus Christi",
+                "date": "2026-06-04",
+                "type": "optional"
+              },
+              {
+                "name": "Dia do Estado de Santa Catarina",
+                "date": "2026-08-16",
+                "type": "state"
+              },
+              {
+                "name": "Independência do Brasil",
+                "date": "2026-09-07",
+                "type": "national"
+              },
+              {
+                "name": "Eleições (primeiro turno)",
+                "date": "2026-10-04",
+                "type": "national"
+              },
+              {
+                "name": "Nossa Senhora Aparecida",
+                "date": "2026-10-12",
+                "type": "national"
+              },
+              {
+                "name": "Finados",
+                "date": "2026-11-02",
+                "type": "national"
+              },
+              {
+                "name": "Proclamação da República",
+                "date": "2026-11-15",
+                "type": "national"
+              },
+              {
+                "name": "Dia da Consciência Negra",
+                "date": "2026-11-20",
+                "type": "national"
+              },
+              {
+                "name": "Dia de Santa Catarina de Alexandria",
+                "date": "2026-11-29",
+                "type": "state"
+              },
+              {
+                "name": "Natal",
+                "date": "2026-12-25",
+                "type": "national"
+              }
+            ]
+          },
+          "note": "the holidays of SC in 2026"
+        },
+        {
+          "id": "date.getHolidays#[{\"year\":2026,\"stateCode\":\"SP\"}]",
+          "args": [
+            {
+              "year": 2026,
+              "stateCode": "SP"
+            }
+          ],
+          "expect": {
+            "returns": [
+              {
+                "name": "Ano novo",
+                "date": "2026-01-01",
+                "type": "national"
+              },
+              {
+                "name": "Carnaval (segunda-feira)",
+                "date": "2026-02-16",
+                "type": "optional"
+              },
+              {
+                "name": "Carnaval (terça-feira)",
+                "date": "2026-02-17",
+                "type": "optional"
+              },
+              {
+                "name": "Sexta-feira Santa",
+                "date": "2026-04-03",
+                "type": "national"
+              },
+              {
+                "name": "Páscoa",
+                "date": "2026-04-05",
+                "type": "religious"
+              },
+              {
+                "name": "Tiradentes",
+                "date": "2026-04-21",
+                "type": "national"
+              },
+              {
+                "name": "Dia do trabalhador",
+                "date": "2026-05-01",
+                "type": "national"
+              },
+              {
+                "name": "Corpus Christi",
+                "date": "2026-06-04",
+                "type": "optional"
+              },
+              {
+                "name": "Revolução Constitucionalista",
+                "date": "2026-07-09",
+                "type": "state"
+              },
+              {
+                "name": "Independência do Brasil",
+                "date": "2026-09-07",
+                "type": "national"
+              },
+              {
+                "name": "Eleições (primeiro turno)",
+                "date": "2026-10-04",
+                "type": "national"
+              },
+              {
+                "name": "Nossa Senhora Aparecida",
+                "date": "2026-10-12",
+                "type": "national"
+              },
+              {
+                "name": "Finados",
+                "date": "2026-11-02",
+                "type": "national"
+              },
+              {
+                "name": "Proclamação da República",
+                "date": "2026-11-15",
+                "type": "national"
+              },
+              {
+                "name": "Dia da Consciência Negra",
+                "date": "2026-11-20",
+                "type": "national"
+              },
+              {
+                "name": "Natal",
+                "date": "2026-12-25",
+                "type": "national"
+              }
+            ]
+          },
+          "note": "the holidays of SP in 2026"
+        },
+        {
+          "id": "date.getHolidays#[{\"year\":2026,\"stateCode\":\"SE\"}]",
+          "args": [
+            {
+              "year": 2026,
+              "stateCode": "SE"
+            }
+          ],
+          "expect": {
+            "returns": [
+              {
+                "name": "Ano novo",
+                "date": "2026-01-01",
+                "type": "national"
+              },
+              {
+                "name": "Carnaval (segunda-feira)",
+                "date": "2026-02-16",
+                "type": "optional"
+              },
+              {
+                "name": "Carnaval (terça-feira)",
+                "date": "2026-02-17",
+                "type": "optional"
+              },
+              {
+                "name": "Sexta-feira Santa",
+                "date": "2026-04-03",
+                "type": "national"
+              },
+              {
+                "name": "Páscoa",
+                "date": "2026-04-05",
+                "type": "religious"
+              },
+              {
+                "name": "Tiradentes",
+                "date": "2026-04-21",
+                "type": "national"
+              },
+              {
+                "name": "Dia do trabalhador",
+                "date": "2026-05-01",
+                "type": "national"
+              },
+              {
+                "name": "Corpus Christi",
+                "date": "2026-06-04",
+                "type": "optional"
+              },
+              {
+                "name": "Independência de Sergipe",
+                "date": "2026-07-08",
+                "type": "state"
+              },
+              {
+                "name": "Independência do Brasil",
+                "date": "2026-09-07",
+                "type": "national"
+              },
+              {
+                "name": "Eleições (primeiro turno)",
+                "date": "2026-10-04",
+                "type": "national"
+              },
+              {
+                "name": "Nossa Senhora Aparecida",
+                "date": "2026-10-12",
+                "type": "national"
+              },
+              {
+                "name": "Finados",
+                "date": "2026-11-02",
+                "type": "national"
+              },
+              {
+                "name": "Proclamação da República",
+                "date": "2026-11-15",
+                "type": "national"
+              },
+              {
+                "name": "Dia da Consciência Negra",
+                "date": "2026-11-20",
+                "type": "national"
+              },
+              {
+                "name": "Natal",
+                "date": "2026-12-25",
+                "type": "national"
+              }
+            ]
+          },
+          "note": "the holidays of SE in 2026"
+        },
+        {
+          "id": "date.getHolidays#[{\"year\":2026,\"stateCode\":\"TO\"}]",
+          "args": [
+            {
+              "year": 2026,
+              "stateCode": "TO"
+            }
+          ],
+          "expect": {
+            "returns": [
+              {
+                "name": "Ano novo",
+                "date": "2026-01-01",
+                "type": "national"
+              },
+              {
+                "name": "Carnaval (segunda-feira)",
+                "date": "2026-02-16",
+                "type": "optional"
+              },
+              {
+                "name": "Carnaval (terça-feira)",
+                "date": "2026-02-17",
+                "type": "optional"
+              },
+              {
+                "name": "Sexta-feira Santa",
+                "date": "2026-04-03",
+                "type": "national"
+              },
+              {
+                "name": "Páscoa",
+                "date": "2026-04-05",
+                "type": "religious"
+              },
+              {
+                "name": "Tiradentes",
+                "date": "2026-04-21",
+                "type": "national"
+              },
+              {
+                "name": "Dia do trabalhador",
+                "date": "2026-05-01",
+                "type": "national"
+              },
+              {
+                "name": "Corpus Christi",
+                "date": "2026-06-04",
+                "type": "optional"
+              },
+              {
+                "name": "Independência do Brasil",
+                "date": "2026-09-07",
+                "type": "national"
+              },
+              {
+                "name": "Padroeira do Estado (Nossa Senhora da Natividade)",
+                "date": "2026-09-08",
+                "type": "state"
+              },
+              {
+                "name": "Eleições (primeiro turno)",
+                "date": "2026-10-04",
+                "type": "national"
+              },
+              {
+                "name": "Criação do Estado do Tocantins",
+                "date": "2026-10-05",
+                "type": "state"
+              },
+              {
+                "name": "Nossa Senhora Aparecida",
+                "date": "2026-10-12",
+                "type": "national"
+              },
+              {
+                "name": "Finados",
+                "date": "2026-11-02",
+                "type": "national"
+              },
+              {
+                "name": "Proclamação da República",
+                "date": "2026-11-15",
+                "type": "national"
+              },
+              {
+                "name": "Dia da Consciência Negra",
+                "date": "2026-11-20",
+                "type": "national"
+              },
+              {
+                "name": "Natal",
+                "date": "2026-12-25",
+                "type": "national"
+              }
+            ]
+          },
+          "note": "the holidays of TO in 2026"
+        },
+        {
+          "id": "date.getHolidays#[{\"year\":2020}]",
+          "args": [
+            {
+              "year": 2020
+            }
+          ],
+          "expect": {
+            "returns": [
+              {
+                "name": "Ano novo",
+                "date": "2020-01-01",
+                "type": "national"
+              },
+              {
+                "name": "Carnaval (segunda-feira)",
+                "date": "2020-02-24",
+                "type": "optional"
+              },
+              {
+                "name": "Carnaval (terça-feira)",
+                "date": "2020-02-25",
+                "type": "optional"
+              },
+              {
+                "name": "Sexta-feira Santa",
+                "date": "2020-04-10",
+                "type": "national"
+              },
+              {
+                "name": "Páscoa",
+                "date": "2020-04-12",
+                "type": "religious"
+              },
+              {
+                "name": "Tiradentes",
+                "date": "2020-04-21",
+                "type": "national"
+              },
+              {
+                "name": "Dia do trabalhador",
+                "date": "2020-05-01",
+                "type": "national"
+              },
+              {
+                "name": "Corpus Christi",
+                "date": "2020-06-11",
+                "type": "optional"
+              },
+              {
+                "name": "Independência do Brasil",
+                "date": "2020-09-07",
+                "type": "national"
+              },
+              {
+                "name": "Nossa Senhora Aparecida",
+                "date": "2020-10-12",
+                "type": "national"
+              },
+              {
+                "name": "Finados",
+                "date": "2020-11-02",
+                "type": "national"
+              },
+              {
+                "name": "Proclamação da República",
+                "date": "2020-11-15",
+                "type": "national"
+              },
+              {
+                "name": "Eleições (primeiro turno)",
+                "date": "2020-11-15",
+                "type": "national"
+              },
+              {
+                "name": "Natal",
+                "date": "2020-12-25",
+                "type": "national"
+              }
+            ]
+          },
+          "note": "the first round of 2020 was on 15 November"
+        },
+        {
+          "id": "date.getHolidays#[{\"year\":1994}]",
+          "args": [
+            {
+              "year": 1994
+            }
+          ],
+          "expect": {
+            "returns": [
+              {
+                "name": "Ano novo",
+                "date": "1994-01-01",
+                "type": "national"
+              },
+              {
+                "name": "Carnaval (segunda-feira)",
+                "date": "1994-02-14",
+                "type": "optional"
+              },
+              {
+                "name": "Carnaval (terça-feira)",
+                "date": "1994-02-15",
+                "type": "optional"
+              },
+              {
+                "name": "Sexta-feira Santa",
+                "date": "1994-04-01",
+                "type": "national"
+              },
+              {
+                "name": "Páscoa",
+                "date": "1994-04-03",
+                "type": "religious"
+              },
+              {
+                "name": "Tiradentes",
+                "date": "1994-04-21",
+                "type": "national"
+              },
+              {
+                "name": "Dia do trabalhador",
+                "date": "1994-05-01",
+                "type": "national"
+              },
+              {
+                "name": "Corpus Christi",
+                "date": "1994-06-02",
+                "type": "optional"
+              },
+              {
+                "name": "Independência do Brasil",
+                "date": "1994-09-07",
+                "type": "national"
+              },
+              {
+                "name": "Eleições (primeiro turno)",
+                "date": "1994-10-03",
+                "type": "national"
+              },
+              {
+                "name": "Nossa Senhora Aparecida",
+                "date": "1994-10-12",
+                "type": "national"
+              },
+              {
+                "name": "Proclamação da República",
+                "date": "1994-11-15",
+                "type": "national"
+              },
+              {
+                "name": "Natal",
+                "date": "1994-12-25",
+                "type": "national"
+              }
+            ]
+          },
+          "note": "the general elections of 3 October 1994, a Monday"
+        },
+        {
+          "id": "date.getHolidays#[{\"year\":1955}]",
+          "args": [
+            {
+              "year": 1955
+            }
+          ],
+          "expect": {
+            "returns": [
+              {
+                "name": "Ano novo",
+                "date": "1955-01-01",
+                "type": "national"
+              },
+              {
+                "name": "Carnaval (segunda-feira)",
+                "date": "1955-02-21",
+                "type": "optional"
+              },
+              {
+                "name": "Carnaval (terça-feira)",
+                "date": "1955-02-22",
+                "type": "optional"
+              },
+              {
+                "name": "Sexta-feira Santa",
+                "date": "1955-04-08",
+                "type": "national"
+              },
+              {
+                "name": "Páscoa",
+                "date": "1955-04-10",
+                "type": "religious"
+              },
+              {
+                "name": "Tiradentes",
+                "date": "1955-04-21",
+                "type": "national"
+              },
+              {
+                "name": "Dia do trabalhador",
+                "date": "1955-05-01",
+                "type": "national"
+              },
+              {
+                "name": "Corpus Christi",
+                "date": "1955-06-09",
+                "type": "optional"
+              },
+              {
+                "name": "Independência do Brasil",
+                "date": "1955-09-07",
+                "type": "national"
+              },
+              {
+                "name": "Eleições gerais",
+                "date": "1955-10-03",
+                "type": "national"
+              },
+              {
+                "name": "Proclamação da República",
+                "date": "1955-11-15",
+                "type": "national"
+              },
+              {
+                "name": "Natal",
+                "date": "1955-12-25",
+                "type": "national"
+              }
+            ]
+          },
+          "note": "the general elections of 3 October 1955"
+        },
+        {
+          "id": "date.getHolidays#[{\"year\":1948}]",
+          "args": [
+            {
+              "year": 1948
+            }
+          ],
+          "expect": {
+            "returns": [
+              {
+                "name": "Ano novo",
+                "date": "1948-01-01",
+                "type": "national"
+              },
+              {
+                "name": "Carnaval (segunda-feira)",
+                "date": "1948-02-09",
+                "type": "optional"
+              },
+              {
+                "name": "Carnaval (terça-feira)",
+                "date": "1948-02-10",
+                "type": "optional"
+              },
+              {
+                "name": "Sexta-feira Santa",
+                "date": "1948-03-26",
+                "type": "national"
+              },
+              {
+                "name": "Páscoa",
+                "date": "1948-03-28",
+                "type": "religious"
+              },
+              {
+                "name": "Tiradentes",
+                "date": "1948-04-21",
+                "type": "national"
+              },
+              {
+                "name": "Dia do trabalhador",
+                "date": "1948-05-01",
+                "type": "national"
+              },
+              {
+                "name": "Corpus Christi",
+                "date": "1948-05-27",
+                "type": "optional"
+              },
+              {
+                "name": "Independência do Brasil",
+                "date": "1948-09-07",
+                "type": "national"
+              },
+              {
+                "name": "Finados",
+                "date": "1948-11-02",
+                "type": "national"
+              },
+              {
+                "name": "Proclamação da República",
+                "date": "1948-11-15",
+                "type": "national"
+              },
+              {
+                "name": "Natal",
+                "date": "1948-12-25",
+                "type": "national"
+              }
+            ]
+          },
+          "note": "the last year Finados was listed before 2003"
+        },
+        {
+          "id": "date.getHolidays#[{\"year\":1936}]",
+          "args": [
+            {
+              "year": 1936
+            }
+          ],
+          "expect": {
+            "returns": [
+              {
+                "name": "Ano novo",
+                "date": "1936-01-01",
+                "type": "national"
+              },
+              {
+                "name": "Carnaval (segunda-feira)",
+                "date": "1936-02-24",
+                "type": "optional"
+              },
+              {
+                "name": "Carnaval (terça-feira)",
+                "date": "1936-02-25",
+                "type": "optional"
+              },
+              {
+                "name": "Sexta-feira Santa",
+                "date": "1936-04-10",
+                "type": "national"
+              },
+              {
+                "name": "Páscoa",
+                "date": "1936-04-12",
+                "type": "religious"
+              },
+              {
+                "name": "Tiradentes",
+                "date": "1936-04-21",
+                "type": "national"
+              },
+              {
+                "name": "Dia do trabalhador",
+                "date": "1936-05-01",
+                "type": "national"
+              },
+              {
+                "name": "Descobrimento do Brasil",
+                "date": "1936-05-03",
+                "type": "national"
+              },
+              {
+                "name": "Corpus Christi",
+                "date": "1936-06-11",
+                "type": "optional"
+              },
+              {
+                "name": "Promulgação da Constituição Federal",
+                "date": "1936-07-16",
+                "type": "national"
+              },
+              {
+                "name": "Independência do Brasil",
+                "date": "1936-09-07",
+                "type": "national"
+              },
+              {
+                "name": "Descobrimento da América",
+                "date": "1936-10-12",
+                "type": "national"
+              },
+              {
+                "name": "Finados",
+                "date": "1936-11-02",
+                "type": "national"
+              },
+              {
+                "name": "Proclamação da República",
+                "date": "1936-11-15",
+                "type": "national"
+              },
+              {
+                "name": "Natal",
+                "date": "1936-12-25",
+                "type": "national"
+              }
+            ]
+          },
+          "note": "the festivals of Lei nº 108/1935"
+        },
+        {
+          "id": "date.getHolidays#[{\"year\":1930}]",
+          "args": [
+            {
+              "year": 1930
+            }
+          ],
+          "expect": {
+            "returns": [
+              {
+                "name": "Ano novo",
+                "date": "1930-01-01",
+                "type": "national"
+              },
+              {
+                "name": "Promulgação da Constituição da República",
+                "date": "1930-02-24",
+                "type": "national"
+              },
+              {
+                "name": "Carnaval (segunda-feira)",
+                "date": "1930-03-03",
+                "type": "optional"
+              },
+              {
+                "name": "Carnaval (terça-feira)",
+                "date": "1930-03-04",
+                "type": "optional"
+              },
+              {
+                "name": "Sexta-feira Santa",
+                "date": "1930-04-18",
+                "type": "national"
+              },
+              {
+                "name": "Páscoa",
+                "date": "1930-04-20",
+                "type": "religious"
+              },
+              {
+                "name": "Tiradentes",
+                "date": "1930-04-21",
+                "type": "national"
+              },
+              {
+                "name": "Dia do trabalhador",
+                "date": "1930-05-01",
+                "type": "national"
+              },
+              {
+                "name": "Descobrimento do Brasil",
+                "date": "1930-05-03",
+                "type": "national"
+              },
+              {
+                "name": "Fraternidade dos Brasileiros",
+                "date": "1930-05-13",
+                "type": "national"
+              },
+              {
+                "name": "Corpus Christi",
+                "date": "1930-06-19",
+                "type": "optional"
+              },
+              {
+                "name": "República, Liberdade e Independência dos Povos Americanos",
+                "date": "1930-07-14",
+                "type": "national"
+              },
+              {
+                "name": "Independência do Brasil",
+                "date": "1930-09-07",
+                "type": "national"
+              },
+              {
+                "name": "Descobrimento da América",
+                "date": "1930-10-12",
+                "type": "national"
+              },
+              {
+                "name": "Finados",
+                "date": "1930-11-02",
+                "type": "national"
+              },
+              {
+                "name": "Proclamação da República",
+                "date": "1930-11-15",
+                "type": "national"
+              },
+              {
+                "name": "Natal",
+                "date": "1930-12-25",
+                "type": "national"
+              }
+            ]
+          },
+          "note": "the first republican calendar"
+        },
+        {
+          "id": "date.getHolidays#[{\"year\":1921}]",
+          "args": [
+            {
+              "year": 1921
+            }
+          ],
+          "expect": {
+            "returns": [
+              {
+                "name": "Ano novo",
+                "date": "1921-01-01",
+                "type": "national"
+              },
+              {
+                "name": "Carnaval (segunda-feira)",
+                "date": "1921-02-07",
+                "type": "optional"
+              },
+              {
+                "name": "Carnaval (terça-feira)",
+                "date": "1921-02-08",
+                "type": "optional"
+              },
+              {
+                "name": "Promulgação da Constituição da República",
+                "date": "1921-02-24",
+                "type": "national"
+              },
+              {
+                "name": "Sexta-feira Santa",
+                "date": "1921-03-25",
+                "type": "national"
+              },
+              {
+                "name": "Páscoa",
+                "date": "1921-03-27",
+                "type": "religious"
+              },
+              {
+                "name": "Tiradentes",
+                "date": "1921-04-21",
+                "type": "national"
+              },
+              {
+                "name": "Descobrimento do Brasil",
+                "date": "1921-05-03",
+                "type": "national"
+              },
+              {
+                "name": "Fraternidade dos Brasileiros",
+                "date": "1921-05-13",
+                "type": "national"
+              },
+              {
+                "name": "Corpus Christi",
+                "date": "1921-05-26",
+                "type": "optional"
+              },
+              {
+                "name": "República, Liberdade e Independência dos Povos Americanos",
+                "date": "1921-07-14",
+                "type": "national"
+              },
+              {
+                "name": "Independência do Brasil",
+                "date": "1921-09-07",
+                "type": "national"
+              },
+              {
+                "name": "Descobrimento da América",
+                "date": "1921-10-12",
+                "type": "national"
+              },
+              {
+                "name": "Finados",
+                "date": "1921-11-02",
+                "type": "national"
+              },
+              {
+                "name": "Proclamação da República",
+                "date": "1921-11-15",
+                "type": "national"
+              }
+            ]
+          },
+          "note": "before Natal and Dia do trabalhador"
         }
       ]
     },
@@ -2077,6 +5851,160 @@
           "expect": {
             "returns": false
           }
+        },
+        {
+          "id": "date.isBusinessDay#[{\"$date\":\"2026-02-17\"},{\"stateCode\":\"RJ\",\"includeOptional\":false}]",
+          "args": [
+            {
+              "$date": "2026-02-17"
+            },
+            {
+              "stateCode": "RJ",
+              "includeOptional": false
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "Carnaval Tuesday is a state holiday in RJ, so includeOptional does not free it"
+        },
+        {
+          "id": "date.isBusinessDay#[{\"$date\":\"2026-02-17\"},{\"stateCode\":\"SP\",\"includeOptional\":false}]",
+          "args": [
+            {
+              "$date": "2026-02-17"
+            },
+            {
+              "stateCode": "SP",
+              "includeOptional": false
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "in SP Carnaval Tuesday is optional"
+        },
+        {
+          "id": "date.isBusinessDay#[{\"$date\":\"2026-06-04\"},{\"stateCode\":\"DF\",\"includeOptional\":false}]",
+          "args": [
+            {
+              "$date": "2026-06-04"
+            },
+            {
+              "stateCode": "DF",
+              "includeOptional": false
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "Corpus Christi is a state holiday in DF"
+        },
+        {
+          "id": "date.isBusinessDay#[{\"$date\":\"2026-08-11\"},{\"stateCode\":\"SC\"}]",
+          "args": [
+            {
+              "$date": "2026-08-11"
+            },
+            {
+              "stateCode": "SC"
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "Santa Catarina moves the holiday to the Sunday"
+        },
+        {
+          "id": "date.isBusinessDay#[{\"$date\":\"2026-12-08\"},{\"stateCode\":\"AM\"}]",
+          "args": [
+            {
+              "$date": "2026-12-08"
+            },
+            {
+              "stateCode": "AM"
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "8 December is optional in AM"
+        },
+        {
+          "id": "date.isBusinessDay#[{\"$date\":\"2026-12-08\"},{\"stateCode\":\"AM\",\"includeOptional\":false}]",
+          "args": [
+            {
+              "$date": "2026-12-08"
+            },
+            {
+              "stateCode": "AM",
+              "includeOptional": false
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "8 December is optional in AM"
+        },
+        {
+          "id": "date.isBusinessDay#[{\"$date\":\"2026-07-08\"},{\"stateCode\":\"SE\"}]",
+          "args": [
+            {
+              "$date": "2026-07-08"
+            },
+            {
+              "stateCode": "SE"
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "a holiday of SE"
+        },
+        {
+          "id": "date.isBusinessDay#[{\"$date\":\"2026-07-08\"},{\"stateCode\":\"BA\"}]",
+          "args": [
+            {
+              "$date": "2026-07-08"
+            },
+            {
+              "stateCode": "BA"
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "not a holiday in BA"
+        },
+        {
+          "id": "date.isBusinessDay#[{\"$date\":\"2024-02-13\"},{\"includeOptional\":null}]",
+          "args": [
+            {
+              "$date": "2024-02-13"
+            },
+            {
+              "includeOptional": null
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "a null includeOptional is the default, true"
+        },
+        {
+          "id": "date.isBusinessDay#[{\"$date\":\"2024-01-06\"},{\"includeSaturday\":null}]",
+          "args": [
+            {
+              "$date": "2024-01-06"
+            },
+            {
+              "includeSaturday": null
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "a null includeSaturday is the default, false"
         }
       ]
     },
@@ -2323,6 +6251,2484 @@
           "expect": {
             "returns": false
           }
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1930-02-24\"}}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1930-02-24"
+              }
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "Promulgação da Constituição da República: last year"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1931-02-24\"}}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1931-02-24"
+              }
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "Promulgação da Constituição da República: the year after the last"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1930-04-21\"}}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1930-04-21"
+              }
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "Tiradentes: last year"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1931-04-21\"}}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1931-04-21"
+              }
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "Tiradentes: the year after the last"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1933-04-21\"}}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1933-04-21"
+              }
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "Tiradentes: first year"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1932-04-21\"}}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1932-04-21"
+              }
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "Tiradentes: the year before the first"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1948-04-21\"}}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1948-04-21"
+              }
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "Tiradentes: last year"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1949-04-21\"}}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1949-04-21"
+              }
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "Tiradentes: the year after the last"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1951-04-21\"}}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1951-04-21"
+              }
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "Tiradentes: first year"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1950-04-21\"}}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1950-04-21"
+              }
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "Tiradentes: the year before the first"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1930-05-03\"}}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1930-05-03"
+              }
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "Descobrimento do Brasil: last year"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1931-05-03\"}}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1931-05-03"
+              }
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "Descobrimento do Brasil: the year after the last"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1936-05-03\"}}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1936-05-03"
+              }
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "Descobrimento do Brasil: first year"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1935-05-03\"}}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1935-05-03"
+              }
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "Descobrimento do Brasil: the year before the first"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1938-05-03\"}}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1938-05-03"
+              }
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "Descobrimento do Brasil: last year"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1939-05-03\"}}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1939-05-03"
+              }
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "Descobrimento do Brasil: the year after the last"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1930-05-13\"}}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1930-05-13"
+              }
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "Fraternidade dos Brasileiros: last year"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1931-05-13\"}}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1931-05-13"
+              }
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "Fraternidade dos Brasileiros: the year after the last"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1930-07-14\"}}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1930-07-14"
+              }
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "República, Liberdade e Independência dos Povos Americanos: last year"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1931-07-14\"}}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1931-07-14"
+              }
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "República, Liberdade e Independência dos Povos Americanos: the year after the last"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1930-10-12\"}}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1930-10-12"
+              }
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "Descobrimento da América: last year"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1931-10-12\"}}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1931-10-12"
+              }
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "Descobrimento da América: the year after the last"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1936-10-12\"}}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1936-10-12"
+              }
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "Descobrimento da América: first year"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1935-10-12\"}}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1935-10-12"
+              }
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "Descobrimento da América: the year before the first"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1937-10-12\"}}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1937-10-12"
+              }
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "Descobrimento da América: last year"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1938-10-12\"}}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1938-10-12"
+              }
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "Descobrimento da América: the year after the last"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1948-11-02\"}}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1948-11-02"
+              }
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "Finados: last year"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1949-11-02\"}}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1949-11-02"
+              }
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "Finados: the year after the last"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"2003-11-02\"}}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "2003-11-02"
+              }
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "Finados: first year"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"2002-11-02\"}}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "2002-11-02"
+              }
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "Finados: the year before the first"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1922-12-25\"}}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1922-12-25"
+              }
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "Natal: first year"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1921-12-25\"}}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1921-12-25"
+              }
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "Natal: the year before the first"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1925-05-01\"}}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1925-05-01"
+              }
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "Dia do trabalhador: first year"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1924-05-01\"}}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1924-05-01"
+              }
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "Dia do trabalhador: the year before the first"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1936-07-16\"}}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1936-07-16"
+              }
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "Promulgação da Constituição Federal: first year"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1935-07-16\"}}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1935-07-16"
+              }
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "Promulgação da Constituição Federal: the year before the first"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1937-07-16\"}}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1937-07-16"
+              }
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "Promulgação da Constituição Federal: last year"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1938-07-16\"}}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1938-07-16"
+              }
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "Promulgação da Constituição Federal: the year after the last"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1980-10-12\"}}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1980-10-12"
+              }
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "Nossa Senhora Aparecida: first year"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1979-10-12\"}}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1979-10-12"
+              }
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "Nossa Senhora Aparecida: the year before the first"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"2024-11-20\"}}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "2024-11-20"
+              }
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "Dia da Consciência Negra: first year"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"2023-11-20\"}}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "2023-11-20"
+              }
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "Dia da Consciência Negra: the year before the first"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1965-06-15\"},\"stateCode\":\"AC\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1965-06-15"
+              },
+              "stateCode": "AC"
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "Aniversário do Acre: first year"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1964-06-15\"},\"stateCode\":\"AC\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1964-06-15"
+              },
+              "stateCode": "AC"
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "Aniversário do Acre: the year before the first"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1966-11-17\"},\"stateCode\":\"AC\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1966-11-17"
+              },
+              "stateCode": "AC"
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "Assinatura do Tratado de Petrópolis: first year"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1965-11-17\"},\"stateCode\":\"AC\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1965-11-17"
+              },
+              "stateCode": "AC"
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "Assinatura do Tratado de Petrópolis: the year before the first"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1969-09-05\"},\"stateCode\":\"AC\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1969-09-05"
+              },
+              "stateCode": "AC"
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "Dia da Amazônia: first year"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1968-09-05\"},\"stateCode\":\"AC\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1968-09-05"
+              },
+              "stateCode": "AC"
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "Dia da Amazônia: the year before the first"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"2002-03-08\"},\"stateCode\":\"AC\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "2002-03-08"
+              },
+              "stateCode": "AC"
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "Dia Internacional da Mulher: first year"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"2001-03-08\"},\"stateCode\":\"AC\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "2001-03-08"
+              },
+              "stateCode": "AC"
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "Dia Internacional da Mulher: the year before the first"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"2005-01-23\"},\"stateCode\":\"AC\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "2005-01-23"
+              },
+              "stateCode": "AC"
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "Dia do Evangélico: first year"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"2004-01-23\"},\"stateCode\":\"AC\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "2004-01-23"
+              },
+              "stateCode": "AC"
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "Dia do Evangélico: the year before the first"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"2017-01-20\"},\"stateCode\":\"AC\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "2017-01-20"
+              },
+              "stateCode": "AC"
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "Dia do Católico: first year"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"2016-01-20\"},\"stateCode\":\"AC\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "2016-01-20"
+              },
+              "stateCode": "AC"
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "Dia do Católico: the year before the first"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1994-06-24\"},\"stateCode\":\"AL\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1994-06-24"
+              },
+              "stateCode": "AL"
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "São João: first year"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1993-06-24\"},\"stateCode\":\"AL\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1993-06-24"
+              },
+              "stateCode": "AL"
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "São João: the year before the first"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1994-06-29\"},\"stateCode\":\"AL\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1994-06-29"
+              },
+              "stateCode": "AL"
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "São Pedro: first year"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1993-06-29\"},\"stateCode\":\"AL\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1993-06-29"
+              },
+              "stateCode": "AL"
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "São Pedro: the year before the first"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1995-11-20\"},\"stateCode\":\"AL\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1995-11-20"
+              },
+              "stateCode": "AL"
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "Dia da Consciência Negra: first year"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1994-11-20\"},\"stateCode\":\"AL\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1994-11-20"
+              },
+              "stateCode": "AL"
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "Dia da Consciência Negra: the year before the first"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"2011-09-16\"},\"stateCode\":\"AL\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "2011-09-16"
+              },
+              "stateCode": "AL"
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "Emancipação Política de Alagoas: first year"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"2010-09-16\"},\"stateCode\":\"AL\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "2010-09-16"
+              },
+              "stateCode": "AL"
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "Emancipação Política de Alagoas: the year before the first"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"2014-11-30\"},\"stateCode\":\"AL\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "2014-11-30"
+              },
+              "stateCode": "AL"
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "Dia Estadual do Evangélico: first year"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"2013-11-30\"},\"stateCode\":\"AL\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "2013-11-30"
+              },
+              "stateCode": "AL"
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "Dia Estadual do Evangélico: the year before the first"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1992-09-13\"},\"stateCode\":\"AP\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1992-09-13"
+              },
+              "stateCode": "AP"
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "Criação do Território Federal do Amapá: first year"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1991-09-13\"},\"stateCode\":\"AP\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1991-09-13"
+              },
+              "stateCode": "AP"
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "Criação do Território Federal do Amapá: the year before the first"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"2003-03-19\"},\"stateCode\":\"AP\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "2003-03-19"
+              },
+              "stateCode": "AP"
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "Dia de São José: first year"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"2002-03-19\"},\"stateCode\":\"AP\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "2002-03-19"
+              },
+              "stateCode": "AP"
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "Dia de São José: the year before the first"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"2008-11-20\"},\"stateCode\":\"AP\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "2008-11-20"
+              },
+              "stateCode": "AP"
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "Dia Estadual da Consciência Negra: first year"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"2007-11-20\"},\"stateCode\":\"AP\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "2007-11-20"
+              },
+              "stateCode": "AP"
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "Dia Estadual da Consciência Negra: the year before the first"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"2018-05-15\"},\"stateCode\":\"AP\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "2018-05-15"
+              },
+              "stateCode": "AP"
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "Dia de Cabralzinho: first year"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"2017-05-15\"},\"stateCode\":\"AP\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "2017-05-15"
+              },
+              "stateCode": "AP"
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "Dia de Cabralzinho: the year before the first"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1978-09-05\"},\"stateCode\":\"AM\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1978-09-05"
+              },
+              "stateCode": "AM"
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "Elevação do Amazonas à categoria de Província: first year"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1977-09-05\"},\"stateCode\":\"AM\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1977-09-05"
+              },
+              "stateCode": "AM"
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "Elevação do Amazonas à categoria de Província: the year before the first"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1999-12-08\"},\"stateCode\":\"AM\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1999-12-08"
+              },
+              "stateCode": "AM"
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "Nossa Senhora da Conceição: first year"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1998-12-08\"},\"stateCode\":\"AM\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1998-12-08"
+              },
+              "stateCode": "AM"
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "Nossa Senhora da Conceição: the year before the first"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"2010-11-20\"},\"stateCode\":\"AM\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "2010-11-20"
+              },
+              "stateCode": "AM"
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "Dia da Consciência Negra: first year"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"2009-11-20\"},\"stateCode\":\"AM\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "2009-11-20"
+              },
+              "stateCode": "AM"
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "Dia da Consciência Negra: the year before the first"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1990-07-02\"},\"stateCode\":\"BA\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1990-07-02"
+              },
+              "stateCode": "BA"
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "Independência da Bahia: first year"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1989-07-02\"},\"stateCode\":\"BA\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1989-07-02"
+              },
+              "stateCode": "BA"
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "Independência da Bahia: the year before the first"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"2012-03-25\"},\"stateCode\":\"CE\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "2012-03-25"
+              },
+              "stateCode": "CE"
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "Abolição da Escravidão no Ceará: first year"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"2011-03-25\"},\"stateCode\":\"CE\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "2011-03-25"
+              },
+              "stateCode": "CE"
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "Abolição da Escravidão no Ceará: the year before the first"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1996-11-30\"},\"stateCode\":\"DF\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1996-11-30"
+              },
+              "stateCode": "DF"
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "Dia do Evangélico: first year"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1995-11-30\"},\"stateCode\":\"DF\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1995-11-30"
+              },
+              "stateCode": "DF"
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "Dia do Evangélico: the year before the first"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1986-07-26\"},\"stateCode\":\"GO\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1986-07-26"
+              },
+              "stateCode": "GO"
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "Fundação da Cidade de Goiás: first year"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1985-07-26\"},\"stateCode\":\"GO\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1985-07-26"
+              },
+              "stateCode": "GO"
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "Fundação da Cidade de Goiás: the year before the first"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1986-10-24\"},\"stateCode\":\"GO\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1986-10-24"
+              },
+              "stateCode": "GO"
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "Lançamento da Pedra Fundamental de Goiânia: first year"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1985-10-24\"},\"stateCode\":\"GO\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1985-10-24"
+              },
+              "stateCode": "GO"
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "Lançamento da Pedra Fundamental de Goiânia: the year before the first"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1986-10-28\"},\"stateCode\":\"GO\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1986-10-28"
+              },
+              "stateCode": "GO"
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "Dia do Servidor Público: first year"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1985-10-28\"},\"stateCode\":\"GO\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1985-10-28"
+              },
+              "stateCode": "GO"
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "Dia do Servidor Público: the year before the first"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1986-11-02\"},\"stateCode\":\"GO\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1986-11-02"
+              },
+              "stateCode": "GO"
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "Finados: first year"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1985-11-02\"},\"stateCode\":\"GO\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1985-11-02"
+              },
+              "stateCode": "GO"
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "Finados: the year before the first"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1965-07-28\"},\"stateCode\":\"MA\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1965-07-28"
+              },
+              "stateCode": "MA"
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "Adesão do Maranhão à Independência: first year"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1964-07-28\"},\"stateCode\":\"MA\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1964-07-28"
+              },
+              "stateCode": "MA"
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "Adesão do Maranhão à Independência: the year before the first"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"2027-03-08\"},\"stateCode\":\"MA\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "2027-03-08"
+              },
+              "stateCode": "MA"
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "Dia Internacional da Mulher: first year"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"2026-03-08\"},\"stateCode\":\"MA\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "2026-03-08"
+              },
+              "stateCode": "MA"
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "Dia Internacional da Mulher: the year before the first"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"2003-11-20\"},\"stateCode\":\"MT\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "2003-11-20"
+              },
+              "stateCode": "MT"
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "Dia da Consciência Negra: first year"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"2002-11-20\"},\"stateCode\":\"MT\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "2002-11-20"
+              },
+              "stateCode": "MT"
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "Dia da Consciência Negra: the year before the first"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1980-10-11\"},\"stateCode\":\"MS\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1980-10-11"
+              },
+              "stateCode": "MS"
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "Criação do Estado de Mato Grosso do Sul: first year"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1979-10-11\"},\"stateCode\":\"MS\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1979-10-11"
+              },
+              "stateCode": "MS"
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "Criação do Estado de Mato Grosso do Sul: the year before the first"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1997-08-15\"},\"stateCode\":\"PA\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1997-08-15"
+              },
+              "stateCode": "PA"
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "Adesão do Pará à Independência: first year"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1996-08-15\"},\"stateCode\":\"PA\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1996-08-15"
+              },
+              "stateCode": "PA"
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "Adesão do Pará à Independência: the year before the first"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1968-07-26\"},\"stateCode\":\"PB\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1968-07-26"
+              },
+              "stateCode": "PB"
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "Morte de João Pessoa: first year"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1967-07-26\"},\"stateCode\":\"PB\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1967-07-26"
+              },
+              "stateCode": "PB"
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "Morte de João Pessoa: the year before the first"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"2015-07-26\"},\"stateCode\":\"PB\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "2015-07-26"
+              },
+              "stateCode": "PB"
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "Morte de João Pessoa: last year"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"2016-07-26\"},\"stateCode\":\"PB\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "2016-07-26"
+              },
+              "stateCode": "PB"
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "Morte de João Pessoa: the year after the last"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1968-08-05\"},\"stateCode\":\"PB\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1968-08-05"
+              },
+              "stateCode": "PB"
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "Fundação da Paraíba: first year"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1967-08-05\"},\"stateCode\":\"PB\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1967-08-05"
+              },
+              "stateCode": "PB"
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "Fundação da Paraíba: the year before the first"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1963-12-19\"},\"stateCode\":\"PR\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1963-12-19"
+              },
+              "stateCode": "PR"
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "Emancipação Política do Paraná: first year"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1962-12-19\"},\"stateCode\":\"PR\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1962-12-19"
+              },
+              "stateCode": "PR"
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "Emancipação Política do Paraná: the year before the first"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"2013-12-19\"},\"stateCode\":\"PR\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "2013-12-19"
+              },
+              "stateCode": "PR"
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "Emancipação Política do Paraná: last year"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"2014-12-19\"},\"stateCode\":\"PR\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "2014-12-19"
+              },
+              "stateCode": "PR"
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "Emancipação Política do Paraná: the year after the last"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"2008-03-06\"},\"stateCode\":\"PE\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "2008-03-06"
+              },
+              "stateCode": "PE"
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "Revolução Pernambucana: first year"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"2007-03-06\"},\"stateCode\":\"PE\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "2007-03-06"
+              },
+              "stateCode": "PE"
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "Revolução Pernambucana: the year before the first"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1937-10-19\"},\"stateCode\":\"PI\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1937-10-19"
+              },
+              "stateCode": "PI"
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "Dia do Piauí: first year"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1936-10-19\"},\"stateCode\":\"PI\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1936-10-19"
+              },
+              "stateCode": "PI"
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "Dia do Piauí: the year before the first"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"2002-11-20\"},\"stateCode\":\"RJ\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "2002-11-20"
+              },
+              "stateCode": "RJ"
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "Dia da Consciência Negra: first year"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"2001-11-20\"},\"stateCode\":\"RJ\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "2001-11-20"
+              },
+              "stateCode": "RJ"
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "Dia da Consciência Negra: the year before the first"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"2008-04-23\"},\"stateCode\":\"RJ\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "2008-04-23"
+              },
+              "stateCode": "RJ"
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "São Jorge: first year"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"2007-04-23\"},\"stateCode\":\"RJ\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "2007-04-23"
+              },
+              "stateCode": "RJ"
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "São Jorge: the year before the first"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"2007-10-03\"},\"stateCode\":\"RN\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "2007-10-03"
+              },
+              "stateCode": "RN"
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "Mártires de Cunhaú e Uruaçu: first year"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"2006-10-03\"},\"stateCode\":\"RN\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "2006-10-03"
+              },
+              "stateCode": "RN"
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "Mártires de Cunhaú e Uruaçu: the year before the first"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1995-09-20\"},\"stateCode\":\"RS\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1995-09-20"
+              },
+              "stateCode": "RS"
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "Revolução Farroupilha: first year"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1994-09-20\"},\"stateCode\":\"RS\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1994-09-20"
+              },
+              "stateCode": "RS"
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "Revolução Farroupilha: the year before the first"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1983-01-04\"},\"stateCode\":\"RO\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1983-01-04"
+              },
+              "stateCode": "RO"
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "Criação do Estado de Rondônia: first year"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1982-01-04\"},\"stateCode\":\"RO\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1982-01-04"
+              },
+              "stateCode": "RO"
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "Criação do Estado de Rondônia: the year before the first"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1992-10-05\"},\"stateCode\":\"RR\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1992-10-05"
+              },
+              "stateCode": "RR"
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "Criação do Estado de Roraima: first year"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1991-10-05\"},\"stateCode\":\"RR\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1991-10-05"
+              },
+              "stateCode": "RR"
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "Criação do Estado de Roraima: the year before the first"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1997-11-25\"},\"stateCode\":\"SC\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1997-11-25"
+              },
+              "stateCode": "SC"
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "Dia de Santa Catarina de Alexandria: first year"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1996-11-25\"},\"stateCode\":\"SC\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1996-11-25"
+              },
+              "stateCode": "SC"
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "Dia de Santa Catarina de Alexandria: the year before the first"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"2004-08-11\"},\"stateCode\":\"SC\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "2004-08-11"
+              },
+              "stateCode": "SC"
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "Dia do Estado de Santa Catarina: first year"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"2003-08-11\"},\"stateCode\":\"SC\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "2003-08-11"
+              },
+              "stateCode": "SC"
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "Dia do Estado de Santa Catarina: the year before the first"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1997-07-09\"},\"stateCode\":\"SP\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1997-07-09"
+              },
+              "stateCode": "SP"
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "Revolução Constitucionalista: first year"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1996-07-09\"},\"stateCode\":\"SP\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1996-07-09"
+              },
+              "stateCode": "SP"
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "Revolução Constitucionalista: the year before the first"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"2023-11-20\"},\"stateCode\":\"SP\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "2023-11-20"
+              },
+              "stateCode": "SP"
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "Dia da Consciência Negra: first year"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"2022-11-20\"},\"stateCode\":\"SP\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "2022-11-20"
+              },
+              "stateCode": "SP"
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "Dia da Consciência Negra: the year before the first"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1989-10-24\"},\"stateCode\":\"SE\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1989-10-24"
+              },
+              "stateCode": "SE"
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "Comemoração Popular da Independência de Sergipe: first year"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1988-10-24\"},\"stateCode\":\"SE\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1988-10-24"
+              },
+              "stateCode": "SE"
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "Comemoração Popular da Independência de Sergipe: the year before the first"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1999-10-24\"},\"stateCode\":\"SE\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1999-10-24"
+              },
+              "stateCode": "SE"
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "Comemoração Popular da Independência de Sergipe: last year"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"2000-10-24\"},\"stateCode\":\"SE\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "2000-10-24"
+              },
+              "stateCode": "SE"
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "Comemoração Popular da Independência de Sergipe: the year after the last"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1990-07-08\"},\"stateCode\":\"SE\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1990-07-08"
+              },
+              "stateCode": "SE"
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "Independência de Sergipe: first year"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1989-07-08\"},\"stateCode\":\"SE\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1989-07-08"
+              },
+              "stateCode": "SE"
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "Independência de Sergipe: the year before the first"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1990-10-05\"},\"stateCode\":\"TO\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1990-10-05"
+              },
+              "stateCode": "TO"
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "Criação do Estado do Tocantins: first year"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1989-10-05\"},\"stateCode\":\"TO\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1989-10-05"
+              },
+              "stateCode": "TO"
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "Criação do Estado do Tocantins: the year before the first"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1994-09-08\"},\"stateCode\":\"TO\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1994-09-08"
+              },
+              "stateCode": "TO"
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "Padroeira do Estado (Nossa Senhora da Natividade): first year"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1993-09-08\"},\"stateCode\":\"TO\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1993-09-08"
+              },
+              "stateCode": "TO"
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "Padroeira do Estado (Nossa Senhora da Natividade): the year before the first"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1998-03-18\"},\"stateCode\":\"TO\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1998-03-18"
+              },
+              "stateCode": "TO"
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "Autonomia do Estado do Tocantins: first year"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"1997-03-18\"},\"stateCode\":\"TO\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "1997-03-18"
+              },
+              "stateCode": "TO"
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "Autonomia do Estado do Tocantins: the year before the first"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"2008-03-18\"},\"stateCode\":\"TO\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "2008-03-18"
+              },
+              "stateCode": "TO"
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "Autonomia do Estado do Tocantins: last year"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"2009-03-18\"},\"stateCode\":\"TO\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "2009-03-18"
+              },
+              "stateCode": "TO"
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "Autonomia do Estado do Tocantins: the year after the last"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"2018-08-11\"},\"stateCode\":\"SC\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "2018-08-11"
+              },
+              "stateCode": "SC"
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "Santa Catarina: the day itself counts only on a Sunday"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"2018-08-12\"},\"stateCode\":\"SC\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "2018-08-12"
+              },
+              "stateCode": "SC"
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "Santa Catarina: the Sunday the holiday moves to"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"2018-11-25\"},\"stateCode\":\"SC\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "2018-11-25"
+              },
+              "stateCode": "SC"
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "Santa Catarina: the day itself counts only on a Sunday"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"2024-08-11\"},\"stateCode\":\"SC\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "2024-08-11"
+              },
+              "stateCode": "SC"
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "Santa Catarina: the day itself counts only on a Sunday"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"2024-11-25\"},\"stateCode\":\"SC\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "2024-11-25"
+              },
+              "stateCode": "SC"
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "Santa Catarina: the day itself counts only on a Sunday"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"2024-12-01\"},\"stateCode\":\"SC\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "2024-12-01"
+              },
+              "stateCode": "SC"
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "Santa Catarina: the Sunday the holiday moves to"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"2025-08-11\"},\"stateCode\":\"SC\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "2025-08-11"
+              },
+              "stateCode": "SC"
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "Santa Catarina: the day itself counts only on a Sunday"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"2025-08-17\"},\"stateCode\":\"SC\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "2025-08-17"
+              },
+              "stateCode": "SC"
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "Santa Catarina: the Sunday the holiday moves to"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"2025-11-25\"},\"stateCode\":\"SC\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "2025-11-25"
+              },
+              "stateCode": "SC"
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "Santa Catarina: the day itself counts only on a Sunday"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"2025-11-30\"},\"stateCode\":\"SC\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "2025-11-30"
+              },
+              "stateCode": "SC"
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "Santa Catarina: the Sunday the holiday moves to"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"2021-11-30\"},\"stateCode\":\"AL\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "2021-11-30"
+              },
+              "stateCode": "AL"
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "Alagoas: Tuesday goes back to Monday, Thursday on to Friday"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"2022-11-30\"},\"stateCode\":\"AL\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "2022-11-30"
+              },
+              "stateCode": "AL"
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "Alagoas: Tuesday goes back to Monday, Thursday on to Friday"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"2023-11-30\"},\"stateCode\":\"AL\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "2023-11-30"
+              },
+              "stateCode": "AL"
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "Alagoas: Tuesday goes back to Monday, Thursday on to Friday"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"2021-11-29\"},\"stateCode\":\"AL\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "2021-11-29"
+              },
+              "stateCode": "AL"
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "Alagoas: the day the holiday moves to"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"2023-12-01\"},\"stateCode\":\"AL\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "2023-12-01"
+              },
+              "stateCode": "AL"
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "Alagoas: the day the holiday moves to"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"2010-03-07\"},\"stateCode\":\"PE\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "2010-03-07"
+              },
+              "stateCode": "PE"
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "Pernambuco: the first Sunday of March, from 2010 to 2017"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"2015-03-01\"},\"stateCode\":\"PE\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "2015-03-01"
+              },
+              "stateCode": "PE"
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "Pernambuco: the first Sunday of March, from 2010 to 2017"
+        },
+        {
+          "id": "date.isHoliday#[{\"targetDate\":{\"$date\":\"2015-03-06\"},\"stateCode\":\"PE\"}]",
+          "args": [
+            {
+              "targetDate": {
+                "$date": "2015-03-06"
+              },
+              "stateCode": "PE"
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "Pernambuco: 6 March does not count from 2010 to 2017"
         }
       ]
     },
@@ -2672,6 +9078,88 @@
           "expect": {
             "returns": null
           }
+        },
+        {
+          "id": "date.subBusinessDays#[{\"$date\":\"2026-02-18\"},1,{\"stateCode\":\"RJ\",\"includeOptional\":false}]",
+          "args": [
+            {
+              "$date": "2026-02-18"
+            },
+            1,
+            {
+              "stateCode": "RJ",
+              "includeOptional": false
+            }
+          ],
+          "expect": {
+            "returns": "2026-02-16"
+          },
+          "note": "Carnaval Tuesday is a state holiday in RJ"
+        },
+        {
+          "id": "date.subBusinessDays#[{\"$date\":\"2026-02-18\"},1,{\"stateCode\":\"SP\",\"includeOptional\":false}]",
+          "args": [
+            {
+              "$date": "2026-02-18"
+            },
+            1,
+            {
+              "stateCode": "SP",
+              "includeOptional": false
+            }
+          ],
+          "expect": {
+            "returns": "2026-02-17"
+          },
+          "note": "in SP Carnaval Tuesday is optional"
+        },
+        {
+          "id": "date.subBusinessDays#[{\"$date\":\"2026-07-09\"},1,{\"stateCode\":\"SE\"}]",
+          "args": [
+            {
+              "$date": "2026-07-09"
+            },
+            1,
+            {
+              "stateCode": "SE"
+            }
+          ],
+          "expect": {
+            "returns": "2026-07-07"
+          },
+          "note": "8 July is a holiday in SE"
+        },
+        {
+          "id": "date.subBusinessDays#[{\"$date\":\"2026-07-09\"},1,{\"stateCode\":\"BA\"}]",
+          "args": [
+            {
+              "$date": "2026-07-09"
+            },
+            1,
+            {
+              "stateCode": "BA"
+            }
+          ],
+          "expect": {
+            "returns": "2026-07-08"
+          },
+          "note": "8 July is not a holiday in BA"
+        },
+        {
+          "id": "date.subBusinessDays#[{\"$date\":\"2024-02-14\"},1,{\"includeOptional\":null}]",
+          "args": [
+            {
+              "$date": "2024-02-14"
+            },
+            1,
+            {
+              "includeOptional": null
+            }
+          ],
+          "expect": {
+            "returns": "2024-02-09"
+          },
+          "note": "a null includeOptional is the default, true"
         }
       ]
     }

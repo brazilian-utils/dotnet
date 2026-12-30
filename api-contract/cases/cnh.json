@@ -628,6 +628,16 @@
             "returns": true
           },
           "note": "mask characters (whitespace, dot, hyphen, slash) are ignored in any position"
+        },
+        {
+          "id": "cnh.isValid#[null]",
+          "args": [
+            null
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "a value that is not a string"
         }
       ]
     },

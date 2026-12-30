@@ -440,6 +440,540 @@
             }
           },
           "note": "JavaScript docs example: non-digit characters are stripped"
+        },
+        {
+          "id": "areaCode.getInfo#[68]",
+          "args": [
+            68
+          ],
+          "expect": {
+            "returns": {
+              "areaCode": 68,
+              "stateCode": "AC",
+              "stateName": "Acre",
+              "regionCode": "N",
+              "regionName": "Norte",
+              "stateCodes": [
+                "AC"
+              ]
+            }
+          },
+          "note": "an area code of every state"
+        },
+        {
+          "id": "areaCode.getInfo#[82]",
+          "args": [
+            82
+          ],
+          "expect": {
+            "returns": {
+              "areaCode": 82,
+              "stateCode": "AL",
+              "stateName": "Alagoas",
+              "regionCode": "NE",
+              "regionName": "Nordeste",
+              "stateCodes": [
+                "AL"
+              ]
+            }
+          },
+          "note": "an area code of every state"
+        },
+        {
+          "id": "areaCode.getInfo#[96]",
+          "args": [
+            96
+          ],
+          "expect": {
+            "returns": {
+              "areaCode": 96,
+              "stateCode": "AP",
+              "stateName": "Amapá",
+              "regionCode": "N",
+              "regionName": "Norte",
+              "stateCodes": [
+                "AP"
+              ]
+            }
+          },
+          "note": "an area code of every state"
+        },
+        {
+          "id": "areaCode.getInfo#[92]",
+          "args": [
+            92
+          ],
+          "expect": {
+            "returns": {
+              "areaCode": 92,
+              "stateCode": "AM",
+              "stateName": "Amazonas",
+              "regionCode": "N",
+              "regionName": "Norte",
+              "stateCodes": [
+                "AM"
+              ]
+            }
+          },
+          "note": "an area code of every state"
+        },
+        {
+          "id": "areaCode.getInfo#[71]",
+          "args": [
+            71
+          ],
+          "expect": {
+            "returns": {
+              "areaCode": 71,
+              "stateCode": "BA",
+              "stateName": "Bahia",
+              "regionCode": "NE",
+              "regionName": "Nordeste",
+              "stateCodes": [
+                "BA"
+              ]
+            }
+          },
+          "note": "an area code of every state"
+        },
+        {
+          "id": "areaCode.getInfo#[85]",
+          "args": [
+            85
+          ],
+          "expect": {
+            "returns": {
+              "areaCode": 85,
+              "stateCode": "CE",
+              "stateName": "Ceará",
+              "regionCode": "NE",
+              "regionName": "Nordeste",
+              "stateCodes": [
+                "CE"
+              ]
+            }
+          },
+          "note": "an area code of every state"
+        },
+        {
+          "id": "areaCode.getInfo#[61]",
+          "args": [
+            61
+          ],
+          "expect": {
+            "returns": {
+              "areaCode": 61,
+              "stateCode": "DF",
+              "stateName": "Distrito Federal",
+              "regionCode": "CO",
+              "regionName": "Centro-Oeste",
+              "stateCodes": [
+                "DF",
+                "GO"
+              ]
+            }
+          },
+          "note": "an area code of every state"
+        },
+        {
+          "id": "areaCode.getInfo#[27]",
+          "args": [
+            27
+          ],
+          "expect": {
+            "returns": {
+              "areaCode": 27,
+              "stateCode": "ES",
+              "stateName": "Espírito Santo",
+              "regionCode": "SE",
+              "regionName": "Sudeste",
+              "stateCodes": [
+                "ES"
+              ]
+            }
+          },
+          "note": "an area code of every state"
+        },
+        {
+          "id": "areaCode.getInfo#[98]",
+          "args": [
+            98
+          ],
+          "expect": {
+            "returns": {
+              "areaCode": 98,
+              "stateCode": "MA",
+              "stateName": "Maranhão",
+              "regionCode": "NE",
+              "regionName": "Nordeste",
+              "stateCodes": [
+                "MA"
+              ]
+            }
+          },
+          "note": "an area code of every state"
+        },
+        {
+          "id": "areaCode.getInfo#[65]",
+          "args": [
+            65
+          ],
+          "expect": {
+            "returns": {
+              "areaCode": 65,
+              "stateCode": "MT",
+              "stateName": "Mato Grosso",
+              "regionCode": "CO",
+              "regionName": "Centro-Oeste",
+              "stateCodes": [
+                "MT"
+              ]
+            }
+          },
+          "note": "an area code of every state"
+        },
+        {
+          "id": "areaCode.getInfo#[67]",
+          "args": [
+            67
+          ],
+          "expect": {
+            "returns": {
+              "areaCode": 67,
+              "stateCode": "MS",
+              "stateName": "Mato Grosso do Sul",
+              "regionCode": "CO",
+              "regionName": "Centro-Oeste",
+              "stateCodes": [
+                "MS"
+              ]
+            }
+          },
+          "note": "an area code of every state"
+        },
+        {
+          "id": "areaCode.getInfo#[31]",
+          "args": [
+            31
+          ],
+          "expect": {
+            "returns": {
+              "areaCode": 31,
+              "stateCode": "MG",
+              "stateName": "Minas Gerais",
+              "regionCode": "SE",
+              "regionName": "Sudeste",
+              "stateCodes": [
+                "MG"
+              ]
+            }
+          },
+          "note": "an area code of every state"
+        },
+        {
+          "id": "areaCode.getInfo#[91]",
+          "args": [
+            91
+          ],
+          "expect": {
+            "returns": {
+              "areaCode": 91,
+              "stateCode": "PA",
+              "stateName": "Pará",
+              "regionCode": "N",
+              "regionName": "Norte",
+              "stateCodes": [
+                "PA"
+              ]
+            }
+          },
+          "note": "an area code of every state"
+        },
+        {
+          "id": "areaCode.getInfo#[83]",
+          "args": [
+            83
+          ],
+          "expect": {
+            "returns": {
+              "areaCode": 83,
+              "stateCode": "PB",
+              "stateName": "Paraíba",
+              "regionCode": "NE",
+              "regionName": "Nordeste",
+              "stateCodes": [
+                "PB"
+              ]
+            }
+          },
+          "note": "an area code of every state"
+        },
+        {
+          "id": "areaCode.getInfo#[41]",
+          "args": [
+            41
+          ],
+          "expect": {
+            "returns": {
+              "areaCode": 41,
+              "stateCode": "PR",
+              "stateName": "Paraná",
+              "regionCode": "S",
+              "regionName": "Sul",
+              "stateCodes": [
+                "PR"
+              ]
+            }
+          },
+          "note": "an area code of every state"
+        },
+        {
+          "id": "areaCode.getInfo#[81]",
+          "args": [
+            81
+          ],
+          "expect": {
+            "returns": {
+              "areaCode": 81,
+              "stateCode": "PE",
+              "stateName": "Pernambuco",
+              "regionCode": "NE",
+              "regionName": "Nordeste",
+              "stateCodes": [
+                "PE"
+              ]
+            }
+          },
+          "note": "an area code of every state"
+        },
+        {
+          "id": "areaCode.getInfo#[86]",
+          "args": [
+            86
+          ],
+          "expect": {
+            "returns": {
+              "areaCode": 86,
+              "stateCode": "PI",
+              "stateName": "Piauí",
+              "regionCode": "NE",
+              "regionName": "Nordeste",
+              "stateCodes": [
+                "PI"
+              ]
+            }
+          },
+          "note": "an area code of every state"
+        },
+        {
+          "id": "areaCode.getInfo#[21]",
+          "args": [
+            21
+          ],
+          "expect": {
+            "returns": {
+              "areaCode": 21,
+              "stateCode": "RJ",
+              "stateName": "Rio de Janeiro",
+              "regionCode": "SE",
+              "regionName": "Sudeste",
+              "stateCodes": [
+                "RJ"
+              ]
+            }
+          },
+          "note": "an area code of every state"
+        },
+        {
+          "id": "areaCode.getInfo#[84]",
+          "args": [
+            84
+          ],
+          "expect": {
+            "returns": {
+              "areaCode": 84,
+              "stateCode": "RN",
+              "stateName": "Rio Grande do Norte",
+              "regionCode": "NE",
+              "regionName": "Nordeste",
+              "stateCodes": [
+                "RN"
+              ]
+            }
+          },
+          "note": "an area code of every state"
+        },
+        {
+          "id": "areaCode.getInfo#[51]",
+          "args": [
+            51
+          ],
+          "expect": {
+            "returns": {
+              "areaCode": 51,
+              "stateCode": "RS",
+              "stateName": "Rio Grande do Sul",
+              "regionCode": "S",
+              "regionName": "Sul",
+              "stateCodes": [
+                "RS"
+              ]
+            }
+          },
+          "note": "an area code of every state"
+        },
+        {
+          "id": "areaCode.getInfo#[69]",
+          "args": [
+            69
+          ],
+          "expect": {
+            "returns": {
+              "areaCode": 69,
+              "stateCode": "RO",
+              "stateName": "Rondônia",
+              "regionCode": "N",
+              "regionName": "Norte",
+              "stateCodes": [
+                "RO"
+              ]
+            }
+          },
+          "note": "an area code of every state"
+        },
+        {
+          "id": "areaCode.getInfo#[95]",
+          "args": [
+            95
+          ],
+          "expect": {
+            "returns": {
+              "areaCode": 95,
+              "stateCode": "RR",
+              "stateName": "Roraima",
+              "regionCode": "N",
+              "regionName": "Norte",
+              "stateCodes": [
+                "RR"
+              ]
+            }
+          },
+          "note": "an area code of every state"
+        },
+        {
+          "id": "areaCode.getInfo#[79]",
+          "args": [
+            79
+          ],
+          "expect": {
+            "returns": {
+              "areaCode": 79,
+              "stateCode": "SE",
+              "stateName": "Sergipe",
+              "regionCode": "NE",
+              "regionName": "Nordeste",
+              "stateCodes": [
+                "SE"
+              ]
+            }
+          },
+          "note": "an area code of every state"
+        },
+        {
+          "id": "areaCode.getInfo#[63]",
+          "args": [
+            63
+          ],
+          "expect": {
+            "returns": {
+              "areaCode": 63,
+              "stateCode": "TO",
+              "stateName": "Tocantins",
+              "regionCode": "N",
+              "regionName": "Norte",
+              "stateCodes": [
+                "TO"
+              ]
+            }
+          },
+          "note": "an area code of every state"
+        },
+        {
+          "id": "areaCode.getInfo#[62]",
+          "args": [
+            62
+          ],
+          "expect": {
+            "returns": {
+              "areaCode": 62,
+              "stateCode": "GO",
+              "stateName": "Goiás",
+              "regionCode": "CO",
+              "regionName": "Centro-Oeste",
+              "stateCodes": [
+                "GO"
+              ]
+            }
+          },
+          "note": "an area code used by more than one state, or the second one of a state"
+        },
+        {
+          "id": "areaCode.getInfo#[49]",
+          "args": [
+            49
+          ],
+          "expect": {
+            "returns": {
+              "areaCode": 49,
+              "stateCode": "SC",
+              "stateName": "Santa Catarina",
+              "regionCode": "S",
+              "regionName": "Sul",
+              "stateCodes": [
+                "SC",
+                "PR"
+              ]
+            }
+          },
+          "note": "an area code used by more than one state, or the second one of a state"
+        },
+        {
+          "id": "areaCode.getInfo#[87]",
+          "args": [
+            87
+          ],
+          "expect": {
+            "returns": {
+              "areaCode": 87,
+              "stateCode": "PE",
+              "stateName": "Pernambuco",
+              "regionCode": "NE",
+              "regionName": "Nordeste",
+              "stateCodes": [
+                "PE"
+              ]
+            }
+          },
+          "note": "an area code used by more than one state, or the second one of a state"
+        },
+        {
+          "id": "areaCode.getInfo#[97]",
+          "args": [
+            97
+          ],
+          "expect": {
+            "returns": {
+              "areaCode": 97,
+              "stateCode": "AM",
+              "stateName": "Amazonas",
+              "regionCode": "N",
+              "regionName": "Norte",
+              "stateCodes": [
+                "AM"
+              ]
+            }
+          },
+          "note": "an area code used by more than one state, or the second one of a state"
         }
       ]
     },
@@ -655,6 +1189,269 @@
             ]
           },
           "note": "JavaScript docs example"
+        },
+        {
+          "id": "areaCode.listByState#[\"AL\"]",
+          "args": [
+            "AL"
+          ],
+          "expect": {
+            "returns": [
+              82
+            ]
+          },
+          "note": "every state"
+        },
+        {
+          "id": "areaCode.listByState#[\"AP\"]",
+          "args": [
+            "AP"
+          ],
+          "expect": {
+            "returns": [
+              96
+            ]
+          },
+          "note": "every state"
+        },
+        {
+          "id": "areaCode.listByState#[\"AM\"]",
+          "args": [
+            "AM"
+          ],
+          "expect": {
+            "returns": [
+              92,
+              97
+            ]
+          },
+          "note": "every state"
+        },
+        {
+          "id": "areaCode.listByState#[\"BA\"]",
+          "args": [
+            "BA"
+          ],
+          "expect": {
+            "returns": [
+              71,
+              73,
+              74,
+              75,
+              77
+            ]
+          },
+          "note": "every state"
+        },
+        {
+          "id": "areaCode.listByState#[\"CE\"]",
+          "args": [
+            "CE"
+          ],
+          "expect": {
+            "returns": [
+              85,
+              88
+            ]
+          },
+          "note": "every state"
+        },
+        {
+          "id": "areaCode.listByState#[\"ES\"]",
+          "args": [
+            "ES"
+          ],
+          "expect": {
+            "returns": [
+              27,
+              28
+            ]
+          },
+          "note": "every state"
+        },
+        {
+          "id": "areaCode.listByState#[\"MA\"]",
+          "args": [
+            "MA"
+          ],
+          "expect": {
+            "returns": [
+              98,
+              99
+            ]
+          },
+          "note": "every state"
+        },
+        {
+          "id": "areaCode.listByState#[\"MT\"]",
+          "args": [
+            "MT"
+          ],
+          "expect": {
+            "returns": [
+              65,
+              66
+            ]
+          },
+          "note": "every state"
+        },
+        {
+          "id": "areaCode.listByState#[\"MS\"]",
+          "args": [
+            "MS"
+          ],
+          "expect": {
+            "returns": [
+              67
+            ]
+          },
+          "note": "every state"
+        },
+        {
+          "id": "areaCode.listByState#[\"MG\"]",
+          "args": [
+            "MG"
+          ],
+          "expect": {
+            "returns": [
+              31,
+              32,
+              33,
+              34,
+              35,
+              37,
+              38
+            ]
+          },
+          "note": "every state"
+        },
+        {
+          "id": "areaCode.listByState#[\"PA\"]",
+          "args": [
+            "PA"
+          ],
+          "expect": {
+            "returns": [
+              91,
+              93,
+              94
+            ]
+          },
+          "note": "every state"
+        },
+        {
+          "id": "areaCode.listByState#[\"PB\"]",
+          "args": [
+            "PB"
+          ],
+          "expect": {
+            "returns": [
+              83
+            ]
+          },
+          "note": "every state"
+        },
+        {
+          "id": "areaCode.listByState#[\"PI\"]",
+          "args": [
+            "PI"
+          ],
+          "expect": {
+            "returns": [
+              86,
+              89
+            ]
+          },
+          "note": "every state"
+        },
+        {
+          "id": "areaCode.listByState#[\"RJ\"]",
+          "args": [
+            "RJ"
+          ],
+          "expect": {
+            "returns": [
+              21,
+              22,
+              24
+            ]
+          },
+          "note": "every state"
+        },
+        {
+          "id": "areaCode.listByState#[\"RN\"]",
+          "args": [
+            "RN"
+          ],
+          "expect": {
+            "returns": [
+              84
+            ]
+          },
+          "note": "every state"
+        },
+        {
+          "id": "areaCode.listByState#[\"RS\"]",
+          "args": [
+            "RS"
+          ],
+          "expect": {
+            "returns": [
+              51,
+              53,
+              54,
+              55
+            ]
+          },
+          "note": "every state"
+        },
+        {
+          "id": "areaCode.listByState#[\"RO\"]",
+          "args": [
+            "RO"
+          ],
+          "expect": {
+            "returns": [
+              69
+            ]
+          },
+          "note": "every state"
+        },
+        {
+          "id": "areaCode.listByState#[\"RR\"]",
+          "args": [
+            "RR"
+          ],
+          "expect": {
+            "returns": [
+              95
+            ]
+          },
+          "note": "every state"
+        },
+        {
+          "id": "areaCode.listByState#[\"SE\"]",
+          "args": [
+            "SE"
+          ],
+          "expect": {
+            "returns": [
+              79
+            ]
+          },
+          "note": "every state"
+        },
+        {
+          "id": "areaCode.listByState#[\"TO\"]",
+          "args": [
+            "TO"
+          ],
+          "expect": {
+            "returns": [
+              63
+            ]
+          },
+          "note": "every state"
         }
       ]
     }

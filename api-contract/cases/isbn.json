@@ -159,6 +159,26 @@
             "returns": "978-607-68-0000-3"
           },
           "note": "RangeMessage of 2026-12-28 (javascript#661) gives 978-607-68 a registrant of 2 digits"
+        },
+        {
+          "id": "isbn.format#[\"9781060500006\"]",
+          "args": [
+            "9781060500006"
+          ],
+          "expect": {
+            "returns": ""
+          },
+          "note": "a valid ISBN of a registration group or registrant range nobody has"
+        },
+        {
+          "id": "isbn.format#[\"9791200500001\"]",
+          "args": [
+            "9791200500001"
+          ],
+          "expect": {
+            "returns": ""
+          },
+          "note": "a valid ISBN of a registration group or registrant range nobody has"
         }
       ]
     },
@@ -434,6 +454,56 @@
             }
           },
           "note": "RangeMessage of 2026-12-28 (javascript#661) gives 978-607-68 a registrant of 2 digits"
+        },
+        {
+          "id": "isbn.getInfo#[\"9799999999990\"]",
+          "args": [
+            "9799999999990"
+          ],
+          "expect": {
+            "returns": null
+          },
+          "note": "a valid ISBN of a registration group or registrant range nobody has"
+        },
+        {
+          "id": "isbn.getInfo#[\"9786999999990\"]",
+          "args": [
+            "9786999999990"
+          ],
+          "expect": {
+            "returns": null
+          },
+          "note": "a valid ISBN of a registration group or registrant range nobody has"
+        },
+        {
+          "id": "isbn.getInfo#[\"9789999999991\"]",
+          "args": [
+            "9789999999991"
+          ],
+          "expect": {
+            "returns": null
+          },
+          "note": "a valid ISBN of a registration group or registrant range nobody has"
+        },
+        {
+          "id": "isbn.getInfo#[\"9781060500006\"]",
+          "args": [
+            "9781060500006"
+          ],
+          "expect": {
+            "returns": null
+          },
+          "note": "a valid ISBN of a registration group or registrant range nobody has"
+        },
+        {
+          "id": "isbn.getInfo#[\"9791200500001\"]",
+          "args": [
+            "9791200500001"
+          ],
+          "expect": {
+            "returns": null
+          },
+          "note": "a valid ISBN of a registration group or registrant range nobody has"
         }
       ]
     },

@@ -163,6 +163,422 @@
             "returns": null
           },
           "note": "from the maintainer briefing, #596: `0x1` is read as the digits 01, which is no state"
+        },
+        {
+          "id": "state.getByIbgeCode#[12]",
+          "args": [
+            12
+          ],
+          "expect": {
+            "returns": {
+              "code": "AC",
+              "name": "Acre",
+              "regionCode": "N",
+              "regionName": "Norte",
+              "ibgeCode": 12
+            }
+          },
+          "note": "every state"
+        },
+        {
+          "id": "state.getByIbgeCode#[27]",
+          "args": [
+            27
+          ],
+          "expect": {
+            "returns": {
+              "code": "AL",
+              "name": "Alagoas",
+              "regionCode": "NE",
+              "regionName": "Nordeste",
+              "ibgeCode": 27
+            }
+          },
+          "note": "every state"
+        },
+        {
+          "id": "state.getByIbgeCode#[16]",
+          "args": [
+            16
+          ],
+          "expect": {
+            "returns": {
+              "code": "AP",
+              "name": "Amapá",
+              "regionCode": "N",
+              "regionName": "Norte",
+              "ibgeCode": 16
+            }
+          },
+          "note": "every state"
+        },
+        {
+          "id": "state.getByIbgeCode#[13]",
+          "args": [
+            13
+          ],
+          "expect": {
+            "returns": {
+              "code": "AM",
+              "name": "Amazonas",
+              "regionCode": "N",
+              "regionName": "Norte",
+              "ibgeCode": 13
+            }
+          },
+          "note": "every state"
+        },
+        {
+          "id": "state.getByIbgeCode#[29]",
+          "args": [
+            29
+          ],
+          "expect": {
+            "returns": {
+              "code": "BA",
+              "name": "Bahia",
+              "regionCode": "NE",
+              "regionName": "Nordeste",
+              "ibgeCode": 29
+            }
+          },
+          "note": "every state"
+        },
+        {
+          "id": "state.getByIbgeCode#[23]",
+          "args": [
+            23
+          ],
+          "expect": {
+            "returns": {
+              "code": "CE",
+              "name": "Ceará",
+              "regionCode": "NE",
+              "regionName": "Nordeste",
+              "ibgeCode": 23
+            }
+          },
+          "note": "every state"
+        },
+        {
+          "id": "state.getByIbgeCode#[53]",
+          "args": [
+            53
+          ],
+          "expect": {
+            "returns": {
+              "code": "DF",
+              "name": "Distrito Federal",
+              "regionCode": "CO",
+              "regionName": "Centro-Oeste",
+              "ibgeCode": 53
+            }
+          },
+          "note": "every state"
+        },
+        {
+          "id": "state.getByIbgeCode#[32]",
+          "args": [
+            32
+          ],
+          "expect": {
+            "returns": {
+              "code": "ES",
+              "name": "Espírito Santo",
+              "regionCode": "SE",
+              "regionName": "Sudeste",
+              "ibgeCode": 32
+            }
+          },
+          "note": "every state"
+        },
+        {
+          "id": "state.getByIbgeCode#[52]",
+          "args": [
+            52
+          ],
+          "expect": {
+            "returns": {
+              "code": "GO",
+              "name": "Goiás",
+              "regionCode": "CO",
+              "regionName": "Centro-Oeste",
+              "ibgeCode": 52
+            }
+          },
+          "note": "every state"
+        },
+        {
+          "id": "state.getByIbgeCode#[21]",
+          "args": [
+            21
+          ],
+          "expect": {
+            "returns": {
+              "code": "MA",
+              "name": "Maranhão",
+              "regionCode": "NE",
+              "regionName": "Nordeste",
+              "ibgeCode": 21
+            }
+          },
+          "note": "every state"
+        },
+        {
+          "id": "state.getByIbgeCode#[51]",
+          "args": [
+            51
+          ],
+          "expect": {
+            "returns": {
+              "code": "MT",
+              "name": "Mato Grosso",
+              "regionCode": "CO",
+              "regionName": "Centro-Oeste",
+              "ibgeCode": 51
+            }
+          },
+          "note": "every state"
+        },
+        {
+          "id": "state.getByIbgeCode#[50]",
+          "args": [
+            50
+          ],
+          "expect": {
+            "returns": {
+              "code": "MS",
+              "name": "Mato Grosso do Sul",
+              "regionCode": "CO",
+              "regionName": "Centro-Oeste",
+              "ibgeCode": 50
+            }
+          },
+          "note": "every state"
+        },
+        {
+          "id": "state.getByIbgeCode#[31]",
+          "args": [
+            31
+          ],
+          "expect": {
+            "returns": {
+              "code": "MG",
+              "name": "Minas Gerais",
+              "regionCode": "SE",
+              "regionName": "Sudeste",
+              "ibgeCode": 31
+            }
+          },
+          "note": "every state"
+        },
+        {
+          "id": "state.getByIbgeCode#[15]",
+          "args": [
+            15
+          ],
+          "expect": {
+            "returns": {
+              "code": "PA",
+              "name": "Pará",
+              "regionCode": "N",
+              "regionName": "Norte",
+              "ibgeCode": 15
+            }
+          },
+          "note": "every state"
+        },
+        {
+          "id": "state.getByIbgeCode#[25]",
+          "args": [
+            25
+          ],
+          "expect": {
+            "returns": {
+              "code": "PB",
+              "name": "Paraíba",
+              "regionCode": "NE",
+              "regionName": "Nordeste",
+              "ibgeCode": 25
+            }
+          },
+          "note": "every state"
+        },
+        {
+          "id": "state.getByIbgeCode#[41]",
+          "args": [
+            41
+          ],
+          "expect": {
+            "returns": {
+              "code": "PR",
+              "name": "Paraná",
+              "regionCode": "S",
+              "regionName": "Sul",
+              "ibgeCode": 41
+            }
+          },
+          "note": "every state"
+        },
+        {
+          "id": "state.getByIbgeCode#[26]",
+          "args": [
+            26
+          ],
+          "expect": {
+            "returns": {
+              "code": "PE",
+              "name": "Pernambuco",
+              "regionCode": "NE",
+              "regionName": "Nordeste",
+              "ibgeCode": 26
+            }
+          },
+          "note": "every state"
+        },
+        {
+          "id": "state.getByIbgeCode#[22]",
+          "args": [
+            22
+          ],
+          "expect": {
+            "returns": {
+              "code": "PI",
+              "name": "Piauí",
+              "regionCode": "NE",
+              "regionName": "Nordeste",
+              "ibgeCode": 22
+            }
+          },
+          "note": "every state"
+        },
+        {
+          "id": "state.getByIbgeCode#[33]",
+          "args": [
+            33
+          ],
+          "expect": {
+            "returns": {
+              "code": "RJ",
+              "name": "Rio de Janeiro",
+              "regionCode": "SE",
+              "regionName": "Sudeste",
+              "ibgeCode": 33
+            }
+          },
+          "note": "every state"
+        },
+        {
+          "id": "state.getByIbgeCode#[24]",
+          "args": [
+            24
+          ],
+          "expect": {
+            "returns": {
+              "code": "RN",
+              "name": "Rio Grande do Norte",
+              "regionCode": "NE",
+              "regionName": "Nordeste",
+              "ibgeCode": 24
+            }
+          },
+          "note": "every state"
+        },
+        {
+          "id": "state.getByIbgeCode#[43]",
+          "args": [
+            43
+          ],
+          "expect": {
+            "returns": {
+              "code": "RS",
+              "name": "Rio Grande do Sul",
+              "regionCode": "S",
+              "regionName": "Sul",
+              "ibgeCode": 43
+            }
+          },
+          "note": "every state"
+        },
+        {
+          "id": "state.getByIbgeCode#[11]",
+          "args": [
+            11
+          ],
+          "expect": {
+            "returns": {
+              "code": "RO",
+              "name": "Rondônia",
+              "regionCode": "N",
+              "regionName": "Norte",
+              "ibgeCode": 11
+            }
+          },
+          "note": "every state"
+        },
+        {
+          "id": "state.getByIbgeCode#[14]",
+          "args": [
+            14
+          ],
+          "expect": {
+            "returns": {
+              "code": "RR",
+              "name": "Roraima",
+              "regionCode": "N",
+              "regionName": "Norte",
+              "ibgeCode": 14
+            }
+          },
+          "note": "every state"
+        },
+        {
+          "id": "state.getByIbgeCode#[42]",
+          "args": [
+            42
+          ],
+          "expect": {
+            "returns": {
+              "code": "SC",
+              "name": "Santa Catarina",
+              "regionCode": "S",
+              "regionName": "Sul",
+              "ibgeCode": 42
+            }
+          },
+          "note": "every state"
+        },
+        {
+          "id": "state.getByIbgeCode#[28]",
+          "args": [
+            28
+          ],
+          "expect": {
+            "returns": {
+              "code": "SE",
+              "name": "Sergipe",
+              "regionCode": "NE",
+              "regionName": "Nordeste",
+              "ibgeCode": 28
+            }
+          },
+          "note": "every state"
+        },
+        {
+          "id": "state.getByIbgeCode#[17]",
+          "args": [
+            17
+          ],
+          "expect": {
+            "returns": {
+              "code": "TO",
+              "name": "Tocantins",
+              "regionCode": "N",
+              "regionName": "Norte",
+              "ibgeCode": 17
+            }
+          },
+          "note": "every state"
         }
       ]
     },
@@ -356,6 +772,314 @@
             "returns": null
           },
           "note": "JavaScript's own test: should return null for a value that is not a string"
+        },
+        {
+          "id": "state.getCapital#[\"AC\"]",
+          "args": [
+            "AC"
+          ],
+          "expect": {
+            "returns": {
+              "code": "1200401",
+              "name": "Rio Branco",
+              "stateCode": "AC"
+            }
+          },
+          "note": "every state"
+        },
+        {
+          "id": "state.getCapital#[\"AL\"]",
+          "args": [
+            "AL"
+          ],
+          "expect": {
+            "returns": {
+              "code": "2704302",
+              "name": "Maceió",
+              "stateCode": "AL"
+            }
+          },
+          "note": "every state"
+        },
+        {
+          "id": "state.getCapital#[\"AP\"]",
+          "args": [
+            "AP"
+          ],
+          "expect": {
+            "returns": {
+              "code": "1600303",
+              "name": "Macapá",
+              "stateCode": "AP"
+            }
+          },
+          "note": "every state"
+        },
+        {
+          "id": "state.getCapital#[\"AM\"]",
+          "args": [
+            "AM"
+          ],
+          "expect": {
+            "returns": {
+              "code": "1302603",
+              "name": "Manaus",
+              "stateCode": "AM"
+            }
+          },
+          "note": "every state"
+        },
+        {
+          "id": "state.getCapital#[\"BA\"]",
+          "args": [
+            "BA"
+          ],
+          "expect": {
+            "returns": {
+              "code": "2927408",
+              "name": "Salvador",
+              "stateCode": "BA"
+            }
+          },
+          "note": "every state"
+        },
+        {
+          "id": "state.getCapital#[\"CE\"]",
+          "args": [
+            "CE"
+          ],
+          "expect": {
+            "returns": {
+              "code": "2304400",
+              "name": "Fortaleza",
+              "stateCode": "CE"
+            }
+          },
+          "note": "every state"
+        },
+        {
+          "id": "state.getCapital#[\"ES\"]",
+          "args": [
+            "ES"
+          ],
+          "expect": {
+            "returns": {
+              "code": "3205309",
+              "name": "Vitória",
+              "stateCode": "ES"
+            }
+          },
+          "note": "every state"
+        },
+        {
+          "id": "state.getCapital#[\"GO\"]",
+          "args": [
+            "GO"
+          ],
+          "expect": {
+            "returns": {
+              "code": "5208707",
+              "name": "Goiânia",
+              "stateCode": "GO"
+            }
+          },
+          "note": "every state"
+        },
+        {
+          "id": "state.getCapital#[\"MA\"]",
+          "args": [
+            "MA"
+          ],
+          "expect": {
+            "returns": {
+              "code": "2111300",
+              "name": "São Luís",
+              "stateCode": "MA"
+            }
+          },
+          "note": "every state"
+        },
+        {
+          "id": "state.getCapital#[\"MT\"]",
+          "args": [
+            "MT"
+          ],
+          "expect": {
+            "returns": {
+              "code": "5103403",
+              "name": "Cuiabá",
+              "stateCode": "MT"
+            }
+          },
+          "note": "every state"
+        },
+        {
+          "id": "state.getCapital#[\"MS\"]",
+          "args": [
+            "MS"
+          ],
+          "expect": {
+            "returns": {
+              "code": "5002704",
+              "name": "Campo Grande",
+              "stateCode": "MS"
+            }
+          },
+          "note": "every state"
+        },
+        {
+          "id": "state.getCapital#[\"MG\"]",
+          "args": [
+            "MG"
+          ],
+          "expect": {
+            "returns": {
+              "code": "3106200",
+              "name": "Belo Horizonte",
+              "stateCode": "MG"
+            }
+          },
+          "note": "every state"
+        },
+        {
+          "id": "state.getCapital#[\"PA\"]",
+          "args": [
+            "PA"
+          ],
+          "expect": {
+            "returns": {
+              "code": "1501402",
+              "name": "Belém",
+              "stateCode": "PA"
+            }
+          },
+          "note": "every state"
+        },
+        {
+          "id": "state.getCapital#[\"PB\"]",
+          "args": [
+            "PB"
+          ],
+          "expect": {
+            "returns": {
+              "code": "2507507",
+              "name": "João Pessoa",
+              "stateCode": "PB"
+            }
+          },
+          "note": "every state"
+        },
+        {
+          "id": "state.getCapital#[\"PR\"]",
+          "args": [
+            "PR"
+          ],
+          "expect": {
+            "returns": {
+              "code": "4106902",
+              "name": "Curitiba",
+              "stateCode": "PR"
+            }
+          },
+          "note": "every state"
+        },
+        {
+          "id": "state.getCapital#[\"PI\"]",
+          "args": [
+            "PI"
+          ],
+          "expect": {
+            "returns": {
+              "code": "2211001",
+              "name": "Teresina",
+              "stateCode": "PI"
+            }
+          },
+          "note": "every state"
+        },
+        {
+          "id": "state.getCapital#[\"RJ\"]",
+          "args": [
+            "RJ"
+          ],
+          "expect": {
+            "returns": {
+              "code": "3304557",
+              "name": "Rio de Janeiro",
+              "stateCode": "RJ"
+            }
+          },
+          "note": "every state"
+        },
+        {
+          "id": "state.getCapital#[\"RN\"]",
+          "args": [
+            "RN"
+          ],
+          "expect": {
+            "returns": {
+              "code": "2408102",
+              "name": "Natal",
+              "stateCode": "RN"
+            }
+          },
+          "note": "every state"
+        },
+        {
+          "id": "state.getCapital#[\"RS\"]",
+          "args": [
+            "RS"
+          ],
+          "expect": {
+            "returns": {
+              "code": "4314902",
+              "name": "Porto Alegre",
+              "stateCode": "RS"
+            }
+          },
+          "note": "every state"
+        },
+        {
+          "id": "state.getCapital#[\"RO\"]",
+          "args": [
+            "RO"
+          ],
+          "expect": {
+            "returns": {
+              "code": "1100205",
+              "name": "Porto Velho",
+              "stateCode": "RO"
+            }
+          },
+          "note": "every state"
+        },
+        {
+          "id": "state.getCapital#[\"SC\"]",
+          "args": [
+            "SC"
+          ],
+          "expect": {
+            "returns": {
+              "code": "4205407",
+              "name": "Florianópolis",
+              "stateCode": "SC"
+            }
+          },
+          "note": "every state"
+        },
+        {
+          "id": "state.getCapital#[\"SE\"]",
+          "args": [
+            "SE"
+          ],
+          "expect": {
+            "returns": {
+              "code": "2800308",
+              "name": "Aracaju",
+              "stateCode": "SE"
+            }
+          },
+          "note": "every state"
         }
       ]
     },
@@ -563,6 +1287,226 @@
             "returns": null
           },
           "note": "JavaScript's own test: should return null for whitespace only"
+        },
+        {
+          "id": "state.getCodeByName#[\"Acre\"]",
+          "args": [
+            "Acre"
+          ],
+          "expect": {
+            "returns": "AC"
+          },
+          "note": "every state"
+        },
+        {
+          "id": "state.getCodeByName#[\"Alagoas\"]",
+          "args": [
+            "Alagoas"
+          ],
+          "expect": {
+            "returns": "AL"
+          },
+          "note": "every state"
+        },
+        {
+          "id": "state.getCodeByName#[\"Amapá\"]",
+          "args": [
+            "Amapá"
+          ],
+          "expect": {
+            "returns": "AP"
+          },
+          "note": "every state"
+        },
+        {
+          "id": "state.getCodeByName#[\"Amazonas\"]",
+          "args": [
+            "Amazonas"
+          ],
+          "expect": {
+            "returns": "AM"
+          },
+          "note": "every state"
+        },
+        {
+          "id": "state.getCodeByName#[\"Bahia\"]",
+          "args": [
+            "Bahia"
+          ],
+          "expect": {
+            "returns": "BA"
+          },
+          "note": "every state"
+        },
+        {
+          "id": "state.getCodeByName#[\"Ceará\"]",
+          "args": [
+            "Ceará"
+          ],
+          "expect": {
+            "returns": "CE"
+          },
+          "note": "every state"
+        },
+        {
+          "id": "state.getCodeByName#[\"Espírito Santo\"]",
+          "args": [
+            "Espírito Santo"
+          ],
+          "expect": {
+            "returns": "ES"
+          },
+          "note": "every state"
+        },
+        {
+          "id": "state.getCodeByName#[\"Goiás\"]",
+          "args": [
+            "Goiás"
+          ],
+          "expect": {
+            "returns": "GO"
+          },
+          "note": "every state"
+        },
+        {
+          "id": "state.getCodeByName#[\"Maranhão\"]",
+          "args": [
+            "Maranhão"
+          ],
+          "expect": {
+            "returns": "MA"
+          },
+          "note": "every state"
+        },
+        {
+          "id": "state.getCodeByName#[\"Mato Grosso do Sul\"]",
+          "args": [
+            "Mato Grosso do Sul"
+          ],
+          "expect": {
+            "returns": "MS"
+          },
+          "note": "every state"
+        },
+        {
+          "id": "state.getCodeByName#[\"Minas Gerais\"]",
+          "args": [
+            "Minas Gerais"
+          ],
+          "expect": {
+            "returns": "MG"
+          },
+          "note": "every state"
+        },
+        {
+          "id": "state.getCodeByName#[\"Pará\"]",
+          "args": [
+            "Pará"
+          ],
+          "expect": {
+            "returns": "PA"
+          },
+          "note": "every state"
+        },
+        {
+          "id": "state.getCodeByName#[\"Paraíba\"]",
+          "args": [
+            "Paraíba"
+          ],
+          "expect": {
+            "returns": "PB"
+          },
+          "note": "every state"
+        },
+        {
+          "id": "state.getCodeByName#[\"Paraná\"]",
+          "args": [
+            "Paraná"
+          ],
+          "expect": {
+            "returns": "PR"
+          },
+          "note": "every state"
+        },
+        {
+          "id": "state.getCodeByName#[\"Pernambuco\"]",
+          "args": [
+            "Pernambuco"
+          ],
+          "expect": {
+            "returns": "PE"
+          },
+          "note": "every state"
+        },
+        {
+          "id": "state.getCodeByName#[\"Piauí\"]",
+          "args": [
+            "Piauí"
+          ],
+          "expect": {
+            "returns": "PI"
+          },
+          "note": "every state"
+        },
+        {
+          "id": "state.getCodeByName#[\"Rio de Janeiro\"]",
+          "args": [
+            "Rio de Janeiro"
+          ],
+          "expect": {
+            "returns": "RJ"
+          },
+          "note": "every state"
+        },
+        {
+          "id": "state.getCodeByName#[\"Rondônia\"]",
+          "args": [
+            "Rondônia"
+          ],
+          "expect": {
+            "returns": "RO"
+          },
+          "note": "every state"
+        },
+        {
+          "id": "state.getCodeByName#[\"Roraima\"]",
+          "args": [
+            "Roraima"
+          ],
+          "expect": {
+            "returns": "RR"
+          },
+          "note": "every state"
+        },
+        {
+          "id": "state.getCodeByName#[\"Santa Catarina\"]",
+          "args": [
+            "Santa Catarina"
+          ],
+          "expect": {
+            "returns": "SC"
+          },
+          "note": "every state"
+        },
+        {
+          "id": "state.getCodeByName#[\"Sergipe\"]",
+          "args": [
+            "Sergipe"
+          ],
+          "expect": {
+            "returns": "SE"
+          },
+          "note": "every state"
+        },
+        {
+          "id": "state.getCodeByName#[\"Tocantins\"]",
+          "args": [
+            "Tocantins"
+          ],
+          "expect": {
+            "returns": "TO"
+          },
+          "note": "every state"
         }
       ]
     },
@@ -662,6 +1606,256 @@
             "returns": null
           },
           "note": "JavaScript's own test: should return null for whitespace only"
+        },
+        {
+          "id": "state.getNameByCode#[\"AC\"]",
+          "args": [
+            "AC"
+          ],
+          "expect": {
+            "returns": "Acre"
+          },
+          "note": "every state"
+        },
+        {
+          "id": "state.getNameByCode#[\"AL\"]",
+          "args": [
+            "AL"
+          ],
+          "expect": {
+            "returns": "Alagoas"
+          },
+          "note": "every state"
+        },
+        {
+          "id": "state.getNameByCode#[\"AP\"]",
+          "args": [
+            "AP"
+          ],
+          "expect": {
+            "returns": "Amapá"
+          },
+          "note": "every state"
+        },
+        {
+          "id": "state.getNameByCode#[\"AM\"]",
+          "args": [
+            "AM"
+          ],
+          "expect": {
+            "returns": "Amazonas"
+          },
+          "note": "every state"
+        },
+        {
+          "id": "state.getNameByCode#[\"BA\"]",
+          "args": [
+            "BA"
+          ],
+          "expect": {
+            "returns": "Bahia"
+          },
+          "note": "every state"
+        },
+        {
+          "id": "state.getNameByCode#[\"CE\"]",
+          "args": [
+            "CE"
+          ],
+          "expect": {
+            "returns": "Ceará"
+          },
+          "note": "every state"
+        },
+        {
+          "id": "state.getNameByCode#[\"ES\"]",
+          "args": [
+            "ES"
+          ],
+          "expect": {
+            "returns": "Espírito Santo"
+          },
+          "note": "every state"
+        },
+        {
+          "id": "state.getNameByCode#[\"GO\"]",
+          "args": [
+            "GO"
+          ],
+          "expect": {
+            "returns": "Goiás"
+          },
+          "note": "every state"
+        },
+        {
+          "id": "state.getNameByCode#[\"MA\"]",
+          "args": [
+            "MA"
+          ],
+          "expect": {
+            "returns": "Maranhão"
+          },
+          "note": "every state"
+        },
+        {
+          "id": "state.getNameByCode#[\"MT\"]",
+          "args": [
+            "MT"
+          ],
+          "expect": {
+            "returns": "Mato Grosso"
+          },
+          "note": "every state"
+        },
+        {
+          "id": "state.getNameByCode#[\"MS\"]",
+          "args": [
+            "MS"
+          ],
+          "expect": {
+            "returns": "Mato Grosso do Sul"
+          },
+          "note": "every state"
+        },
+        {
+          "id": "state.getNameByCode#[\"MG\"]",
+          "args": [
+            "MG"
+          ],
+          "expect": {
+            "returns": "Minas Gerais"
+          },
+          "note": "every state"
+        },
+        {
+          "id": "state.getNameByCode#[\"PA\"]",
+          "args": [
+            "PA"
+          ],
+          "expect": {
+            "returns": "Pará"
+          },
+          "note": "every state"
+        },
+        {
+          "id": "state.getNameByCode#[\"PB\"]",
+          "args": [
+            "PB"
+          ],
+          "expect": {
+            "returns": "Paraíba"
+          },
+          "note": "every state"
+        },
+        {
+          "id": "state.getNameByCode#[\"PR\"]",
+          "args": [
+            "PR"
+          ],
+          "expect": {
+            "returns": "Paraná"
+          },
+          "note": "every state"
+        },
+        {
+          "id": "state.getNameByCode#[\"PE\"]",
+          "args": [
+            "PE"
+          ],
+          "expect": {
+            "returns": "Pernambuco"
+          },
+          "note": "every state"
+        },
+        {
+          "id": "state.getNameByCode#[\"PI\"]",
+          "args": [
+            "PI"
+          ],
+          "expect": {
+            "returns": "Piauí"
+          },
+          "note": "every state"
+        },
+        {
+          "id": "state.getNameByCode#[\"RJ\"]",
+          "args": [
+            "RJ"
+          ],
+          "expect": {
+            "returns": "Rio de Janeiro"
+          },
+          "note": "every state"
+        },
+        {
+          "id": "state.getNameByCode#[\"RN\"]",
+          "args": [
+            "RN"
+          ],
+          "expect": {
+            "returns": "Rio Grande do Norte"
+          },
+          "note": "every state"
+        },
+        {
+          "id": "state.getNameByCode#[\"RS\"]",
+          "args": [
+            "RS"
+          ],
+          "expect": {
+            "returns": "Rio Grande do Sul"
+          },
+          "note": "every state"
+        },
+        {
+          "id": "state.getNameByCode#[\"RO\"]",
+          "args": [
+            "RO"
+          ],
+          "expect": {
+            "returns": "Rondônia"
+          },
+          "note": "every state"
+        },
+        {
+          "id": "state.getNameByCode#[\"RR\"]",
+          "args": [
+            "RR"
+          ],
+          "expect": {
+            "returns": "Roraima"
+          },
+          "note": "every state"
+        },
+        {
+          "id": "state.getNameByCode#[\"SC\"]",
+          "args": [
+            "SC"
+          ],
+          "expect": {
+            "returns": "Santa Catarina"
+          },
+          "note": "every state"
+        },
+        {
+          "id": "state.getNameByCode#[\"SE\"]",
+          "args": [
+            "SE"
+          ],
+          "expect": {
+            "returns": "Sergipe"
+          },
+          "note": "every state"
+        },
+        {
+          "id": "state.getNameByCode#[\"TO\"]",
+          "args": [
+            "TO"
+          ],
+          "expect": {
+            "returns": "Tocantins"
+          },
+          "note": "every state"
         }
       ]
     },

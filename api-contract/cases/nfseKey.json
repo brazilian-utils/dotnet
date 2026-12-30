@@ -420,6 +420,531 @@
             "returns": null
           },
           "note": "from the JS docs and code"
+        },
+        {
+          "id": "nfseKey.getInfo#[\"12004012258716523000119000000000001226011234567836\"]",
+          "args": [
+            "12004012258716523000119000000000001226011234567836"
+          ],
+          "expect": {
+            "returns": {
+              "municipalityCode": "1200401",
+              "stateCode": "AC",
+              "generatorEnvironment": 2,
+              "taxIdType": "cnpj",
+              "taxId": "58716523000119",
+              "number": 12,
+              "year": 2026,
+              "month": 1,
+              "code": "123456783",
+              "checkDigit": 6
+            }
+          },
+          "note": "a municipality of every state"
+        },
+        {
+          "id": "nfseKey.getInfo#[\"27043022258716523000119000000000001226011234567830\"]",
+          "args": [
+            "27043022258716523000119000000000001226011234567830"
+          ],
+          "expect": {
+            "returns": {
+              "municipalityCode": "2704302",
+              "stateCode": "AL",
+              "generatorEnvironment": 2,
+              "taxIdType": "cnpj",
+              "taxId": "58716523000119",
+              "number": 12,
+              "year": 2026,
+              "month": 1,
+              "code": "123456783",
+              "checkDigit": 0
+            }
+          },
+          "note": "a municipality of every state"
+        },
+        {
+          "id": "nfseKey.getInfo#[\"16003032258716523000119000000000001226011234567831\"]",
+          "args": [
+            "16003032258716523000119000000000001226011234567831"
+          ],
+          "expect": {
+            "returns": {
+              "municipalityCode": "1600303",
+              "stateCode": "AP",
+              "generatorEnvironment": 2,
+              "taxIdType": "cnpj",
+              "taxId": "58716523000119",
+              "number": 12,
+              "year": 2026,
+              "month": 1,
+              "code": "123456783",
+              "checkDigit": 1
+            }
+          },
+          "note": "a municipality of every state"
+        },
+        {
+          "id": "nfseKey.getInfo#[\"13026032258716523000119000000000001226011234567837\"]",
+          "args": [
+            "13026032258716523000119000000000001226011234567837"
+          ],
+          "expect": {
+            "returns": {
+              "municipalityCode": "1302603",
+              "stateCode": "AM",
+              "generatorEnvironment": 2,
+              "taxIdType": "cnpj",
+              "taxId": "58716523000119",
+              "number": 12,
+              "year": 2026,
+              "month": 1,
+              "code": "123456783",
+              "checkDigit": 7
+            }
+          },
+          "note": "a municipality of every state"
+        },
+        {
+          "id": "nfseKey.getInfo#[\"29274082258716523000119000000000001226011234567832\"]",
+          "args": [
+            "29274082258716523000119000000000001226011234567832"
+          ],
+          "expect": {
+            "returns": {
+              "municipalityCode": "2927408",
+              "stateCode": "BA",
+              "generatorEnvironment": 2,
+              "taxIdType": "cnpj",
+              "taxId": "58716523000119",
+              "number": 12,
+              "year": 2026,
+              "month": 1,
+              "code": "123456783",
+              "checkDigit": 2
+            }
+          },
+          "note": "a municipality of every state"
+        },
+        {
+          "id": "nfseKey.getInfo#[\"23044002258716523000119000000000001226011234567834\"]",
+          "args": [
+            "23044002258716523000119000000000001226011234567834"
+          ],
+          "expect": {
+            "returns": {
+              "municipalityCode": "2304400",
+              "stateCode": "CE",
+              "generatorEnvironment": 2,
+              "taxIdType": "cnpj",
+              "taxId": "58716523000119",
+              "number": 12,
+              "year": 2026,
+              "month": 1,
+              "code": "123456783",
+              "checkDigit": 4
+            }
+          },
+          "note": "a municipality of every state"
+        },
+        {
+          "id": "nfseKey.getInfo#[\"53001082258716523000119000000000001226011234567831\"]",
+          "args": [
+            "53001082258716523000119000000000001226011234567831"
+          ],
+          "expect": {
+            "returns": {
+              "municipalityCode": "5300108",
+              "stateCode": "DF",
+              "generatorEnvironment": 2,
+              "taxIdType": "cnpj",
+              "taxId": "58716523000119",
+              "number": 12,
+              "year": 2026,
+              "month": 1,
+              "code": "123456783",
+              "checkDigit": 1
+            }
+          },
+          "note": "a municipality of every state"
+        },
+        {
+          "id": "nfseKey.getInfo#[\"32053092258716523000119000000000001226011234567837\"]",
+          "args": [
+            "32053092258716523000119000000000001226011234567837"
+          ],
+          "expect": {
+            "returns": {
+              "municipalityCode": "3205309",
+              "stateCode": "ES",
+              "generatorEnvironment": 2,
+              "taxIdType": "cnpj",
+              "taxId": "58716523000119",
+              "number": 12,
+              "year": 2026,
+              "month": 1,
+              "code": "123456783",
+              "checkDigit": 7
+            }
+          },
+          "note": "a municipality of every state"
+        },
+        {
+          "id": "nfseKey.getInfo#[\"52087072258716523000119000000000001226011234567830\"]",
+          "args": [
+            "52087072258716523000119000000000001226011234567830"
+          ],
+          "expect": {
+            "returns": {
+              "municipalityCode": "5208707",
+              "stateCode": "GO",
+              "generatorEnvironment": 2,
+              "taxIdType": "cnpj",
+              "taxId": "58716523000119",
+              "number": 12,
+              "year": 2026,
+              "month": 1,
+              "code": "123456783",
+              "checkDigit": 0
+            }
+          },
+          "note": "a municipality of every state"
+        },
+        {
+          "id": "nfseKey.getInfo#[\"21113002258716523000119000000000001226011234567838\"]",
+          "args": [
+            "21113002258716523000119000000000001226011234567838"
+          ],
+          "expect": {
+            "returns": {
+              "municipalityCode": "2111300",
+              "stateCode": "MA",
+              "generatorEnvironment": 2,
+              "taxIdType": "cnpj",
+              "taxId": "58716523000119",
+              "number": 12,
+              "year": 2026,
+              "month": 1,
+              "code": "123456783",
+              "checkDigit": 8
+            }
+          },
+          "note": "a municipality of every state"
+        },
+        {
+          "id": "nfseKey.getInfo#[\"51034032258716523000119000000000001226011234567830\"]",
+          "args": [
+            "51034032258716523000119000000000001226011234567830"
+          ],
+          "expect": {
+            "returns": {
+              "municipalityCode": "5103403",
+              "stateCode": "MT",
+              "generatorEnvironment": 2,
+              "taxIdType": "cnpj",
+              "taxId": "58716523000119",
+              "number": 12,
+              "year": 2026,
+              "month": 1,
+              "code": "123456783",
+              "checkDigit": 0
+            }
+          },
+          "note": "a municipality of every state"
+        },
+        {
+          "id": "nfseKey.getInfo#[\"50027042258716523000119000000000001226011234567835\"]",
+          "args": [
+            "50027042258716523000119000000000001226011234567835"
+          ],
+          "expect": {
+            "returns": {
+              "municipalityCode": "5002704",
+              "stateCode": "MS",
+              "generatorEnvironment": 2,
+              "taxIdType": "cnpj",
+              "taxId": "58716523000119",
+              "number": 12,
+              "year": 2026,
+              "month": 1,
+              "code": "123456783",
+              "checkDigit": 5
+            }
+          },
+          "note": "a municipality of every state"
+        },
+        {
+          "id": "nfseKey.getInfo#[\"31062002258716523000119000000000001226011234567837\"]",
+          "args": [
+            "31062002258716523000119000000000001226011234567837"
+          ],
+          "expect": {
+            "returns": {
+              "municipalityCode": "3106200",
+              "stateCode": "MG",
+              "generatorEnvironment": 2,
+              "taxIdType": "cnpj",
+              "taxId": "58716523000119",
+              "number": 12,
+              "year": 2026,
+              "month": 1,
+              "code": "123456783",
+              "checkDigit": 7
+            }
+          },
+          "note": "a municipality of every state"
+        },
+        {
+          "id": "nfseKey.getInfo#[\"15014022258716523000119000000000001226011234567831\"]",
+          "args": [
+            "15014022258716523000119000000000001226011234567831"
+          ],
+          "expect": {
+            "returns": {
+              "municipalityCode": "1501402",
+              "stateCode": "PA",
+              "generatorEnvironment": 2,
+              "taxIdType": "cnpj",
+              "taxId": "58716523000119",
+              "number": 12,
+              "year": 2026,
+              "month": 1,
+              "code": "123456783",
+              "checkDigit": 1
+            }
+          },
+          "note": "a municipality of every state"
+        },
+        {
+          "id": "nfseKey.getInfo#[\"25075072258716523000119000000000001226011234567838\"]",
+          "args": [
+            "25075072258716523000119000000000001226011234567838"
+          ],
+          "expect": {
+            "returns": {
+              "municipalityCode": "2507507",
+              "stateCode": "PB",
+              "generatorEnvironment": 2,
+              "taxIdType": "cnpj",
+              "taxId": "58716523000119",
+              "number": 12,
+              "year": 2026,
+              "month": 1,
+              "code": "123456783",
+              "checkDigit": 8
+            }
+          },
+          "note": "a municipality of every state"
+        },
+        {
+          "id": "nfseKey.getInfo#[\"41069022258716523000119000000000001226011234567830\"]",
+          "args": [
+            "41069022258716523000119000000000001226011234567830"
+          ],
+          "expect": {
+            "returns": {
+              "municipalityCode": "4106902",
+              "stateCode": "PR",
+              "generatorEnvironment": 2,
+              "taxIdType": "cnpj",
+              "taxId": "58716523000119",
+              "number": 12,
+              "year": 2026,
+              "month": 1,
+              "code": "123456783",
+              "checkDigit": 0
+            }
+          },
+          "note": "a municipality of every state"
+        },
+        {
+          "id": "nfseKey.getInfo#[\"26116062258716523000119000000000001226011234567839\"]",
+          "args": [
+            "26116062258716523000119000000000001226011234567839"
+          ],
+          "expect": {
+            "returns": {
+              "municipalityCode": "2611606",
+              "stateCode": "PE",
+              "generatorEnvironment": 2,
+              "taxIdType": "cnpj",
+              "taxId": "58716523000119",
+              "number": 12,
+              "year": 2026,
+              "month": 1,
+              "code": "123456783",
+              "checkDigit": 9
+            }
+          },
+          "note": "a municipality of every state"
+        },
+        {
+          "id": "nfseKey.getInfo#[\"22110012258716523000119000000000001226011234567832\"]",
+          "args": [
+            "22110012258716523000119000000000001226011234567832"
+          ],
+          "expect": {
+            "returns": {
+              "municipalityCode": "2211001",
+              "stateCode": "PI",
+              "generatorEnvironment": 2,
+              "taxIdType": "cnpj",
+              "taxId": "58716523000119",
+              "number": 12,
+              "year": 2026,
+              "month": 1,
+              "code": "123456783",
+              "checkDigit": 2
+            }
+          },
+          "note": "a municipality of every state"
+        },
+        {
+          "id": "nfseKey.getInfo#[\"33045572258716523000119000000000001226011234567839\"]",
+          "args": [
+            "33045572258716523000119000000000001226011234567839"
+          ],
+          "expect": {
+            "returns": {
+              "municipalityCode": "3304557",
+              "stateCode": "RJ",
+              "generatorEnvironment": 2,
+              "taxIdType": "cnpj",
+              "taxId": "58716523000119",
+              "number": 12,
+              "year": 2026,
+              "month": 1,
+              "code": "123456783",
+              "checkDigit": 9
+            }
+          },
+          "note": "a municipality of every state"
+        },
+        {
+          "id": "nfseKey.getInfo#[\"24081022258716523000119000000000001226011234567830\"]",
+          "args": [
+            "24081022258716523000119000000000001226011234567830"
+          ],
+          "expect": {
+            "returns": {
+              "municipalityCode": "2408102",
+              "stateCode": "RN",
+              "generatorEnvironment": 2,
+              "taxIdType": "cnpj",
+              "taxId": "58716523000119",
+              "number": 12,
+              "year": 2026,
+              "month": 1,
+              "code": "123456783",
+              "checkDigit": 0
+            }
+          },
+          "note": "a municipality of every state"
+        },
+        {
+          "id": "nfseKey.getInfo#[\"11002052258716523000119000000000001226011234567830\"]",
+          "args": [
+            "11002052258716523000119000000000001226011234567830"
+          ],
+          "expect": {
+            "returns": {
+              "municipalityCode": "1100205",
+              "stateCode": "RO",
+              "generatorEnvironment": 2,
+              "taxIdType": "cnpj",
+              "taxId": "58716523000119",
+              "number": 12,
+              "year": 2026,
+              "month": 1,
+              "code": "123456783",
+              "checkDigit": 0
+            }
+          },
+          "note": "a municipality of every state"
+        },
+        {
+          "id": "nfseKey.getInfo#[\"14001002258716523000119000000000001226011234567830\"]",
+          "args": [
+            "14001002258716523000119000000000001226011234567830"
+          ],
+          "expect": {
+            "returns": {
+              "municipalityCode": "1400100",
+              "stateCode": "RR",
+              "generatorEnvironment": 2,
+              "taxIdType": "cnpj",
+              "taxId": "58716523000119",
+              "number": 12,
+              "year": 2026,
+              "month": 1,
+              "code": "123456783",
+              "checkDigit": 0
+            }
+          },
+          "note": "a municipality of every state"
+        },
+        {
+          "id": "nfseKey.getInfo#[\"42054072258716523000119000000000001226011234567837\"]",
+          "args": [
+            "42054072258716523000119000000000001226011234567837"
+          ],
+          "expect": {
+            "returns": {
+              "municipalityCode": "4205407",
+              "stateCode": "SC",
+              "generatorEnvironment": 2,
+              "taxIdType": "cnpj",
+              "taxId": "58716523000119",
+              "number": 12,
+              "year": 2026,
+              "month": 1,
+              "code": "123456783",
+              "checkDigit": 7
+            }
+          },
+          "note": "a municipality of every state"
+        },
+        {
+          "id": "nfseKey.getInfo#[\"28003082258716523000119000000000001226011234567835\"]",
+          "args": [
+            "28003082258716523000119000000000001226011234567835"
+          ],
+          "expect": {
+            "returns": {
+              "municipalityCode": "2800308",
+              "stateCode": "SE",
+              "generatorEnvironment": 2,
+              "taxIdType": "cnpj",
+              "taxId": "58716523000119",
+              "number": 12,
+              "year": 2026,
+              "month": 1,
+              "code": "123456783",
+              "checkDigit": 5
+            }
+          },
+          "note": "a municipality of every state"
+        },
+        {
+          "id": "nfseKey.getInfo#[\"17210002258716523000119000000000001226011234567830\"]",
+          "args": [
+            "17210002258716523000119000000000001226011234567830"
+          ],
+          "expect": {
+            "returns": {
+              "municipalityCode": "1721000",
+              "stateCode": "TO",
+              "generatorEnvironment": 2,
+              "taxIdType": "cnpj",
+              "taxId": "58716523000119",
+              "number": 12,
+              "year": 2026,
+              "month": 1,
+              "code": "123456783",
+              "checkDigit": 0
+            }
+          },
+          "note": "a municipality of every state"
         }
       ]
     },

@@ -310,6 +310,45 @@
           "expect": {
             "returns": "um milhão e duzentas"
           }
+        },
+        {
+          "id": "number.convertToWords#[2,{\"gender\":\"masculine\"}]",
+          "args": [
+            2,
+            {
+              "gender": "masculine"
+            }
+          ],
+          "expect": {
+            "returns": "dois"
+          },
+          "note": "the default gender"
+        },
+        {
+          "id": "number.convertToWords#[201,{\"gender\":\"masculine\"}]",
+          "args": [
+            201,
+            {
+              "gender": "masculine"
+            }
+          ],
+          "expect": {
+            "returns": "duzentos e um"
+          },
+          "note": "the default gender"
+        },
+        {
+          "id": "number.convertToWords#[2,{\"gender\":\"other\"}]",
+          "args": [
+            2,
+            {
+              "gender": "other"
+            }
+          ],
+          "expect": {
+            "returns": "dois"
+          },
+          "note": "an unknown gender is ignored"
         }
       ]
     }
