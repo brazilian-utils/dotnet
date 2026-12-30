@@ -16,6 +16,7 @@
     <Compile Include="Cest.fs" />
     <Compile Include="Cid10.fs" />
     <Compile Include="ClassTrib.fs" />
+    <Compile Include="Isbn.fs" />
     <Compile Include="Nbs.fs" />
     <Compile Include="Ncm.fs" />
     <Compile Include="ServiceItem.fs" />

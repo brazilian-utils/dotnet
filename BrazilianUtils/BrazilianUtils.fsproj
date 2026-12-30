@@ -41,6 +41,8 @@
         <Compile Include="LegalNature.fs" />
         <Compile Include="Text.fs" />
         <Compile Include="NumberWords.fs" />
+        <Compile Include="Gtin.fs" />
+        <Compile Include="Isbn.fs" />
         <Compile Include="CreditCard.fs" />
         <Compile Include="Vin.fs" />
         <Compile Include="Cid10.fs" />
@@ -75,6 +77,9 @@
         </EmbeddedResource>
         <EmbeddedResource Include="Data\ncm.json">
             <LogicalName>ncm.json</LogicalName>
+        </EmbeddedResource>
+        <EmbeddedResource Include="Data\isbn-ranges.json">
+            <LogicalName>isbn-ranges.json</LogicalName>
         </EmbeddedResource>
         <EmbeddedResource Include="Data\municipalities.json">
             <LogicalName>municipalities.json</LogicalName>
