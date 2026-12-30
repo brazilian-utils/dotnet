@@ -158,6 +158,8 @@ let shouldNotInflectMillionsInTheFeminine () =
 let shouldReadCurrencyEndingInPunctuation (texto: string) (valor: float) (formatado: string) =
     Assert.Equal(valor, Currency.ParseWithOptions texto None)
     Assert.Equal(formatado, Currency.FormatWithOptions texto None None)
+    Assert.Equal(valor, Currency.Parse texto)
+    Assert.Equal(formatado, Currency.Format texto)
 
 [<Theory>]
 [<InlineData("fulano ltda-me", "Fulano LTDA-ME")>]
@@ -170,6 +172,7 @@ let shouldReadCurrencyEndingInPunctuation (texto: string) (valor: float) (format
 [<InlineData("não-me-toque", "Não-Me-Toque")>]
 let shouldKeepMeAfterDesignation (texto: string) (esperado: string) =
     Assert.Equal(esperado, Text.CapitalizeWithOptions texto None None)
+    Assert.Equal(esperado, Text.Capitalize texto)
 
 [<Fact>]
 let shouldKeepMeAfterDesignationOutOfTheList () =
