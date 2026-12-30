@@ -37,7 +37,7 @@ let private compararNomes : string -> string -> int =
 let GetByCode (code: obj) : MunicipalityInfo option =
     let texto =
         match code with
-        | :? string as s -> OnlyNumbers s
+        | :? string as s -> apenasDigitos s
         | :? int as i -> string i
         | :? int64 as i -> string i
         | _ -> ""
