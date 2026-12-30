@@ -1487,6 +1487,18 @@ dotnet run --project BrazilianUtils.DataGenerator -- bank  # only the given ones
 - The CEP ranges of each state (Correios), the capitals and the regions (IBGE) are maintained by hand in `Cep.fs` and `State.fs`.
 - The retired legal nature codes are maintained by hand in `LegalNature.fs`, from the [CONCLA correspondences](https://concla.ibge.gov.br/classificacoes/correspondencias/natureza-juridica.html).
 
+## Contract cases
+
+The tests also run the [contract cases](https://github.com/brazilian-utils/docs), shared by every brazilian-utils library. They live in `api-contract` and must not be edited here.
+
+```bash
+dotnet test BrazilianUtils.Tests --filter "FullyQualifiedName~ApiContractTests"
+```
+
+- `ApiContractTests.fs` maps each function of the contract to the function of this library. A new function needs a line there.
+- `api-contract/skip.json` lists the cases that do not run, with the reason. With `API_CONTRACT_NO_SKIP=1`, all of them run.
+- The CEP lookups over the network only run with `API_CONTRACT_NETWORK=1`.
+
 ## License
 
 This project is open source and available under the [MIT License](LICENSE).

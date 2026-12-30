@@ -53,6 +53,7 @@
     <Compile Include="DataGeneratorTests.fs" />
     <Compile Include="PhoneTests.fs" />
     <Compile Include="WithOptionsTests.fs" />
+    <Compile Include="ApiContractTests.fs" />
   </ItemGroup>
 
   <ItemGroup>
