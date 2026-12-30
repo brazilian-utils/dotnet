@@ -324,6 +324,132 @@
             }
           },
           "note": "JavaScript's own test: should return the fields for an interdiction act, book code 9 of the revoked Provimento CNJ nº 3/2009"
+        },
+        {
+          "id": "certidao.getInfo#[\"10453901552013300012021000012310\"]",
+          "args": [
+            "10453901552013300012021000012310"
+          ],
+          "expect": {
+            "returns": {
+              "registryCns": "104539",
+              "acervo": "01",
+              "service": "55",
+              "year": 2013,
+              "type": "religious-marriage",
+              "typeCode": 3,
+              "book": "00012",
+              "page": "021",
+              "term": "0000123",
+              "checkDigits": "10"
+            }
+          },
+          "note": "book code 3: religious-marriage"
+        },
+        {
+          "id": "certidao.getInfo#[\"10453901552013400012021000012365\"]",
+          "args": [
+            "10453901552013400012021000012365"
+          ],
+          "expect": {
+            "returns": {
+              "registryCns": "104539",
+              "acervo": "01",
+              "service": "55",
+              "year": 2013,
+              "type": "death",
+              "typeCode": 4,
+              "book": "00012",
+              "page": "021",
+              "term": "0000123",
+              "checkDigits": "65"
+            }
+          },
+          "note": "book code 4: death"
+        },
+        {
+          "id": "certidao.getInfo#[\"10453901552013500012021000012301\"]",
+          "args": [
+            "10453901552013500012021000012301"
+          ],
+          "expect": {
+            "returns": {
+              "registryCns": "104539",
+              "acervo": "01",
+              "service": "55",
+              "year": 2013,
+              "type": "stillbirth",
+              "typeCode": 5,
+              "book": "00012",
+              "page": "021",
+              "term": "0000123",
+              "checkDigits": "01"
+            }
+          },
+          "note": "book code 5: stillbirth"
+        },
+        {
+          "id": "certidao.getInfo#[\"10453901552013600012021000012354\"]",
+          "args": [
+            "10453901552013600012021000012354"
+          ],
+          "expect": {
+            "returns": {
+              "registryCns": "104539",
+              "acervo": "01",
+              "service": "55",
+              "year": 2013,
+              "type": "banns",
+              "typeCode": 6,
+              "book": "00012",
+              "page": "021",
+              "term": "0000123",
+              "checkDigits": "54"
+            }
+          },
+          "note": "book code 6: banns"
+        },
+        {
+          "id": "certidao.getInfo#[\"10453901552013700012021000012315\"]",
+          "args": [
+            "10453901552013700012021000012315"
+          ],
+          "expect": {
+            "returns": {
+              "registryCns": "104539",
+              "acervo": "01",
+              "service": "55",
+              "year": 2013,
+              "type": "other",
+              "typeCode": 7,
+              "book": "00012",
+              "page": "021",
+              "term": "0000123",
+              "checkDigits": "15"
+            }
+          },
+          "note": "book code 7: other"
+        },
+        {
+          "id": "certidao.getInfo#[\"10453902552013100012021000012302\"]",
+          "args": [
+            "10453902552013100012021000012302"
+          ],
+          "expect": {
+            "returns": {
+              "registryCns": "104539",
+              "acervo": "02",
+              "service": "55",
+              "year": 2013,
+              "type": "birth",
+              "typeCode": 1,
+              "book": "00012",
+              "page": "021",
+              "term": "0000123",
+              "checkDigits": "02"
+            }
+          },
+          "note": "acervo 02, the first one the serventia absorbed"
         }
       ]
     },
@@ -755,6 +881,148 @@
             "returns": true
           },
           "note": "an accept that is not a list is ignored"
+        },
+        {
+          "id": "certidao.isValid#[\"10453901552013200012021000012376\",{\"accept\":[\"marriage\"]}]",
+          "args": [
+            "10453901552013200012021000012376",
+            {
+              "accept": [
+                "marriage"
+              ]
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "accept reads marriage"
+        },
+        {
+          "id": "certidao.isValid#[\"10453901552013300012021000012310\",{\"accept\":[\"religious-marriage\"]}]",
+          "args": [
+            "10453901552013300012021000012310",
+            {
+              "accept": [
+                "religious-marriage"
+              ]
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "accept reads religious-marriage"
+        },
+        {
+          "id": "certidao.isValid#[\"10453901552013500012021000012301\",{\"accept\":[\"stillbirth\"]}]",
+          "args": [
+            "10453901552013500012021000012301",
+            {
+              "accept": [
+                "stillbirth"
+              ]
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "accept reads stillbirth"
+        },
+        {
+          "id": "certidao.isValid#[\"10453901552013600012021000012354\",{\"accept\":[\"banns\"]}]",
+          "args": [
+            "10453901552013600012021000012354",
+            {
+              "accept": [
+                "banns"
+              ]
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "accept reads banns"
+        },
+        {
+          "id": "certidao.isValid#[\"10453901552013300012021000012310\",{\"accept\":[\"marriage\"]}]",
+          "args": [
+            "10453901552013300012021000012310",
+            {
+              "accept": [
+                "marriage"
+              ]
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "a religious marriage is not the marriage type"
+        },
+        {
+          "id": "certidao.isValid#[\"10453901552013100012021000012321\",{\"accept\":[\"nope\"]}]",
+          "args": [
+            "10453901552013100012021000012321",
+            {
+              "accept": [
+                "nope"
+              ]
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "an unknown type in accept matches no certidão; the known ones still count"
+        },
+        {
+          "id": "certidao.isValid#[\"10453901552013100012021000012321\",{\"accept\":[\"nope\",\"birth\"]}]",
+          "args": [
+            "10453901552013100012021000012321",
+            {
+              "accept": [
+                "nope",
+                "birth"
+              ]
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "an unknown type in accept matches no certidão; the known ones still count"
+        },
+        {
+          "id": "certidao.isValid#[\"10453901552013100012021000012321\",{\"accept\":null}]",
+          "args": [
+            "10453901552013100012021000012321",
+            {
+              "accept": null
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "an accept that is not a list is ignored"
+        },
+        {
+          "id": "certidao.isValid#[\"10453901552013100012021000012321\",{\"accept\":{}}]",
+          "args": [
+            "10453901552013100012021000012321",
+            {
+              "accept": {}
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "an accept that is not a list is ignored"
+        },
+        {
+          "id": "certidao.isValid#[null]",
+          "args": [
+            null
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "a value that is not a string"
         }
       ]
     },

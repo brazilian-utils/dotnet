@@ -529,6 +529,16 @@
             "returns": true
           },
           "note": "JavaScript's own test: should return true when is a valid email with subdomain"
+        },
+        {
+          "id": "email.isValid#[null]",
+          "args": [
+            null
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "a value that is not a string"
         }
       ]
     }

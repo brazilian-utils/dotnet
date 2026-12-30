@@ -1032,6 +1032,699 @@
             "returns": null
           },
           "note": "JavaScript's own test: when boleto is not a string, never undefined, as every other getter answers"
+        },
+        {
+          "id": "boleto.getInfo#[\"00190000090114971860168524522114675860000102656\",{\"referenceDate\":{\"$date\":\"2025-06-15\"}}]",
+          "args": [
+            "00190000090114971860168524522114675860000102656",
+            {
+              "referenceDate": {
+                "$date": "2025-06-15"
+              }
+            }
+          ],
+          "expect": {
+            "returns": {
+              "amount": 102656,
+              "expirationDate": "2018-07-15",
+              "bankCode": "001"
+            }
+          },
+          "note": "JavaScript's own test: when boleto is valid without mask"
+        },
+        {
+          "id": "boleto.getInfo#[\"0019000009 01149.718601 68524.522114 6 75860000102656\",{\"referenceDate\":{\"$date\":\"2025-06-15\"}}]",
+          "args": [
+            "0019000009 01149.718601 68524.522114 6 75860000102656",
+            {
+              "referenceDate": {
+                "$date": "2025-06-15"
+              }
+            }
+          ],
+          "expect": {
+            "returns": {
+              "amount": 102656,
+              "expirationDate": "2018-07-15",
+              "bankCode": "001"
+            }
+          },
+          "note": "JavaScript's own test: when boleto is valid with mask"
+        },
+        {
+          "id": "boleto.getInfo#[\"00196758600001026560000001149718606852452211\",{\"referenceDate\":{\"$date\":\"2025-06-15\"}}]",
+          "args": [
+            "00196758600001026560000001149718606852452211",
+            {
+              "referenceDate": {
+                "$date": "2025-06-15"
+              }
+            }
+          ],
+          "expect": {
+            "returns": {
+              "amount": 102656,
+              "expirationDate": "2018-07-15",
+              "bankCode": "001"
+            }
+          },
+          "note": "JavaScript's own test: the barcode gives the same fields as the linha digitável"
+        },
+        {
+          "id": "boleto.getInfo#[\"00196758600000000000000001149718606852452211\",{\"referenceDate\":{\"$date\":\"2025-06-15\"}}]",
+          "args": [
+            "00196758600000000000000001149718606852452211",
+            {
+              "referenceDate": {
+                "$date": "2025-06-15"
+              }
+            }
+          ],
+          "expect": {
+            "returns": {
+              "amount": 0,
+              "expirationDate": "2018-07-15",
+              "bankCode": "001"
+            }
+          },
+          "note": "JavaScript's own test: a barcode with an all zero amount"
+        },
+        {
+          "id": "boleto.getInfo#[\"00190000090114971860168524522114100000000102656\",{\"referenceDate\":{\"$date\":\"2025-06-15\"}}]",
+          "args": [
+            "00190000090114971860168524522114100000000102656",
+            {
+              "referenceDate": {
+                "$date": "2025-06-15"
+              }
+            }
+          ],
+          "expect": {
+            "returns": {
+              "amount": 102656,
+              "expirationDate": null,
+              "bankCode": "001"
+            }
+          },
+          "note": "JavaScript's own test: no fator de vencimento"
+        },
+        {
+          "id": "boleto.getInfo#[\"00190000090114971860168524522114209990000102656\",{\"referenceDate\":{\"$date\":\"2025-06-15\"}}]",
+          "args": [
+            "00190000090114971860168524522114209990000102656",
+            {
+              "referenceDate": {
+                "$date": "2025-06-15"
+              }
+            }
+          ],
+          "expect": {
+            "returns": {
+              "amount": 102656,
+              "expirationDate": null,
+              "bankCode": "001"
+            }
+          },
+          "note": "JavaScript's own test: a fator that starts with zero is no due date"
+        },
+        {
+          "id": "boleto.getInfo#[\"00190000090114971860168524522114210000000102656\",{\"referenceDate\":{\"$date\":\"2025-06-15\"}}]",
+          "args": [
+            "00190000090114971860168524522114210000000102656",
+            {
+              "referenceDate": {
+                "$date": "2025-06-15"
+              }
+            }
+          ],
+          "expect": {
+            "returns": {
+              "amount": 102656,
+              "expirationDate": "2025-02-22",
+              "bankCode": "001"
+            }
+          },
+          "note": "JavaScript's own test: fator 1000 is 22/02/2025, the first day of the new cycle"
+        },
+        {
+          "id": "boleto.getInfo#[\"00190000090114971860168524522114810010000102656\",{\"referenceDate\":{\"$date\":\"2025-06-15\"}}]",
+          "args": [
+            "00190000090114971860168524522114810010000102656",
+            {
+              "referenceDate": {
+                "$date": "2025-06-15"
+              }
+            }
+          ],
+          "expect": {
+            "returns": {
+              "amount": 102656,
+              "expirationDate": "2025-02-23",
+              "bankCode": "001"
+            }
+          },
+          "note": "JavaScript's own test: fator 1001 is 23/02/2025"
+        },
+        {
+          "id": "boleto.getInfo#[\"00190000090114971860168524522114799990000102656\",{\"referenceDate\":{\"$date\":\"2025-06-15\"}}]",
+          "args": [
+            "00190000090114971860168524522114799990000102656",
+            {
+              "referenceDate": {
+                "$date": "2025-06-15"
+              }
+            }
+          ],
+          "expect": {
+            "returns": {
+              "amount": 102656,
+              "expirationDate": "2025-02-21",
+              "bankCode": "001"
+            }
+          },
+          "note": "JavaScript's own test: fator 9999 is 21/02/2025, the last day of the old cycle"
+        },
+        {
+          "id": "boleto.getInfo#[\"00190000090114971860168524522114576540000102656\",{\"referenceDate\":{\"$date\":\"2025-06-15\"}}]",
+          "args": [
+            "00190000090114971860168524522114576540000102656",
+            {
+              "referenceDate": {
+                "$date": "2025-06-15"
+              }
+            }
+          ],
+          "expect": {
+            "returns": {
+              "amount": 102656,
+              "expirationDate": "2018-09-21",
+              "bankCode": "001"
+            }
+          },
+          "note": "JavaScript's own test: a mid cycle fator"
+        },
+        {
+          "id": "boleto.getInfo#[\"00190000090114971860168524522114489990000102656\",{\"referenceDate\":{\"$date\":\"2025-06-15\"}}]",
+          "args": [
+            "00190000090114971860168524522114489990000102656",
+            {
+              "referenceDate": {
+                "$date": "2025-06-15"
+              }
+            }
+          ],
+          "expect": {
+            "returns": {
+              "amount": 102656,
+              "expirationDate": "2022-05-28",
+              "bankCode": "001"
+            }
+          },
+          "note": "JavaScript's own test: a mid cycle fator"
+        },
+        {
+          "id": "boleto.getInfo#[\"00190000090114971860168524522114350000000102656\",{\"referenceDate\":{\"$date\":\"2025-06-15\"}}]",
+          "args": [
+            "00190000090114971860168524522114350000000102656",
+            {
+              "referenceDate": {
+                "$date": "2025-06-15"
+              }
+            }
+          ],
+          "expect": {
+            "returns": {
+              "amount": 102656,
+              "expirationDate": "2036-02-05",
+              "bankCode": "001"
+            }
+          },
+          "note": "JavaScript's own test: a mid cycle fator"
+        },
+        {
+          "id": "boleto.getInfo#[\"00190000090114971860168524522114210000000102656\",{\"referenceDate\":{\"$date\":\"2000-07-01\"}}]",
+          "args": [
+            "00190000090114971860168524522114210000000102656",
+            {
+              "referenceDate": {
+                "$date": "2000-07-01"
+              }
+            }
+          ],
+          "expect": {
+            "returns": {
+              "amount": 102656,
+              "expirationDate": "2000-07-03",
+              "bankCode": "001"
+            }
+          },
+          "note": "JavaScript's own test: before the restart, fator 1000 is of the old cycle"
+        },
+        {
+          "id": "boleto.getInfo#[\"00190000090114971860168524522114466140000102656\",{\"referenceDate\":{\"$date\":\"2025-06-15\"}}]",
+          "args": [
+            "00190000090114971860168524522114466140000102656",
+            {
+              "referenceDate": {
+                "$date": "2025-06-15"
+              }
+            }
+          ],
+          "expect": {
+            "returns": {
+              "amount": 102656,
+              "expirationDate": "2015-11-16",
+              "bankCode": "001"
+            }
+          },
+          "note": "JavaScript's own test: neither date is inside the window, so the nearer one is used"
+        },
+        {
+          "id": "boleto.getInfo#[\"00190000090114971860168524522114210000000102656\",{\"referenceDate\":{\"$date\":\"2011-06-16\"}}]",
+          "args": [
+            "00190000090114971860168524522114210000000102656",
+            {
+              "referenceDate": {
+                "$date": "2011-06-16"
+              }
+            }
+          ],
+          "expect": {
+            "returns": {
+              "amount": 102656,
+              "expirationDate": "2025-02-22",
+              "bankCode": "001"
+            }
+          },
+          "note": "JavaScript's own test: the date inside the window wins over the nearer one"
+        },
+        {
+          "id": "boleto.getInfo#[\"00190000090114971860168524522114210000000102656\",{\"referenceDate\":{\"$date\":\"1985-06-12\"}}]",
+          "args": [
+            "00190000090114971860168524522114210000000102656",
+            {
+              "referenceDate": {
+                "$date": "1985-06-12"
+              }
+            }
+          ],
+          "expect": {
+            "returns": {
+              "amount": 102656,
+              "expirationDate": "2000-07-03",
+              "bankCode": "001"
+            }
+          },
+          "note": "JavaScript's own test: exactly 5500 days ahead is inside the window"
+        },
+        {
+          "id": "boleto.getInfo#[\"00190000090114971860168524522114970000000102656\",{\"referenceDate\":{\"$date\":\"2000-01-01\"}}]",
+          "args": [
+            "00190000090114971860168524522114970000000102656",
+            {
+              "referenceDate": {
+                "$date": "2000-01-01"
+              }
+            }
+          ],
+          "expect": {
+            "returns": {
+              "amount": 102656,
+              "expirationDate": "2016-12-06",
+              "bankCode": "001"
+            }
+          },
+          "note": "JavaScript's own test: never a date before 07/10/1997"
+        },
+        {
+          "id": "boleto.getInfo#[\"00190000090114971860168524522114488410000102656\",{\"referenceDate\":{\"$date\":\"2000-01-01\"}}]",
+          "args": [
+            "00190000090114971860168524522114488410000102656",
+            {
+              "referenceDate": {
+                "$date": "2000-01-01"
+              }
+            }
+          ],
+          "expect": {
+            "returns": {
+              "amount": 102656,
+              "expirationDate": "2021-12-21",
+              "bankCode": "001"
+            }
+          },
+          "note": "JavaScript's own test: never a date before 07/10/1997"
+        },
+        {
+          "id": "boleto.getInfo#[\"00190000090114971860168524522114799990000102656\",{\"referenceDate\":{\"$date\":\"2000-01-01\"}}]",
+          "args": [
+            "00190000090114971860168524522114799990000102656",
+            {
+              "referenceDate": {
+                "$date": "2000-01-01"
+              }
+            }
+          ],
+          "expect": {
+            "returns": {
+              "amount": 102656,
+              "expirationDate": "2025-02-21",
+              "bankCode": "001"
+            }
+          },
+          "note": "JavaScript's own test: never a date before 07/10/1997"
+        },
+        {
+          "id": "boleto.getInfo#[\"00190000090114971860168524522114350000000102656\",{\"referenceDate\":{\"$date\":\"2026-09-29\"}}]",
+          "args": [
+            "00190000090114971860168524522114350000000102656",
+            {
+              "referenceDate": {
+                "$date": "2026-09-29"
+              }
+            }
+          ],
+          "expect": {
+            "returns": {
+              "amount": 102656,
+              "expirationDate": "2036-02-05",
+              "bankCode": "001"
+            }
+          },
+          "note": "JavaScript's own test: a slip due long before the reference date is read as the next cycle"
+        },
+        {
+          "id": "boleto.getInfo#[\"00190000090114971860168524522114350000000102656\",{\"referenceDate\":{\"$date\":\"2015-01-01\"}}]",
+          "args": [
+            "00190000090114971860168524522114350000000102656",
+            {
+              "referenceDate": {
+                "$date": "2015-01-01"
+              }
+            }
+          ],
+          "expect": {
+            "returns": {
+              "amount": 102656,
+              "expirationDate": "2011-06-16",
+              "bankCode": "001"
+            }
+          },
+          "note": "JavaScript's own test: the same slip, with a reference date near its due date"
+        },
+        {
+          "id": "boleto.getInfo#[\"00190000090114971860168524522114210000000102656\"]",
+          "args": [
+            "00190000090114971860168524522114210000000102656"
+          ],
+          "expect": {
+            "returns": {
+              "amount": 102656,
+              "expirationDate": "2025-02-22",
+              "bankCode": "001"
+            }
+          },
+          "note": "without a referenceDate today is used: the same answer for any day from 2025 to 2033"
+        },
+        {
+          "id": "boleto.getInfo#[\"00190000090114971860168524522114799990000102656\"]",
+          "args": [
+            "00190000090114971860168524522114799990000102656"
+          ],
+          "expect": {
+            "returns": {
+              "amount": 102656,
+              "expirationDate": "2025-02-21",
+              "bankCode": "001"
+            }
+          },
+          "note": "without a referenceDate today is used: the same answer for any day from 2025 to 2033"
+        },
+        {
+          "id": "boleto.getInfo#[\"00190000090114971860168524522114810010000102656\"]",
+          "args": [
+            "00190000090114971860168524522114810010000102656"
+          ],
+          "expect": {
+            "returns": {
+              "amount": 102656,
+              "expirationDate": "2025-02-23",
+              "bankCode": "001"
+            }
+          },
+          "note": "without a referenceDate today is used: the same answer for any day from 2025 to 2033"
+        },
+        {
+          "id": "boleto.getInfo#[\"00190000090114971860168524522114210000000102656\",{\"referenceDate\":\"2000-07-01\"}]",
+          "args": [
+            "00190000090114971860168524522114210000000102656",
+            {
+              "referenceDate": "2000-07-01"
+            }
+          ],
+          "expect": {
+            "returns": {
+              "amount": 102656,
+              "expirationDate": "2025-02-22",
+              "bankCode": "001"
+            }
+          },
+          "note": "a referenceDate that is not a date is ignored and today is used"
+        },
+        {
+          "id": "boleto.getInfo#[\"00190000090114971860168524522114210000000102656\",{\"referenceDate\":null}]",
+          "args": [
+            "00190000090114971860168524522114210000000102656",
+            {
+              "referenceDate": null
+            }
+          ],
+          "expect": {
+            "returns": {
+              "amount": 102656,
+              "expirationDate": "2025-02-22",
+              "bankCode": "001"
+            }
+          },
+          "note": "a referenceDate that is not a date is ignored and today is used"
+        },
+        {
+          "id": "boleto.getInfo#[\"00190000090114971860168524522114210000000102656\",{\"referenceDate\":20000701}]",
+          "args": [
+            "00190000090114971860168524522114210000000102656",
+            {
+              "referenceDate": 20000701
+            }
+          ],
+          "expect": {
+            "returns": {
+              "amount": 102656,
+              "expirationDate": "2025-02-22",
+              "bankCode": "001"
+            }
+          },
+          "note": "a referenceDate that is not a date is ignored and today is used"
+        },
+        {
+          "id": "boleto.getInfo#[\"81640000000246100291100054603390069589506108\"]",
+          "args": [
+            "81640000000246100291100054603390069589506108"
+          ],
+          "expect": {
+            "returns": {
+              "amount": 2461,
+              "expirationDate": null,
+              "bankCode": "",
+              "type": "arrecadacao",
+              "segment": 1,
+              "value": 24.61,
+              "hasEffectiveValue": true
+            }
+          },
+          "note": "arrecadação of segment 1"
+        },
+        {
+          "id": "boleto.getInfo#[\"82630000000246100291100054603390069589506108\"]",
+          "args": [
+            "82630000000246100291100054603390069589506108"
+          ],
+          "expect": {
+            "returns": {
+              "amount": 2461,
+              "expirationDate": null,
+              "bankCode": "",
+              "type": "arrecadacao",
+              "segment": 2,
+              "value": 24.61,
+              "hasEffectiveValue": true
+            }
+          },
+          "note": "arrecadação of segment 2"
+        },
+        {
+          "id": "boleto.getInfo#[\"83620000000246100291100054603390069589506108\"]",
+          "args": [
+            "83620000000246100291100054603390069589506108"
+          ],
+          "expect": {
+            "returns": {
+              "amount": 2461,
+              "expirationDate": null,
+              "bankCode": "",
+              "type": "arrecadacao",
+              "segment": 3,
+              "value": 24.61,
+              "hasEffectiveValue": true
+            }
+          },
+          "note": "arrecadação of segment 3"
+        },
+        {
+          "id": "boleto.getInfo#[\"85600000000246100291100054603390069589506108\"]",
+          "args": [
+            "85600000000246100291100054603390069589506108"
+          ],
+          "expect": {
+            "returns": {
+              "amount": 2461,
+              "expirationDate": null,
+              "bankCode": "",
+              "type": "arrecadacao",
+              "segment": 5,
+              "value": 24.61,
+              "hasEffectiveValue": true
+            }
+          },
+          "note": "arrecadação of segment 5"
+        },
+        {
+          "id": "boleto.getInfo#[\"86690000000246100291100054603390069589506108\"]",
+          "args": [
+            "86690000000246100291100054603390069589506108"
+          ],
+          "expect": {
+            "returns": {
+              "amount": 2461,
+              "expirationDate": null,
+              "bankCode": "",
+              "type": "arrecadacao",
+              "segment": 6,
+              "value": 24.61,
+              "hasEffectiveValue": true
+            }
+          },
+          "note": "arrecadação of segment 6"
+        },
+        {
+          "id": "boleto.getInfo#[\"87680000000246100291100054603390069589506108\"]",
+          "args": [
+            "87680000000246100291100054603390069589506108"
+          ],
+          "expect": {
+            "returns": {
+              "amount": 2461,
+              "expirationDate": null,
+              "bankCode": "",
+              "type": "arrecadacao",
+              "segment": 7,
+              "value": 24.61,
+              "hasEffectiveValue": true
+            }
+          },
+          "note": "arrecadação of segment 7"
+        },
+        {
+          "id": "boleto.getInfo#[\"89660000000246100291100054603390069589506108\"]",
+          "args": [
+            "89660000000246100291100054603390069589506108"
+          ],
+          "expect": {
+            "returns": {
+              "amount": 2461,
+              "expirationDate": null,
+              "bankCode": "",
+              "type": "arrecadacao",
+              "segment": 9,
+              "value": 24.61,
+              "hasEffectiveValue": true
+            }
+          },
+          "note": "arrecadação of segment 9"
+        },
+        {
+          "id": "boleto.getInfo#[\"84870000000246100291100054603390069589506108\"]",
+          "args": [
+            "84870000000246100291100054603390069589506108"
+          ],
+          "expect": {
+            "returns": {
+              "amount": 2461,
+              "expirationDate": null,
+              "bankCode": "",
+              "type": "arrecadacao",
+              "segment": 4,
+              "value": 24.61,
+              "hasEffectiveValue": true
+            }
+          },
+          "note": "arrecadação with value identifier 8 (modulus 11)"
+        },
+        {
+          "id": "boleto.getInfo#[\"84950000000246100291100054603390069589506108\"]",
+          "args": [
+            "84950000000246100291100054603390069589506108"
+          ],
+          "expect": {
+            "returns": {
+              "amount": 2461,
+              "expirationDate": null,
+              "bankCode": "",
+              "type": "arrecadacao",
+              "segment": 4,
+              "value": 24.61,
+              "hasEffectiveValue": false
+            }
+          },
+          "note": "arrecadação with value identifier 9 (modulus 11)"
+        },
+        {
+          "id": "boleto.getInfo#[\"80650000000246100291100054603390069589506108\"]",
+          "args": [
+            "80650000000246100291100054603390069589506108"
+          ],
+          "expect": {
+            "returns": null
+          },
+          "note": "arrecadação segment 0 does not exist, even with a right check digit"
+        },
+        {
+          "id": "boleto.getInfo#[\"88670000000246100291100054603390069589506108\"]",
+          "args": [
+            "88670000000246100291100054603390069589506108"
+          ],
+          "expect": {
+            "returns": null
+          },
+          "note": "arrecadação segment 8 does not exist, even with a right check digit"
+        },
+        {
+          "id": "boleto.getInfo#[\"80490000060114971860168524522114175860000102656\",{\"referenceDate\":{\"$date\":\"2025-06-15\"}}]",
+          "args": [
+            "80490000060114971860168524522114175860000102656",
+            {
+              "referenceDate": {
+                "$date": "2025-06-15"
+              }
+            }
+          ],
+          "expect": {
+            "returns": {
+              "amount": 102656,
+              "expirationDate": "2018-07-15",
+              "bankCode": "804"
+            }
+          },
+          "note": "a 47-digit line of a bank 8xx is a cobrança bancária"
         }
       ]
     },
@@ -1697,6 +2390,46 @@
             "returns": true
           },
           "note": "JavaScript's own test: arrecadação: should return true for the barcode form of the FEBRABAN §11 modulus 10 example"
+        },
+        {
+          "id": "boleto.isValid#[\"80650000000246100291100054603390069589506108\"]",
+          "args": [
+            "80650000000246100291100054603390069589506108"
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "arrecadação segment 0 does not exist, even with a right check digit"
+        },
+        {
+          "id": "boleto.isValid#[\"88670000000246100291100054603390069589506108\"]",
+          "args": [
+            "88670000000246100291100054603390069589506108"
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "arrecadação segment 8 does not exist, even with a right check digit"
+        },
+        {
+          "id": "boleto.isValid#[\"846100000005246100291102005460339004695895061081\"]",
+          "args": [
+            "846100000005246100291102005460339004695895061081"
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "arrecadação line with a wrong check digit in the last block"
+        },
+        {
+          "id": "boleto.isValid#[\"80490000060114971860168524522114175860000102656\"]",
+          "args": [
+            "80490000060114971860168524522114175860000102656"
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "a 47-digit line of a bank 8xx is a cobrança bancária"
         }
       ]
     },

@@ -1771,6 +1771,16 @@
             "returns": "-Me"
           },
           "note": "JavaScript's own test (#664): when a hyphen attaches ME to another designation"
+        },
+        {
+          "id": "text.capitalize#[null]",
+          "args": [
+            null
+          ],
+          "expect": {
+            "returns": ""
+          },
+          "note": "a value that is not a string"
         }
       ]
     },

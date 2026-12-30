@@ -1,6 +1,26 @@
 # 3.0.0
 
-The functions that already existed now follow the contract shared by every brazilian-utils library, with the JavaScript one as the reference. Each table shows what changed.
+The functions that already existed now follow the contract shared by every brazilian-utils library, with the JavaScript one as the reference.
+
+## Migrating from 2.x
+
+1. Recompile. Many `string` parameters became `obj`, to accept numbers too: F# and C# calls that pass a string compile without changes, but a library compiled against 2.x does not find the old functions.
+2. If you validate alphanumeric CNPJs, use `Cnpj.IsValidWithOptions value (Some 2)`. `Cnpj.IsValid` now accepts only the numeric one.
+3. If you need the check digit of a VIN, use `Vin.IsValidWithOptions value (Some true)`.
+4. Revalidate stored state registrations and bank accounts: `Ie.IsValid` and `BankAccount.IsValid` now apply the rule of each state and bank.
+5. Fix what no longer compiles: `Certidao.IsValid` takes the names of the types, `StateInfo` has no `Timezone` (use `State.GetTimezone`), `Date.BusinessDayOptions` has `IncludeSaturday`, `PixPayloadInfo` has `Description`, and `Cep.GetInfoByAddress` returns `CepAddressInfo`.
+6. If you catch the exceptions of `Cep.GetAddressInfo` or `Cep.GetInfoByAddress`, or compare holiday names, read the tables below.
+
+The old lowercase functions (`Pis.isValid`, `LicensePlate.formatLicensePlate`...) still work, with a compiler warning that names the new one.
+
+## New
+
+- Modules: `Cest`, `Cid10`, `ClassTrib`, `CstIbsCbs`, `Gtin`, `Isbn`, `Nbs`, `NfseKey`, `ServiceItem` and `Suframa`.
+- Functions: `Cpf.GetInfo`, `Cnpj.GetInfo`, `VoterId.GetInfo`, `LegalProcess.GetInfo`, `Boleto.GetInfo`, `PixPayload.Generate`, `Cep.GetState`, `AreaCode.GetByMunicipalityCode`, `Municipality.GetCodeByName`, `Municipality.ListByAreaCode`, `State.GetCapital`, `State.GetRegions`, `State.ListByRegion`, `Cbo.Format` and `Cfop.Format`.
+- Functions ending in `WithOptions`, with the options of the JavaScript library: `Cpf.FormatWithOptions value (Some true) None` pads with zeros.
+- `Pis`, `Cnh`, `Renavam`, `VoterId`, `LicensePlate` and `LegalProcess` have the same names as the other modules: `IsValid`, `Format`, `Parse` and `Generate`.
+
+The next sections show what changed in each function.
 
 ## Documents
 
@@ -17,6 +37,7 @@ The functions that already existed now follow the contract shared by every brazi
 | `Certidao.IsValid`, `Certidao.GetInfo` | Check digit 0 for a remainder of 0 or 1, and `11 - remainder` for the others | The rule of the CNJ: the remainder itself, with 10 becoming 1 |
 | `Certidao.IsValid` | Second parameter: codes, `Some [ 1 ]` | Names, `Some [ "birth" ]` |
 | `Certidao.GetInfo` | `Type = "religiousMarriage"` | `Type = "religious-marriage"` |
+| `Passport.IsValid`, `Passport.Parse`, `Passport.Format` | Read letters and digits of any alphabet: `FZ١٢٣٤٥٦` was valid | Only `A` to `Z` and `0` to `9` |
 | `RegistroProfissional.IsValid` | CRO only as `12345/SP`; CRC transfer only as `/T-MG`; any case for the council | Also `CRO-SP 12345`, with category and suffix, and `T-MG` after any separator; the council in uppercase, and the state of the transfer must exist |
 
 ## Places and phone numbers
@@ -64,7 +85,7 @@ The functions that already existed now follow the contract shared by every brazi
 |---|---|---|
 | `Boleto.IsValid` | Rejected the boletos of taxes and utilities (48 digits, or 44 starting with 8); any currency code; ignored any other character | Accepts them; the currency code is 9, or the boleto has an ISPB; only separators. The same rules as `Boleto.GetInfo` |
 | `Boleto.Format` | Applied the 48 digit mask to anything starting with 8 | Only to 48 digits |
-| `Bank.GetByCode` | The string had to be only the number: `" 341 "` or `"0341"` | Reads the digits of the string, 3 at most |
+| `Bank.GetByCode` | Read the string as a number: found `"0341"`, but not `"341-x"` | Reads the digits of the string, 3 at most: finds `"341-x"`, but not `"0341"` |
 | `Bank.GetByIspb` | The string had to be only the number | Ignores the formatting; an ISPB can have letters |
 | `BankAccount.IsValid` | Checked almost every bank with modulus 10 or 11 of the account | The rule of Banco do Brasil, Santander, Banrisul, Caixa, Bradesco, Nubank, Itaú, HSBC and Citibank, with their lengths and the `X` and `P` digits. Many values that were valid are not |
 | `CreditCard.IsValid` | Accepted separators at the ends and floating point numbers | Only between digits; only integers |

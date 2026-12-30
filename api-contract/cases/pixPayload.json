@@ -587,6 +587,45 @@
             "returns": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-42665544000052040000530398654071000.005802BR5906Fulano6008Brasilia62070503***630438C3"
           },
           "note": "an amount without cents is written with two decimals"
+        },
+        {
+          "id": "pixPayload.generate#[{\"key\":\"nope\",\"merchantName\":\"Fulano\",\"merchantCity\":\"BRASILIA\"}]",
+          "args": [
+            {
+              "key": "nope",
+              "merchantName": "Fulano",
+              "merchantCity": "BRASILIA"
+            }
+          ],
+          "expect": {
+            "returns": null
+          },
+          "note": "an invalid key"
+        },
+        {
+          "id": "pixPayload.generate#[{\"key\":\"12345678909\",\"merchantName\":\"Fulano\",\"merchantCity\":\"BRASILIA\",\"amount\":99999999999.99}]",
+          "args": [
+            {
+              "key": "12345678909",
+              "merchantName": "Fulano",
+              "merchantCity": "BRASILIA",
+              "amount": 99999999999.99
+            }
+          ],
+          "expect": {
+            "returns": null
+          },
+          "note": "an amount with more than 13 characters"
+        },
+        {
+          "id": "pixPayload.generate#[null]",
+          "args": [
+            null
+          ],
+          "expect": {
+            "returns": null
+          },
+          "note": "no parameters object"
         }
       ]
     },

@@ -3446,6 +3446,16 @@
             "returns": false
           },
           "note": "the pre-2000 9-digit form the SINTEGRA page still prints is rejected (2.4.0 rejected it too)"
+        },
+        {
+          "id": "ie.isValid#[null]",
+          "args": [
+            null
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "no argument object"
         }
       ]
     }

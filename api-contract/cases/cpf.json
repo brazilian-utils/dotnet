@@ -897,6 +897,266 @@
           },
           "repeat": 5,
           "note": "changed in 2.5.0 (#604): the state code is read ignoring case and surrounding whitespace"
+        },
+        {
+          "id": "cpf.generate#[\"AC\"]",
+          "args": [
+            "AC"
+          ],
+          "expect": {
+            "matches": "^[0-9]{8}2[0-9]{2}$"
+          },
+          "note": "every state"
+        },
+        {
+          "id": "cpf.generate#[\"AL\"]",
+          "args": [
+            "AL"
+          ],
+          "expect": {
+            "matches": "^[0-9]{8}4[0-9]{2}$"
+          },
+          "note": "every state"
+        },
+        {
+          "id": "cpf.generate#[\"AP\"]",
+          "args": [
+            "AP"
+          ],
+          "expect": {
+            "matches": "^[0-9]{8}2[0-9]{2}$"
+          },
+          "note": "every state"
+        },
+        {
+          "id": "cpf.generate#[\"AM\"]",
+          "args": [
+            "AM"
+          ],
+          "expect": {
+            "matches": "^[0-9]{8}2[0-9]{2}$"
+          },
+          "note": "every state"
+        },
+        {
+          "id": "cpf.generate#[\"BA\"]",
+          "args": [
+            "BA"
+          ],
+          "expect": {
+            "matches": "^[0-9]{8}5[0-9]{2}$"
+          },
+          "note": "every state"
+        },
+        {
+          "id": "cpf.generate#[\"CE\"]",
+          "args": [
+            "CE"
+          ],
+          "expect": {
+            "matches": "^[0-9]{8}3[0-9]{2}$"
+          },
+          "note": "every state"
+        },
+        {
+          "id": "cpf.generate#[\"DF\"]",
+          "args": [
+            "DF"
+          ],
+          "expect": {
+            "matches": "^[0-9]{8}1[0-9]{2}$"
+          },
+          "note": "every state"
+        },
+        {
+          "id": "cpf.generate#[\"ES\"]",
+          "args": [
+            "ES"
+          ],
+          "expect": {
+            "matches": "^[0-9]{8}7[0-9]{2}$"
+          },
+          "note": "every state"
+        },
+        {
+          "id": "cpf.generate#[\"GO\"]",
+          "args": [
+            "GO"
+          ],
+          "expect": {
+            "matches": "^[0-9]{8}1[0-9]{2}$"
+          },
+          "note": "every state"
+        },
+        {
+          "id": "cpf.generate#[\"MA\"]",
+          "args": [
+            "MA"
+          ],
+          "expect": {
+            "matches": "^[0-9]{8}3[0-9]{2}$"
+          },
+          "note": "every state"
+        },
+        {
+          "id": "cpf.generate#[\"MT\"]",
+          "args": [
+            "MT"
+          ],
+          "expect": {
+            "matches": "^[0-9]{8}1[0-9]{2}$"
+          },
+          "note": "every state"
+        },
+        {
+          "id": "cpf.generate#[\"MS\"]",
+          "args": [
+            "MS"
+          ],
+          "expect": {
+            "matches": "^[0-9]{8}1[0-9]{2}$"
+          },
+          "note": "every state"
+        },
+        {
+          "id": "cpf.generate#[\"MG\"]",
+          "args": [
+            "MG"
+          ],
+          "expect": {
+            "matches": "^[0-9]{8}6[0-9]{2}$"
+          },
+          "note": "every state"
+        },
+        {
+          "id": "cpf.generate#[\"PA\"]",
+          "args": [
+            "PA"
+          ],
+          "expect": {
+            "matches": "^[0-9]{8}2[0-9]{2}$"
+          },
+          "note": "every state"
+        },
+        {
+          "id": "cpf.generate#[\"PB\"]",
+          "args": [
+            "PB"
+          ],
+          "expect": {
+            "matches": "^[0-9]{8}4[0-9]{2}$"
+          },
+          "note": "every state"
+        },
+        {
+          "id": "cpf.generate#[\"PR\"]",
+          "args": [
+            "PR"
+          ],
+          "expect": {
+            "matches": "^[0-9]{8}9[0-9]{2}$"
+          },
+          "note": "every state"
+        },
+        {
+          "id": "cpf.generate#[\"PE\"]",
+          "args": [
+            "PE"
+          ],
+          "expect": {
+            "matches": "^[0-9]{8}4[0-9]{2}$"
+          },
+          "note": "every state"
+        },
+        {
+          "id": "cpf.generate#[\"PI\"]",
+          "args": [
+            "PI"
+          ],
+          "expect": {
+            "matches": "^[0-9]{8}3[0-9]{2}$"
+          },
+          "note": "every state"
+        },
+        {
+          "id": "cpf.generate#[\"RJ\"]",
+          "args": [
+            "RJ"
+          ],
+          "expect": {
+            "matches": "^[0-9]{8}7[0-9]{2}$"
+          },
+          "note": "every state"
+        },
+        {
+          "id": "cpf.generate#[\"RN\"]",
+          "args": [
+            "RN"
+          ],
+          "expect": {
+            "matches": "^[0-9]{8}4[0-9]{2}$"
+          },
+          "note": "every state"
+        },
+        {
+          "id": "cpf.generate#[\"RS\"]",
+          "args": [
+            "RS"
+          ],
+          "expect": {
+            "matches": "^[0-9]{8}0[0-9]{2}$"
+          },
+          "note": "every state"
+        },
+        {
+          "id": "cpf.generate#[\"RO\"]",
+          "args": [
+            "RO"
+          ],
+          "expect": {
+            "matches": "^[0-9]{8}2[0-9]{2}$"
+          },
+          "note": "every state"
+        },
+        {
+          "id": "cpf.generate#[\"RR\"]",
+          "args": [
+            "RR"
+          ],
+          "expect": {
+            "matches": "^[0-9]{8}2[0-9]{2}$"
+          },
+          "note": "every state"
+        },
+        {
+          "id": "cpf.generate#[\"SC\"]",
+          "args": [
+            "SC"
+          ],
+          "expect": {
+            "matches": "^[0-9]{8}9[0-9]{2}$"
+          },
+          "note": "every state"
+        },
+        {
+          "id": "cpf.generate#[\"SE\"]",
+          "args": [
+            "SE"
+          ],
+          "expect": {
+            "matches": "^[0-9]{8}5[0-9]{2}$"
+          },
+          "note": "every state"
+        },
+        {
+          "id": "cpf.generate#[\"TO\"]",
+          "args": [
+            "TO"
+          ],
+          "expect": {
+            "matches": "^[0-9]{8}1[0-9]{2}$"
+          },
+          "note": "every state"
         }
       ]
     },
@@ -1656,6 +1916,16 @@
             "returns": true
           },
           "note": "decided by the maintainer on 2026-12-24, as the reference (JS) does: isValid accepts masked input"
+        },
+        {
+          "id": "cpf.isValid#[null]",
+          "args": [
+            null
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "a value that is not a string"
         }
       ]
     },

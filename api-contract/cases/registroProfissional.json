@@ -1029,6 +1029,454 @@
             "returns": false
           },
           "note": "a params without council returns false"
+        },
+        {
+          "id": "registroProfissional.isValid#[{\"value\":\"123456/SP\",\"council\":\"OAB\",\"stateCode\":\"\"}]",
+          "args": [
+            {
+              "value": "123456/SP",
+              "council": "OAB",
+              "stateCode": ""
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "an empty stateCode is ignored"
+        },
+        {
+          "id": "registroProfissional.isValid#[{\"value\":\"123456/SP\",\"council\":\"OAB\",\"stateCode\":\"  \"}]",
+          "args": [
+            {
+              "value": "123456/SP",
+              "council": "OAB",
+              "stateCode": "  "
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "a stateCode of only spaces is no state, so it matches none"
+        },
+        {
+          "id": "registroProfissional.isValid#[{\"value\":\"123456/SP\",\"council\":\"OAB\",\"stateCode\":\"XX\"}]",
+          "args": [
+            {
+              "value": "123456/SP",
+              "council": "OAB",
+              "stateCode": "XX"
+            }
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "an unknown stateCode matches none"
+        },
+        {
+          "id": "registroProfissional.isValid#[{\"value\":\"123456/SP\",\"council\":\"OAB\",\"stateCode\":null}]",
+          "args": [
+            {
+              "value": "123456/SP",
+              "council": "OAB",
+              "stateCode": null
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "a null stateCode is ignored"
+        },
+        {
+          "id": "registroProfissional.isValid#[{\"value\":\"06/12345\",\"council\":\"CRP\",\"stateCode\":\"  \"}]",
+          "args": [
+            {
+              "value": "06/12345",
+              "council": "CRP",
+              "stateCode": "  "
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "stateCode is ignored for CRP"
+        },
+        {
+          "id": "registroProfissional.isValid#[{\"value\":\"SP-123456/O-3\",\"council\":\"CRC\",\"stateCode\":\"sp\"}]",
+          "args": [
+            {
+              "value": "SP-123456/O-3",
+              "council": "CRC",
+              "stateCode": "sp"
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "stateCode is read in any case"
+        },
+        {
+          "id": "registroProfissional.isValid#[{\"value\":\"123456/AC\",\"council\":\"OAB\",\"stateCode\":\"AC\"}]",
+          "args": [
+            {
+              "value": "123456/AC",
+              "council": "OAB",
+              "stateCode": "AC"
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "every state code"
+        },
+        {
+          "id": "registroProfissional.isValid#[{\"value\":\"123456/AL\",\"council\":\"OAB\",\"stateCode\":\"AL\"}]",
+          "args": [
+            {
+              "value": "123456/AL",
+              "council": "OAB",
+              "stateCode": "AL"
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "every state code"
+        },
+        {
+          "id": "registroProfissional.isValid#[{\"value\":\"123456/AP\",\"council\":\"OAB\",\"stateCode\":\"AP\"}]",
+          "args": [
+            {
+              "value": "123456/AP",
+              "council": "OAB",
+              "stateCode": "AP"
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "every state code"
+        },
+        {
+          "id": "registroProfissional.isValid#[{\"value\":\"123456/AM\",\"council\":\"OAB\",\"stateCode\":\"AM\"}]",
+          "args": [
+            {
+              "value": "123456/AM",
+              "council": "OAB",
+              "stateCode": "AM"
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "every state code"
+        },
+        {
+          "id": "registroProfissional.isValid#[{\"value\":\"123456/BA\",\"council\":\"OAB\",\"stateCode\":\"BA\"}]",
+          "args": [
+            {
+              "value": "123456/BA",
+              "council": "OAB",
+              "stateCode": "BA"
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "every state code"
+        },
+        {
+          "id": "registroProfissional.isValid#[{\"value\":\"123456/CE\",\"council\":\"OAB\",\"stateCode\":\"CE\"}]",
+          "args": [
+            {
+              "value": "123456/CE",
+              "council": "OAB",
+              "stateCode": "CE"
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "every state code"
+        },
+        {
+          "id": "registroProfissional.isValid#[{\"value\":\"123456/DF\",\"council\":\"OAB\",\"stateCode\":\"DF\"}]",
+          "args": [
+            {
+              "value": "123456/DF",
+              "council": "OAB",
+              "stateCode": "DF"
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "every state code"
+        },
+        {
+          "id": "registroProfissional.isValid#[{\"value\":\"123456/ES\",\"council\":\"OAB\",\"stateCode\":\"ES\"}]",
+          "args": [
+            {
+              "value": "123456/ES",
+              "council": "OAB",
+              "stateCode": "ES"
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "every state code"
+        },
+        {
+          "id": "registroProfissional.isValid#[{\"value\":\"123456/GO\",\"council\":\"OAB\",\"stateCode\":\"GO\"}]",
+          "args": [
+            {
+              "value": "123456/GO",
+              "council": "OAB",
+              "stateCode": "GO"
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "every state code"
+        },
+        {
+          "id": "registroProfissional.isValid#[{\"value\":\"123456/MA\",\"council\":\"OAB\",\"stateCode\":\"MA\"}]",
+          "args": [
+            {
+              "value": "123456/MA",
+              "council": "OAB",
+              "stateCode": "MA"
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "every state code"
+        },
+        {
+          "id": "registroProfissional.isValid#[{\"value\":\"123456/MT\",\"council\":\"OAB\",\"stateCode\":\"MT\"}]",
+          "args": [
+            {
+              "value": "123456/MT",
+              "council": "OAB",
+              "stateCode": "MT"
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "every state code"
+        },
+        {
+          "id": "registroProfissional.isValid#[{\"value\":\"123456/MS\",\"council\":\"OAB\",\"stateCode\":\"MS\"}]",
+          "args": [
+            {
+              "value": "123456/MS",
+              "council": "OAB",
+              "stateCode": "MS"
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "every state code"
+        },
+        {
+          "id": "registroProfissional.isValid#[{\"value\":\"123456/MG\",\"council\":\"OAB\",\"stateCode\":\"MG\"}]",
+          "args": [
+            {
+              "value": "123456/MG",
+              "council": "OAB",
+              "stateCode": "MG"
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "every state code"
+        },
+        {
+          "id": "registroProfissional.isValid#[{\"value\":\"123456/PA\",\"council\":\"OAB\",\"stateCode\":\"PA\"}]",
+          "args": [
+            {
+              "value": "123456/PA",
+              "council": "OAB",
+              "stateCode": "PA"
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "every state code"
+        },
+        {
+          "id": "registroProfissional.isValid#[{\"value\":\"123456/PB\",\"council\":\"OAB\",\"stateCode\":\"PB\"}]",
+          "args": [
+            {
+              "value": "123456/PB",
+              "council": "OAB",
+              "stateCode": "PB"
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "every state code"
+        },
+        {
+          "id": "registroProfissional.isValid#[{\"value\":\"123456/PR\",\"council\":\"OAB\",\"stateCode\":\"PR\"}]",
+          "args": [
+            {
+              "value": "123456/PR",
+              "council": "OAB",
+              "stateCode": "PR"
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "every state code"
+        },
+        {
+          "id": "registroProfissional.isValid#[{\"value\":\"123456/PE\",\"council\":\"OAB\",\"stateCode\":\"PE\"}]",
+          "args": [
+            {
+              "value": "123456/PE",
+              "council": "OAB",
+              "stateCode": "PE"
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "every state code"
+        },
+        {
+          "id": "registroProfissional.isValid#[{\"value\":\"123456/PI\",\"council\":\"OAB\",\"stateCode\":\"PI\"}]",
+          "args": [
+            {
+              "value": "123456/PI",
+              "council": "OAB",
+              "stateCode": "PI"
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "every state code"
+        },
+        {
+          "id": "registroProfissional.isValid#[{\"value\":\"123456/RJ\",\"council\":\"OAB\",\"stateCode\":\"RJ\"}]",
+          "args": [
+            {
+              "value": "123456/RJ",
+              "council": "OAB",
+              "stateCode": "RJ"
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "every state code"
+        },
+        {
+          "id": "registroProfissional.isValid#[{\"value\":\"123456/RN\",\"council\":\"OAB\",\"stateCode\":\"RN\"}]",
+          "args": [
+            {
+              "value": "123456/RN",
+              "council": "OAB",
+              "stateCode": "RN"
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "every state code"
+        },
+        {
+          "id": "registroProfissional.isValid#[{\"value\":\"123456/RS\",\"council\":\"OAB\",\"stateCode\":\"RS\"}]",
+          "args": [
+            {
+              "value": "123456/RS",
+              "council": "OAB",
+              "stateCode": "RS"
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "every state code"
+        },
+        {
+          "id": "registroProfissional.isValid#[{\"value\":\"123456/RO\",\"council\":\"OAB\",\"stateCode\":\"RO\"}]",
+          "args": [
+            {
+              "value": "123456/RO",
+              "council": "OAB",
+              "stateCode": "RO"
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "every state code"
+        },
+        {
+          "id": "registroProfissional.isValid#[{\"value\":\"123456/RR\",\"council\":\"OAB\",\"stateCode\":\"RR\"}]",
+          "args": [
+            {
+              "value": "123456/RR",
+              "council": "OAB",
+              "stateCode": "RR"
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "every state code"
+        },
+        {
+          "id": "registroProfissional.isValid#[{\"value\":\"123456/SC\",\"council\":\"OAB\",\"stateCode\":\"SC\"}]",
+          "args": [
+            {
+              "value": "123456/SC",
+              "council": "OAB",
+              "stateCode": "SC"
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "every state code"
+        },
+        {
+          "id": "registroProfissional.isValid#[{\"value\":\"123456/SE\",\"council\":\"OAB\",\"stateCode\":\"SE\"}]",
+          "args": [
+            {
+              "value": "123456/SE",
+              "council": "OAB",
+              "stateCode": "SE"
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "every state code"
+        },
+        {
+          "id": "registroProfissional.isValid#[{\"value\":\"123456/TO\",\"council\":\"OAB\",\"stateCode\":\"TO\"}]",
+          "args": [
+            {
+              "value": "123456/TO",
+              "council": "OAB",
+              "stateCode": "TO"
+            }
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "every state code"
         }
       ]
     }

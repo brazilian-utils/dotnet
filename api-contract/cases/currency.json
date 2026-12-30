@@ -1315,6 +1315,16 @@
             "returns": "1.234,56"
           },
           "note": "javascript#662: a string is read as currency.parse reads it"
+        },
+        {
+          "id": "currency.format#[{}]",
+          "args": [
+            {}
+          ],
+          "expect": {
+            "returns": ""
+          },
+          "note": "neither a string nor a number"
         }
       ]
     },
@@ -1787,6 +1797,16 @@
             "returns": -1234.56
           },
           "note": "javascript#662: the sign is kept"
+        },
+        {
+          "id": "currency.parse#[null]",
+          "args": [
+            null
+          ],
+          "expect": {
+            "returns": 0
+          },
+          "note": "a value that is not a string"
         }
       ]
     }

@@ -486,6 +486,16 @@
             "returns": true
           },
           "note": "surrounding whitespace is trimmed"
+        },
+        {
+          "id": "vin.isValid#[null]",
+          "args": [
+            null
+          ],
+          "expect": {
+            "returns": false
+          },
+          "note": "a value that is not a string"
         }
       ]
     }
