@@ -12,6 +12,7 @@
     <Compile Include="IeTests.fs" />
     <Compile Include="CertidaoTests.fs" />
     <Compile Include="RegistroProfissionalTests.fs" />
+    <Compile Include="PassportTests.fs" />
     <Compile Include="CstTests.fs" />
     <Compile Include="CestTests.fs" />
     <Compile Include="NbsTests.fs" />
