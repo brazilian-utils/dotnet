@@ -104,6 +104,14 @@ let shouldRejectVinWithNonAsciiLetter () =
 let shouldFormatNumbersBeyondDecimal () =
     let texto = Currency.FormatWithOptions 1e30 None (Some 0)
     Assert.Equal("1" + String.replicate 10 ".000", texto)
+    // Um texto com tantos dígitos não cabe em um número.
+    Assert.Equal("", Currency.FormatWithOptions (String.replicate 400 "9") None None)
+
+[<Fact>]
+let shouldFormatSinglePrecisionWithEveryDigit () =
+    Assert.Equal("1.234.567,90", Currency.FormatWithOptions 1234567.9f None None)
+    Assert.Equal("-0,10", Currency.FormatWithOptions -0.1f None None)
+    Assert.Equal("1" + String.replicate 10 ".000", Currency.FormatWithOptions 1e30f None (Some 0))
 
 [<Fact>]
 let shouldListHolidaysOnlyWhileTheLawApplies () =
