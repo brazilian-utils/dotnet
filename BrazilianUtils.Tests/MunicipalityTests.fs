@@ -16,6 +16,12 @@ open Xunit
 [<InlineData("São Paulo", " Sp ", "3550308")>]
 [<InlineData("Bom Jesus", "PI", "2201903")>]
 [<InlineData("Bom Jesus", "RS", "4302303")>]
+[<InlineData("Ribeirãozinho do Maranhão", "MA", "2104552")>]
+[<InlineData("Santa Bárbara d'Oeste", "SP", "3545803")>]
+[<InlineData("Santa Bárbara d’Oeste", "SP", "3545803")>]
+[<InlineData("Santa Bárbara d‘Oeste", "SP", "3545803")>]
+[<InlineData("Santa Bárbara d´Oeste", "SP", "3545803")>]
+[<InlineData("santa barbara d`oeste", "sp", "3545803")>]
 let shouldGetCodeByName (municipalityName: string) (stateCode: string) (esperado: string) =
     Assert.Equal(Some esperado, Municipality.GetCodeByName municipalityName stateCode)
 
