@@ -37,6 +37,7 @@ The next sections show what changed in each function.
 | `Certidao.IsValid`, `Certidao.GetInfo` | Check digit 0 for a remainder of 0 or 1, and `11 - remainder` for the others | The rule of the CNJ: the remainder itself, with 10 becoming 1 |
 | `Certidao.IsValid` | Second parameter: codes, `Some [ 1 ]` | Names, `Some [ "birth" ]` |
 | `Certidao.GetInfo` | `Type = "religiousMarriage"` | `Type = "religious-marriage"` |
+| `Passport.IsValid`, `Passport.Parse`, `Passport.Format` | Read letters and digits of any alphabet: `FZ١٢٣٤٥٦` was valid | Only `A` to `Z` and `0` to `9` |
 | `RegistroProfissional.IsValid` | CRO only as `12345/SP`; CRC transfer only as `/T-MG`; any case for the council | Also `CRO-SP 12345`, with category and suffix, and `T-MG` after any separator; the council in uppercase, and the state of the transfer must exist |
 
 ## Places and phone numbers
