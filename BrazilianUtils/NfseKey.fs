@@ -3,6 +3,7 @@ module BrazilianUtils.NfseKey
 open System
 open System.Text.RegularExpressions
 open BrazilianUtils
+open Helpers
 
 type NfseKeyInfo =
     { MunicipalityCode: string
@@ -82,11 +83,5 @@ let IsValid (value: string) : bool = GetInfo value |> Option.isSome
 /// Remove a formatação da chave e o prefixo `NFS`: mantém letras e dígitos, em
 /// maiúsculas, limitado a 50 caracteres.
 let Parse (value: obj) : string =
-    let texto =
-        match value with
-        | :? string as s -> s
-        | :? int as i when i >= 0 -> string i
-        | :? int64 as i when i >= 0L -> string i
-        | _ -> ""
-    let chave = (texto |> String.filter Char.IsAsciiLetterOrDigit).ToUpperInvariant().TrimStart([| 'A' .. 'Z' |])
+    let chave = (lerCodigo value |> String.filter Char.IsAsciiLetterOrDigit).ToUpperInvariant().TrimStart([| 'A' .. 'Z' |])
     if chave.Length > tamanho then chave.Substring(0, tamanho) else chave

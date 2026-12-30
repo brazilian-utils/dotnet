@@ -64,9 +64,13 @@ let FormatWithOptions (value: obj) (symbol: bool option) (precision: int option)
         | null -> Some(formatarDecimal 0M)
         | :? string as s ->
             let n = lerValor 0 (max 2 casas) s
-            Some(n < 0.0, formatarModulo casas n)
+            // Dígitos demais para um número viram infinito.
+            if Double.IsFinite n then Some(n < 0.0, formatarModulo casas n) else None
         | :? float as n when Double.IsFinite n -> Some(Double.IsNegative n, formatarModulo casas n)
-        | :? float32 as n when Single.IsFinite n -> Some(formatarDecimal (decimal n))
+        | :? float32 as n when Single.IsFinite n ->
+            // `decimal n` guarda só 7 dígitos e falha acima de 7,9e28.
+            let texto = n.ToString("R", CultureInfo.InvariantCulture)
+            Some(Single.IsNegative n, formatarModulo casas (Double.Parse(texto, CultureInfo.InvariantCulture)))
         | :? decimal as n -> Some(formatarDecimal n)
         | :? int as n -> Some(formatarDecimal (decimal n))
         | :? int64 as n -> Some(formatarDecimal (decimal n))

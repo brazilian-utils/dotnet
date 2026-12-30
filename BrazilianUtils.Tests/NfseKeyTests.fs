@@ -103,5 +103,6 @@ let shouldGetInfoReturnNone (value: string) =
 [<InlineData("", "")>]
 [<InlineData(-1, "")>]
 [<InlineData(1.5, "")>]
+[<InlineData(9007199254740992L, "")>]
 let shouldParse (value: obj) (esperado: string) =
     Assert.Equal(esperado, NfseKey.Parse value)

@@ -132,6 +132,26 @@ let private ehMarca (categoria: UnicodeCategory) =
     || categoria = UnicodeCategory.SpacingCombiningMark
     || categoria = UnicodeCategory.EnclosingMark
 
+/// Letra básica de cada letra acentuada do português.
+let private letrasSemAcento =
+    Seq.zip "ÀÁÂÃÄÇÈÉÊËÌÍÎÏÑÒÓÔÕÖÙÚÛÜàáâãäçèéêëìíîïñòóôõöùúûü" "AAAAACEEEEIIIINOOOOOUUUUaaaaaceeeeiiiinooooouuuu"
+    |> dict
+
+/// Separa cada letra dos seus acentos (Unicode NFD). `Normalize` rejeita um texto
+/// com um surrogate sem par, como um emoji cortado ao meio, e devolve o texto como
+/// está no modo invariante de globalização, o padrão das imagens Alpine do .NET.
+let private decompor (texto: string) : string =
+    let decomposto =
+        try
+            texto.Normalize NormalizationForm.FormD
+        with :? ArgumentException ->
+            texto |> String.collect (fun c -> if Char.IsSurrogate c then string c else (string c).Normalize NormalizationForm.FormD)
+    decomposto
+    |> String.map (fun c ->
+        match letrasSemAcento.TryGetValue c with
+        | true, letra -> letra
+        | false, _ -> c)
+
 /// Remove marcas diacríticas (acentos, tis, cedilhas) de uma string,
 /// decompondo cada caractere acentuado (Unicode NFD) e descartando toda
 /// marca combinante (categoria Unicode M).
@@ -143,8 +163,7 @@ let RemoveAccents (value: string) : string =
     if isNull value then
         ""
     else
-        let normalizado = value.Normalize(NormalizationForm.FormD)
-        normalizado
+        decompor value
         |> Seq.filter (Char.GetUnicodeCategory >> ehMarca >> not)
         |> Seq.toArray
         |> String
