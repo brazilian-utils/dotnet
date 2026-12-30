@@ -47,12 +47,14 @@ let GetByCode (code: obj) : MunicipalityInfo option =
         todos.Value |> List.tryFind (fun m -> m.Code = texto)
 
 /// Normaliza um nome para comparação: sem acentos, sem espaços repetidos ou
-/// nas pontas e em maiúsculas ("ß" vira "SS", como na regra Unicode).
+/// nas pontas e em maiúsculas ("ß" vira "SS", como na regra Unicode). Os
+/// apóstrofos ’ e ‘ e os acentos soltos ´ e ` são lidos como '.
 let private normalizarNome (nome: string) : string =
     if isNull nome then
         ""
     else
-        Regex.Replace(Text.RemoveAccents(nome).Trim(), @"\s+", " ").Replace("ß", "SS").ToUpperInvariant()
+        let nome = Regex.Replace(Text.RemoveAccents nome, "[’‘´`]", "'")
+        Regex.Replace(nome.Trim(), @"\s+", " ").Replace("ß", "SS").ToUpperInvariant()
 
 /// Índice (sigla do estado, nome normalizado) -> código IBGE.
 let private codigoPorNome : Lazy<System.Collections.Generic.Dictionary<struct (string * string), string>> =
@@ -65,7 +67,8 @@ let private codigoPorNome : Lazy<System.Collections.Generic.Dictionary<struct (s
 
 /// Retorna o código IBGE de 7 dígitos de um município a partir do nome e da
 /// sigla do estado, ou None quando não houver o município no estado. Acentos,
-/// maiúsculas/minúsculas e espaços repetidos ou nas pontas são ignorados.
+/// maiúsculas/minúsculas e espaços repetidos ou nas pontas são ignorados, e o
+/// apóstrofo pode ser ', ’, ‘, ´ ou `.
 ///
 /// Examples:
 ///     GetCodeByName "São Paulo" "SP" = Some "3550308"
