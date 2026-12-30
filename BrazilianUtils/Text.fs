@@ -104,15 +104,18 @@ let CapitalizeWithOptions (value: string) (lowerCaseWords: string list option) (
             saida.Add " "
             depoisDeHifen <- false
         elif ehPontuacao atual then
+            let depoisDeDesignacao =
+                saida.Count > 0 && List.contains (saida.[saida.Count - 1].ToUpperInvariant()) designacoesDeEmpresa
             saida.Add atual
-            depoisDeHifen <- atual = "-" || ehApostrofo atual
+            depoisDeHifen <- (atual = "-" || ehApostrofo atual) && not depoisDeDesignacao
         else
             let minuscula = atual.ToLowerInvariant()
             let maiuscula = atual.ToUpperInvariant()
             let composta = (fimDaSaida 2).ToUpperInvariant() + maiuscula
             let ligada, designacao = olharAdiante i
 
-            // "ME" só é designação no fim ou antes de outra ("ME LTDA"), nunca em "diga-me".
+            // "ME" só é designação no fim ou antes de outra ("ME LTDA"), nunca em "diga-me",
+            // mas sim em "LTDA-ME".
             let podeSerMaiuscula () =
                 maiuscula <> "ME"
                 || (not depoisDeHifen
