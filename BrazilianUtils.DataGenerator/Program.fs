@@ -12,6 +12,7 @@ let private geradores : (string * (unit -> Tabela list)) list =
       "bank", (fun () -> [ Bank.gerar () ])
       "cbo", (fun () -> [ Cbo.gerar () ])
       "cest", (fun () -> [ Cest.gerar () ])
+      "cid10", (fun () -> [ Cid10.gerar () ])
       "class-trib", ClassTrib.gerar
       "nbs", (fun () -> [ Nbs.gerar () ])
       "ncm", (fun () -> [ Ncm.gerar () ])

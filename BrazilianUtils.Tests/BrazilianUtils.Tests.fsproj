@@ -21,6 +21,7 @@
     <Compile Include="NfeKeyTests.fs" />
     <Compile Include="PixPayloadTests.fs" />
     <Compile Include="CnhTests.fs" />
+    <Compile Include="Cid10Tests.fs" />
     <Compile Include="LicensePlateTests.fs" />
     <Compile Include="LegalProcessTests.fs" />
     <Compile Include="CurrencyTests.fs" />

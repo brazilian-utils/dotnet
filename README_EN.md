@@ -49,6 +49,7 @@ PM> Install-Package BrazilianUtils
 - [Passport](#passport)
 - [Professional License](#professional-license)
 - [CNS](#cns)
+- [CID-10 (ICD-10)](#cid-10-icd-10)
 - [License Plate](#license-plate)
 - [CBO](#cbo)
 - [CNAE](#cnae)
@@ -847,6 +848,34 @@ Cns.Format("123456789010001");  // "123 4567 8901 0001"
 
 ---
 
+### CID-10 (ICD-10)
+
+Looks up CID-10, the Brazilian Portuguese edition of ICD-10, in the DATASUS table: categories (`A00`) and subcategories (`A00.0`).
+
+#### Query
+
+```csharp
+using BrazilianUtils;
+
+Cid10.IsValid("A00.0");  // true
+Cid10.IsValid("A00.5");  // false
+Cid10.Get("F32.2");      // Some { Code = "F322"; Description = "Episódio depressivo grave sem sintomas psicóticos" }
+```
+
+#### Format
+
+```csharp
+Cid10.Format("f322");  // "F32.2"
+```
+
+#### Remove Formatting
+
+```csharp
+Cid10.Parse("A00.0");  // "A000"
+```
+
+---
+
 ### License Plate
 
 Validates and formats Brazilian vehicle license plates in both old format (LLLNNNN) and Mercosul format (LLLNLNN).
@@ -1246,6 +1275,7 @@ dotnet run --project BrazilianUtils.DataGenerator -- bank  # only the given ones
 | `bank` | `banks.json` | Banco Central, [STR participants](https://www.bcb.gov.br/content/estabilidadefinanceira/str1/ParticipantesSTR.csv) |
 | `cbo` | `cbo.json` | Ministério do Trabalho e Emprego, [Estrutura CBO](https://cbo.mte.gov.br/cbosite/pages/downloads.jsf) |
 | `cest` | `cest.json` | CONFAZ, [Convênio ICMS 142/18](https://www.confaz.fazenda.gov.br/legislacao/convenios/2018/CV142_18) |
+| `cid10` | `cid10.json` | DATASUS, [CID-10 V2008](http://www2.datasus.gov.br/cid10/V2008/descrcsv.htm) |
 | `class-trib` | `class-trib.json`, `cst-ibs-cbs.json` | [Portal Nacional da NF-e](https://www.nfe.fazenda.gov.br/portal/listaConteudo.aspx?tipoConteudo=/NJarYc9nus=) |
 | `nbs` | `nbs.json` | MDIC, [NBS 2.0](https://www.gov.br/mdic/pt-br/images/REPOSITORIO/scs/decos/NBS/NBSa_2-0.csv) |
 | `ncm` | `ncm.json` | [Portal Único Siscomex](https://portalunico.siscomex.gov.br/classif/api/publico/nomenclatura/download/json?perfil=PUBLICO) |
@@ -1254,6 +1284,7 @@ dotnet run --project BrazilianUtils.DataGenerator -- bank  # only the given ones
 - The generator checks the format and the number of items of the source, and fails without writing when something does not match. When the data did not change, the file does not change.
 - `cbo` and `ncm` only add codes: a code that left the source is still accepted.
 - The CBO site requires a reCAPTCHA, so its source is kept in `BrazilianUtils.DataGenerator/Sources`. To update it, download "Estrutura CBO (CSV)", review it, and replace the file and the SHA-256 in `BrazilianUtils.DataGenerator/Cbo.fs`.
+- DATASUS only answers over HTTP, so the CID-10 file must have the reviewed SHA-256 set in `BrazilianUtils.DataGenerator/Cid10.fs`. The `U07` codes are maintained there by hand, from the `CID10.DBF` table of the SIM.
 - The CEP ranges of each state (Correios), the capitals and the regions (IBGE) are maintained by hand in `Cep.fs` and `State.fs`.
 - The retired legal nature codes are maintained by hand in `LegalNature.fs`, from the [CONCLA correspondences](https://concla.ibge.gov.br/classificacoes/correspondencias/natureza-juridica.html).
 
