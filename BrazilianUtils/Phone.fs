@@ -152,11 +152,12 @@ let private ehCelular (nacional: string) (version: int option) : bool =
     nacional.Length = mobilePhoneLength
     && temDdd nacional
     && nacional.[2] >= '7'
-    && (version <> Some 2 || nacional.Substring(2, 3) <> "700")
+    // Como na biblioteca JavaScript, 0 vale o mesmo que não informar a versão.
+    && (List.contains (defaultArg version 1) [ 0; 1 ] || nacional.Substring(2, 3) <> "700")
 
 /// Verifica se um celular é válido: DDD existente e 9 dígitos começados por 7, 8
-/// ou 9, com ou sem máscara e código do país. `version` 2 recusa também os
-/// números de satélite (começados por 700).
+/// ou 9, com ou sem máscara e código do país. `version` 1 (o padrão) aceita os
+/// números de satélite (começados por 700); 2 e qualquer outra os recusam.
 ///
 /// Examples:
 ///     IsValidMobileWithOptions "(11) 98765-4321" None = true
@@ -166,8 +167,8 @@ let IsValidMobileWithOptions (value: string) (version: int option) : bool =
 
 /// Verifica se um telefone é válido, com ou sem máscara e código do país.
 /// `accept` diz os tipos aceitos: "mobile", "landline" e "service" (sem ele, os
-/// dois primeiros). `version` 2 recusa os celulares de satélite (começados por
-/// 700).
+/// dois primeiros). `version` 1 (o padrão) aceita os celulares de satélite
+/// (começados por 700); 2 e qualquer outra os recusam.
 ///
 /// Examples:
 ///     IsValidWithOptions "0800 123 4567" None (Some [ "service" ]) = true
