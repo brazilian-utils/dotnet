@@ -10,7 +10,7 @@ let private limitarPrecisao (precision: int option) : int = defaultArg precision
 
 /// Lê um valor monetário escrito, com ou sem símbolo. O último separador é o
 /// decimal quando tem no máximo `casasMaximas` dígitos depois dele; senão, é de
-/// milhar. Sem separador, o valor é dividido por 10^`unidadesMenores`. O que não
+/// milhar. A pontuação depois do último dígito ("R$ 10,00.") não conta. Sem separador, o valor é dividido por 10^`unidadesMenores`. O que não
 /// tem dígitos vale 0.
 let private lerValor (unidadesMenores: int) (casasMaximas: int) (texto: string) : float =
     let texto = if isNull texto then "" else texto
@@ -20,12 +20,13 @@ let private lerValor (unidadesMenores: int) (casasMaximas: int) (texto: string) 
         0.0
     else
         let ler (numero: string) = Double.Parse(numero, NumberStyles.Float, CultureInfo.InvariantCulture)
-        let separador = limpo.LastIndexOfAny([| ','; '.' |])
+        let semPontuacaoFinal = limpo.TrimEnd(',', '.')
+        let separador = semPontuacaoFinal.LastIndexOfAny([| ','; '.' |])
         let modulo =
-            if separador < 0 then
+            if limpo = digitos then
                 ler digitos / Math.Pow(10.0, float unidadesMenores)
-            elif limpo.Length - separador - 1 <= casasMaximas then
-                ler $"0{apenasDigitos (limpo.Substring(0, separador))}.{limpo.Substring(separador + 1)}0"
+            elif separador >= 0 && semPontuacaoFinal.Length - separador - 1 <= casasMaximas then
+                ler $"0{apenasDigitos (limpo.Substring(0, separador))}.{semPontuacaoFinal.Substring(separador + 1)}"
             else
                 ler digitos
 
