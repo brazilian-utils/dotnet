@@ -12,6 +12,7 @@ open Xunit
 [<InlineData("03.021.00")>]
 [<InlineData("03.021.06")>]
 [<InlineData("05..001.00")>]
+[<InlineData("21.046.01")>] // Convênio ICMS 107/26, desde 01/11/2026
 let shouldBeValid (value: obj) =
     Assert.True(Cest.IsValid value)
 

@@ -129,7 +129,7 @@ let internal dddPorMunicipio : Lazy<System.Collections.Generic.Dictionary<string
 let GetByMunicipalityCode (code: obj) : int option =
     let texto =
         match code with
-        | :? string as s -> OnlyNumbers s
+        | :? string as s -> s |> String.filter Char.IsAsciiDigit
         | :? int as i when i >= 0 -> string i
         | :? int64 as i when i >= 0L -> string i
         | _ -> ""

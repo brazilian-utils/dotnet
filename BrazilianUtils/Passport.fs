@@ -2,6 +2,7 @@ module BrazilianUtils.Passport
 
 open System
 open System.Text.RegularExpressions
+open Helpers
 
 let private tamanho = 8
 
@@ -12,12 +13,9 @@ let private paraTexto (value: obj) : string =
     | :? int64 as i -> string i
     | _ -> ""
 
-/// Remove os caracteres não alfanuméricos, converte para maiúsculo e limita
+/// Mantém só letras sem acento e dígitos de 0 a 9, converte para maiúsculo e limita
 /// a 8 caracteres.
-let Parse (value: obj) : string =
-    let apenasAlfanumerico =
-        (paraTexto value).ToUpperInvariant() |> String.filter Char.IsLetterOrDigit
-    if apenasAlfanumerico.Length > tamanho then apenasAlfanumerico.Substring(0, tamanho) else apenasAlfanumerico
+let Parse (value: obj) : string = paraTexto value |> apenasAlfanumericos |> cortar tamanho
 
 /// Remove os símbolos de formatação (mantém o restante).
 let RemoveSymbols (value: string) : string =
@@ -35,8 +33,7 @@ let Format (value: obj) : string = Parse value
 let IsValid (value: obj) : bool =
     match value with
     | :? string as s ->
-        let normalizado = (s |> String.filter Char.IsLetterOrDigit).ToUpperInvariant()
-        Regex.IsMatch(normalizado, @"^[A-Z]{2}\d{6}$")
+        Regex.IsMatch(apenasAlfanumericos s, @"\A[A-Z]{2}[0-9]{6}\z")
     | _ -> false
 
 /// Gera um número de passaporte brasileiro aleatório e válido: 2 letras
