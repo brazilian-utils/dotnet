@@ -654,6 +654,62 @@
             "returns": null
           },
           "note": "JavaScript's own test: should return null for a number that is not a non-negative safe integer"
+        },
+        {
+          "id": "cest.get#stove",
+          "args": [
+            "2104601"
+          ],
+          "expect": {
+            "returns": {
+              "code": "2104601",
+              "description": "Fogões de cozinha, exceto os portáteis",
+              "segment": "Produtos eletrônicos, eletroeletrônicos e eletrodomésticos"
+            }
+          },
+          "note": "Convênio ICMS 107/26 (javascript#668) adds this item"
+        },
+        {
+          "id": "cest.get#portable-stove",
+          "args": [
+            "2104701"
+          ],
+          "expect": {
+            "returns": {
+              "code": "2104701",
+              "description": "Fogões portáteis de cozinha",
+              "segment": "Produtos eletrônicos, eletroeletrônicos e eletrodomésticos"
+            }
+          },
+          "note": "Convênio ICMS 107/26 (javascript#668) adds this item"
+        },
+        {
+          "id": "cest.get#item-2105101",
+          "args": [
+            "2105101"
+          ],
+          "expect": {
+            "returns": {
+              "code": "2105101",
+              "description": "Partes dos fogões de cozinha da posição 85.16, descritos nos CEST 21.046.01 e 21.047.01",
+              "segment": "Produtos eletrônicos, eletroeletrônicos e eletrodomésticos"
+            }
+          },
+          "note": "Convênio ICMS 107/26 (javascript#668) adds this item"
+        },
+        {
+          "id": "cest.get#oven-new-wording",
+          "args": [
+            "2104600"
+          ],
+          "expect": {
+            "returns": {
+              "code": "2104600",
+              "description": "Outros fornos; fogareiros (incluindo as chapas de cocção), grelhas e assadeiras, exceto os portáteis e os classificados no CEST 21.046.01",
+              "segment": "Produtos eletrônicos, eletroeletrônicos e eletrodomésticos"
+            }
+          },
+          "note": "Convênio ICMS 107/26 (javascript#668) changes the description"
         }
       ]
     },
@@ -968,6 +1024,26 @@
             "returns": true
           },
           "note": "a run of separators between the groups is accepted. same rule as cest.get"
+        },
+        {
+          "id": "cest.isValid#stove",
+          "args": [
+            "2104601"
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "Convênio ICMS 107/26 (javascript#668) adds this item"
+        },
+        {
+          "id": "cest.isValid#item-2105101",
+          "args": [
+            "2105101"
+          ],
+          "expect": {
+            "returns": true
+          },
+          "note": "Convênio ICMS 107/26 (javascript#668) adds this item"
         }
       ]
     },
