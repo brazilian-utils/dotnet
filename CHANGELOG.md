@@ -85,7 +85,7 @@ The next sections show what changed in each function.
 |---|---|---|
 | `Boleto.IsValid` | Rejected the boletos of taxes and utilities (48 digits, or 44 starting with 8); any currency code; ignored any other character | Accepts them; the currency code is 9, or the boleto has an ISPB; only separators. The same rules as `Boleto.GetInfo` |
 | `Boleto.Format` | Applied the 48 digit mask to anything starting with 8 | Only to 48 digits |
-| `Bank.GetByCode` | The string had to be only the number: `" 341 "` or `"0341"` | Reads the digits of the string, 3 at most |
+| `Bank.GetByCode` | Read the string as a number: found `"0341"`, but not `"341-x"` | Reads the digits of the string, 3 at most: finds `"341-x"`, but not `"0341"` |
 | `Bank.GetByIspb` | The string had to be only the number | Ignores the formatting; an ISPB can have letters |
 | `BankAccount.IsValid` | Checked almost every bank with modulus 10 or 11 of the account | The rule of Banco do Brasil, Santander, Banrisul, Caixa, Bradesco, Nubank, Itaú, HSBC and Citibank, with their lengths and the `X` and `P` digits. Many values that were valid are not |
 | `CreditCard.IsValid` | Accepted separators at the ends and floating point numbers | Only between digits; only integers |
