@@ -13,6 +13,7 @@ open Xunit
 [<InlineData(3518800, 11)>]
 [<InlineData(" 355-030-8 ", 11)>]
 [<InlineData("3550308 SP", 11)>]
+[<InlineData("3550308\u0663", 11)>] // o algarismo árabe não é lido
 [<InlineData("5300108", 61)>]
 [<InlineData("5212501", 61)>]
 [<InlineData("5222203", 61)>]
