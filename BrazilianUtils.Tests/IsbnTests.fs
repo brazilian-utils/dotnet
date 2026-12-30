@@ -85,6 +85,7 @@ let shouldGetInfo (value: string) (isbn: string) (prefix: string) (registrationG
 [<InlineData("9788533302273", "978-85-333-0227-3")>]
 [<InlineData("9786589999010", "978-65-89999-01-0")>]
 [<InlineData("9780306406157", "978-0-306-40615-7")>]
+[<InlineData("9786597000005", "978-65-970000-0-5")>]
 [<InlineData("9789295055124", "978-92-95055-12-4")>]
 [<InlineData("978853330227", "")>]
 [<InlineData("9788533302274", "")>]
