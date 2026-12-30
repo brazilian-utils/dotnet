@@ -1,5 +1,7 @@
 module BrazilianUtils.Csosn
 
+open Helpers
+
 /// Os 10 códigos da tabela oficial de CSOSN (Ajuste SINIEF 07/2005).
 let private codigosValidos =
     set [ "101"; "102"; "103"; "201"; "202"; "203"; "300"; "400"; "500"; "900" ]
@@ -11,5 +13,4 @@ let private codigosValidos =
 /// Examples:
 ///     IsValid "101" = true
 ///     IsValid "999" = false
-let IsValid (value: string) : bool =
-    if isNull value then false else codigosValidos.Contains(value.Trim())
+let IsValid (value: obj) : bool = codigosValidos.Contains((lerCodigo value).Trim())

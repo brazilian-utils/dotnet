@@ -49,6 +49,6 @@ let shouldGetCbo (code: string) (description: string) =
     let esperado : Cbo.CboInfo option = Some { Code = code; Description = description }
     Assert.Equal(esperado, Cbo.Get code)
 
-// Um código que saiu da tabela atual continua aceito.
+// Só vale a tabela atual: este código já saiu dela.
 [<Fact>]
-let shouldKeepFormerCbo () = Assert.True(Cbo.IsValid "225142")
+let shouldRejectFormerCbo () = Assert.False(Cbo.IsValid "225142")

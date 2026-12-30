@@ -30,21 +30,18 @@ let ler (csv: string) =
                 failwithf "Linha inesperada na tabela da CBO: %s" linha)
     | _ -> failwith "O cabeçalho da tabela da CBO mudou"
 
-let montar (atuais: System.Text.Json.Nodes.JsonObject list) (csv: string) : Tabela =
-    let daFonte = ler csv
-    if daFonte.Length < 2600 then failwithf "A tabela da CBO tem só %d ocupações" daFonte.Length
+let montar (csv: string) : Tabela =
     { Arquivo = "cbo.json"
       Fontes =
-        [ "https://cbo.mte.gov.br/cbosite/pages/downloads.jsf (Estrutura CBO, CBO2002 - Ocupacao.csv dated 10/07/2026)"
-          "https://github.com/datasets-br/cbo (data/lista_canonicos.csv) - a text extraction of the official CBO2002_LISTA.pdf, published by the Ministério do Trabalho e Emprego: the codes and titles that were already here." ]
+        [ "https://cbo.mte.gov.br/cbosite/pages/downloads.jsf (Estrutura CBO, CBO2002 - Ocupacao.csv dated 10/07/2026)" ]
       Nota =
-        "Every 6-digit CBO 2002 \"ocupação\" with its official title. Only codes are added: a code the current table no longer lists stays, and existing titles are not changed."
+        "Every 6-digit CBO 2002 \"ocupação\" with its official title, as in the current table."
       Minimo = 2700
       Extras = []
-      Itens = acrescentar atuais daFonte }
+      Itens = ler csv }
 
 let gerar () : Tabela =
     let conteudo = File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory, "Sources", arquivo))
     let resumo = Convert.ToHexString(SHA256.HashData conteudo).ToLowerInvariant()
     if resumo <> sha256 then failwithf "%s tem o SHA-256 %s, que não foi revisado" arquivo resumo
-    montar (lerItensAtuais pastaDeDados.Value "cbo.json") (lerLatin1 conteudo)
+    montar (lerLatin1 conteudo)

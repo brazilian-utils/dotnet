@@ -39,6 +39,25 @@ The functions that already existed now follow the contract shared by every brazi
 | `Phone.Parse`, `Phone.Format` | Kept the country code of an incomplete number: `+55 11 9` became `55119` | `119` |
 | `Phone.Generate` | A mobile number started with 6 to 9; a service one never had 8 digits | It starts with 9; includes `300` and `400` numbers |
 
+## Taxes and official tables
+
+| Function | Before | Now |
+|---|---|---|
+| `Ie.IsValid` | Checked only the number of digits | Checks the rule of each state: length, prefix and check digits. Many values that were valid are not |
+| `NfeKey.IsValid`, `NfeKey.GetInfo` | Any month; any emission type from 1 to 9; separators anywhere; a decreasing `cNF` (`87654321`) was invalid; only digits in the CNPJ | Months 1 to 12; the emission types of each model; separators only between groups of 4; a decreasing `cNF` is accepted, as the MOC does not forbid it; accepts an alphanumeric CNPJ |
+| `NfeKey.GetInfo` | For models 62 and 66, `AuthorizationSite` was always `Some 0` and `Code` had 8 digits | They are the 36th character and the 7 digits after it |
+| `NfeKey.Parse`, `NfeKey.Format` | Dropped the letters of the CNPJ. Took `string` | Keep them, in uppercase. Take `obj` |
+| `Cst.IsValid` | With `icms`, rejected the 2 digits of Table B and the codes 02, 15, 53 and 61 | Accepts them |
+| `Csosn.IsValid` | Took `string` | Takes `obj` |
+| `LegalNature.IsValid`, `LegalNature.Get`, `LegalNature.GetDescription` | Ignored any other character: `2062a` was valid. Took `string` | Only the last digit can be separated (`206-2`). Take `obj` |
+| `LegalNature.Format`, `LegalNature.Parse` | Took `string`; `Format null` threw an exception | Take `obj`; `Format null` returns `""` |
+| `LegalNature.ListByCategory` | Accepted spaces around the category; an `int64` returned `[]` | The opposite |
+| `LegalNature.Get` | The current code of 3042 was 3301 | 3069, from the CONCLA correspondence table |
+| `Cbo.IsValid`, `Cbo.Get` | 22 codes that left the CBO were valid (`225142`); older titles for 224 codes | Only the current table, with its titles |
+| `Cbo`, `Cfop`, `Cnae`, `Ncm`: `IsValid`, `Get` | Only one separator between groups | Any number of them: `2124--05` |
+| `Cnae.Format`, `Ncm.Format` | Kept what was over the length of the code | It is dropped |
+| `Cbo`, `Cfop`, `Cnae`, `Ncm`: `Format`, `Parse` | A negative number lost its sign | It returns `""` |
+
 # 2.2.0
 
 Adding new validators: 
