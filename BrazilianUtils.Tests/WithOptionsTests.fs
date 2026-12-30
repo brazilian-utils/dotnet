@@ -177,3 +177,15 @@ let shouldKeepMeAfterDesignation (texto: string) (esperado: string) =
 [<Fact>]
 let shouldKeepMeAfterDesignationOutOfTheList () =
     Assert.Equal("Fulano Ltda-ME", Text.CapitalizeWithOptions "fulano ltda-me" None (Some [ "ME" ]))
+
+// Uma versão desconhecida recusa os números de satélite, como a 2; 0 vale o padrão.
+[<Theory>]
+[<InlineData(0, true)>]
+[<InlineData(1, true)>]
+[<InlineData(2, false)>]
+[<InlineData(3, false)>]
+[<InlineData(-1, false)>]
+let shouldAcceptSatellitePhonesOnlyInVersion1 (version: int) (esperado: bool) =
+    Assert.Equal(esperado, Phone.IsValidWithOptions "11700123456" (Some version) None)
+    Assert.Equal(esperado, Phone.IsValidMobileWithOptions "11700123456" (Some version))
+    Assert.True(Phone.IsValidMobileWithOptions "11987654321" (Some version))
