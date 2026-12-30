@@ -532,6 +532,11 @@
                 "name": "BANCO NACIONAL DE DESENVOLVIMENTO ECONOMICO E SOCIAL"
               },
               {
+                "code": "009",
+                "ispb": "00394460",
+                "name": "Secretaria do Tesouro Nacional - STN"
+              },
+              {
                 "code": "010",
                 "ispb": "81723108",
                 "name": "CREDICOAMO CREDITO RURAL COOPERATIVA"
@@ -554,7 +559,7 @@
               {
                 "code": "015",
                 "ispb": "02819125",
-                "name": "UBS BB CORRETORA DE CÂMBIO, TÍTULOS E VALORES MOBILIÁRIOS S.A."
+                "name": "UBS BB CORRETORA DE TÍTULOS E VALORES MOBILIÁRIOS S.A."
               },
               {
                 "code": "016",
@@ -717,11 +722,6 @@
                 "name": "Cooperativa Central de Crédito - Ailos"
               },
               {
-                "code": "088",
-                "ispb": "11476673",
-                "name": "BANCO RANDON S.A."
-              },
-              {
                 "code": "089",
                 "ispb": "62109566",
                 "name": "CREDISAN COOPERATIVA DE CRÉDITO"
@@ -834,7 +834,7 @@
               {
                 "code": "127",
                 "ispb": "09512542",
-                "name": "Codepe Corretora de Valores e Câmbio S.A."
+                "name": "CODEPE CORRETORA DE TÍTULOS E VALORES MOBILIÁRIOS S.A."
               },
               {
                 "code": "128",
@@ -960,11 +960,6 @@
                 "code": "188",
                 "ispb": "33775974",
                 "name": "ATIVA INVESTIMENTOS S.A. CORRETORA DE TÍTULOS, CÂMBIO E VALORES"
-              },
-              {
-                "code": "189",
-                "ispb": "07512441",
-                "name": "HS FINANCEIRA S/A CREDITO, FINANCIAMENTO E INVESTIMENTOS"
               },
               {
                 "code": "190",
@@ -1119,17 +1114,12 @@
               {
                 "code": "274",
                 "ispb": "11581339",
-                "name": "BMP SOCIEDADE DE CRÉDITO AO MICROEMPREENDEDOR E A EMPRESA DE PEQUENO PORTE LTDA."
+                "name": "BMP SOCIEDADE DE CRÉDITO AO MICROEMPREENDEDOR E A EMPRESA DE PEQUENO PORTE LTDA. - EM LIQUIDAÇÃO EXTRAJUDICIAL"
               },
               {
                 "code": "276",
                 "ispb": "11970623",
                 "name": "BANCO SENFF S.A."
-              },
-              {
-                "code": "278",
-                "ispb": "27652684",
-                "name": "Genial Investimentos Corretora de Valores Mobiliários S.A."
               },
               {
                 "code": "280",
@@ -1174,7 +1164,7 @@
               {
                 "code": "296",
                 "ispb": "04062902",
-                "name": "OZ CORRETORA DE CÂMBIO S.A."
+                "name": "OZ SOCIEDADE CORRETORA DE CÂMBIO S.A."
               },
               {
                 "code": "298",
@@ -1359,7 +1349,7 @@
               {
                 "code": "365",
                 "ispb": "68757681",
-                "name": "SIMPAUL CORRETORA DE CAMBIO E VALORES MOBILIARIOS  S.A."
+                "name": "BINANCE BRASIL CORRETORA DE CÂMBIO E VALORES MOBILIÁRIOS S.A."
               },
               {
                 "code": "366",
@@ -1440,11 +1430,6 @@
                 "code": "386",
                 "ispb": "30680829",
                 "name": "NU FINANCEIRA S.A. - Sociedade de Crédito, Financiamento e Investimento"
-              },
-              {
-                "code": "387",
-                "ispb": "03215790",
-                "name": "Banco Toyota do Brasil S.A."
               },
               {
                 "code": "389",
@@ -1697,11 +1682,6 @@
                 "name": "MÉRITO DISTRIBUIDORA DE TÍTULOS E VALORES MOBILIÁRIOS LTDA."
               },
               {
-                "code": "455",
-                "ispb": "38429045",
-                "name": "VIS DISTRIBUIDORA DE TÍTULOS E VALORES MOBILIÁRIOS LTDA"
-              },
-              {
                 "code": "456",
                 "ispb": "60498557",
                 "name": "Banco MUFG Brasil S.A."
@@ -1912,11 +1892,6 @@
                 "name": "PEAK SOCIEDADE DE EMPRÉSTIMO ENTRE PESSOAS S.A."
               },
               {
-                "code": "522",
-                "ispb": "47593544",
-                "name": "RED SOCIEDADE DE CRÉDITO DIRETO S.A."
-              },
-              {
                 "code": "523",
                 "ispb": "44292580",
                 "name": "HR DIGITAL - SOCIEDADE DE CRÉDITO DIRETO S/A"
@@ -1925,11 +1900,6 @@
                 "code": "524",
                 "ispb": "45854066",
                 "name": "WNT CAPITAL DISTRIBUIDORA DE TÍTULOS E VALORES MOBILIÁRIOS S.A."
-              },
-              {
-                "code": "525",
-                "ispb": "34265629",
-                "name": "INTERCAM CORRETORA DE CÂMBIO LTDA."
               },
               {
                 "code": "526",
@@ -1959,7 +1929,7 @@
               {
                 "code": "531",
                 "ispb": "34337707",
-                "name": "BMP SOCIEDADE DE CRÉDITO DIRETO S.A"
+                "name": "BMP SOCIEDADE DE CRÉDITO DIRETO S.A - EM LIQUIDAÇÃO EXTRAJUDICIAL"
               },
               {
                 "code": "532",
@@ -1969,7 +1939,7 @@
               {
                 "code": "533",
                 "ispb": "22575466",
-                "name": "SRM BANK INSTITUIÇÃO DE PAGAMENTO S/A"
+                "name": "SRM INSTITUIÇÃO DE PAGAMENTO S.A."
               },
               {
                 "code": "534",
@@ -2014,7 +1984,7 @@
               {
                 "code": "542",
                 "ispb": "18189547",
-                "name": "CLOUDWALK INSTITUIÇÃO DE PAGAMENTO E SERVICOS LTDA"
+                "name": "CLOUDWALK INSTITUIÇÃO DE PAGAMENTO E SERVIÇOS S.A."
               },
               {
                 "code": "543",
@@ -2074,7 +2044,7 @@
               {
                 "code": "556",
                 "ispb": "40333582",
-                "name": "SAYGO CORRETORA DE CÂMBIO S.A."
+                "name": "SAYGO SOCIEDADE CORRETORA DE CÂMBIO S.A."
               },
               {
                 "code": "557",
@@ -2127,14 +2097,9 @@
                 "name": "MERCANTIL FINANCEIRA S.A. - SOCIEDADE DE CRÉDITO, FINANCIAMENTO E INVESTIMENTO."
               },
               {
-                "code": "568",
-                "ispb": "49933388",
-                "name": "BRCONDOS SOCIEDADE DE CRÉDITO DIRETO S.A."
-              },
-              {
                 "code": "569",
                 "ispb": "12473687",
-                "name": "CONTA PRONTA INSTITUICAO DE PAGAMENTO LTDA"
+                "name": "CONTA PRONTA INSTITUICAO DE PAGAMENTO LTDA - EM LIQUIDAÇÃO EXTRAJUDICIAL"
               },
               {
                 "code": "571",
@@ -2434,7 +2399,7 @@
               {
                 "code": "673",
                 "ispb": "08482873",
-                "name": "COOPERATIVA DE CRÉDITO RURAL DO AGRESTE ALAGOANO - COOPERAGRE"
+                "name": "COOPERATIVA DE CRÉDITO RURAL DO AGRESTE ALAGOANO - COOPERAGRE - EM LIQUIDAÇÃO EXTRAJUDICIAL"
               },
               {
                 "code": "674",
@@ -2514,12 +2479,7 @@
               {
                 "code": "690",
                 "ispb": "16814330",
-                "name": "BK INSTITUIÇÃO DE PAGAMENTO S.A."
-              },
-              {
-                "code": "691",
-                "ispb": "49686505",
-                "name": "WASU - WALLET SUPPORT INSTITUIÇÃO DE PAGAMENTO LTDA"
+                "name": "BK INSTITUIÇÃO DE PAGAMENTO S.A. - EM LIQUIDAÇÃO EXTRAJUDICIAL"
               },
               {
                 "code": "692",
@@ -2549,7 +2509,7 @@
               {
                 "code": "697",
                 "ispb": "45056494",
-                "name": "JM CORRETORA DE CÂMBIO LTDA."
+                "name": "JM SOCIEDADE CORRETORA DE CÂMBIO LTDA."
               },
               {
                 "code": "698",
@@ -2564,7 +2524,7 @@
               {
                 "code": "700",
                 "ispb": "53822116",
-                "name": "MW INSTITUICAO DE PAGAMENTO LTDA"
+                "name": "MW INSTITUICAO DE PAGAMENTO LTDA - EM LIQUIDAÇÃO EXTRAJUDICIAL"
               },
               {
                 "code": "701",
@@ -2727,11 +2687,6 @@
                 "name": "WX INSTITUICAO DE PAGAMENTO LTDA"
               },
               {
-                "code": "772",
-                "ispb": "20833992",
-                "name": "COOPERATIVA DE CRÉDITO MÚTUO DOS EMPREGADOS DO CENTRO UNIVERSITÁRIO NEWTON PAIVA LTDA. - CREDIPAIVA"
-              },
-              {
                 "code": "773",
                 "ispb": "53908413",
                 "name": "KIWIFY INSTITUICAO DE PAGAMENTO LTDA"
@@ -2747,6 +2702,11 @@
                 "name": "CONTAAZUL INSTITUICAO DE PAGAMENTO LTDA."
               },
               {
+                "code": "776",
+                "ispb": "44650156",
+                "name": "ONCRED - SOCIEDADE DE CRÉDITO DIRETO S.A."
+              },
+              {
                 "code": "778",
                 "ispb": "58674454",
                 "name": "PB SOCIEDADE DE CREDITO DIRETO S.A."
@@ -2759,12 +2719,17 @@
               {
                 "code": "781",
                 "ispb": "58006471",
-                "name": "BARU DISTRIBUIDORA DE TÍTULOS E VALORES MOBILIÁRIOS LTDA."
+                "name": "BASE DISTRIBUIDORA DE TÍTULOS E VALORES MOBILIÁRIOS LTDA."
               },
               {
                 "code": "783",
                 "ispb": "31680151",
                 "name": "SWAP INSTITUIÇÃO DE PAGAMENTO S.A."
+              },
+              {
+                "code": "784",
+                "ispb": "17768068",
+                "name": "PINPAG INSTITUIÇÃO DE PAGAMENTO S.A."
               },
               {
                 "code": "785",
@@ -2822,9 +2787,44 @@
                 "name": "BANCO TRATON BRASIL S.A."
               },
               {
+                "code": "796",
+                "ispb": "48786608",
+                "name": "ASAAS SOCIEDADE DE CRÉDITO, FINANCIAMENTO E INVESTIMENTO S.A."
+              },
+              {
+                "code": "798",
+                "ispb": "01648418",
+                "name": "NSTECH IP INSTITUICAO DE PAGAMENTO S.A."
+              },
+              {
+                "code": "803",
+                "ispb": "25021356",
+                "name": "DLOCAL BRASIL INSTITUIÇÃO DE PAGAMENTO S.A."
+              },
+              {
                 "code": "804",
                 "ispb": "32343119",
                 "name": "MÊNTORE INSTITUIÇÃO DE PAGAMENTO S.A."
+              },
+              {
+                "code": "805",
+                "ispb": "38486817",
+                "name": "BANCO DE DESENVOLVIMENTO DE MINAS GERAIS S.A.-BDMG"
+              },
+              {
+                "code": "807",
+                "ispb": "63822040",
+                "name": "GUARDIAN SOCIEDADE DE CRÉDITO DIRETO S.A."
+              },
+              {
+                "code": "808",
+                "ispb": "40867163",
+                "name": "RENDIMENTO SOCIEDADE DE CRÉDITO DIRETO S.A."
+              },
+              {
+                "code": "810",
+                "ispb": "59379565",
+                "name": "99PAY SOCIEDADE DE CRÉDITO, FINANCIAMENTO E INVESTIMENTO S.A."
               }
             ]
           },
