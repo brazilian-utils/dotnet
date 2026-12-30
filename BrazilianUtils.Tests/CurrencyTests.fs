@@ -63,9 +63,19 @@ module CurrencyFormatTests =
         Assert.Equal<string>("1.234,56", actual)
 
     [<Fact>]
-    let ``Format returns empty string for invalid input`` () =
-        let actual = Format (box "not a number")
-        Assert.Equal<string>("", actual)
+    let ``Format reads a string without digits as zero`` () =
+        Assert.Equal<string>("0,00", Format (box "not a number"))
+        Assert.Equal<string>("0,00", Format null)
+
+    [<Fact>]
+    let ``Format returns empty string for what is not a finite number`` () =
+        Assert.Equal<string>("", Format (box nan))
+        Assert.Equal<string>("", Format (box infinity))
+        Assert.Equal<string>("", Format (box (obj ())))
+
+    [<Fact>]
+    let ``Format reads the last separator as thousands when 3 digits follow it`` () =
+        Assert.Equal<string>("1.234,00", Format (box "R$ 1.234"))
 
 module ParseCurrencyTests =
 
@@ -82,6 +92,17 @@ module ParseCurrencyTests =
     [<Fact>]
     let ``Parse digits only is read as cents`` () =
         Assert.Equal<float>(12.34, arredondar (Parse "1234"))
+
+    [<Theory>]
+    [<InlineData("R$ 1.234", 1234.0)>]
+    [<InlineData("R$ 1.000.000", 1000000.0)>]
+    [<InlineData("(R$ 1,00)", 1.0)>]
+    [<InlineData("1,00-", 1.0)>]
+    [<InlineData("- R$ 1,00", -1.0)>]
+    [<InlineData("abc", 0.0)>]
+    [<InlineData(null, 0.0)>]
+    let ``Parse reads a written amount`` (valor: string) (esperado: float) =
+        Assert.Equal<float>(esperado, Parse valor)
 
     [<Fact>]
     let ``Parse empty string is zero`` () =
@@ -116,6 +137,16 @@ module ConvertToWordsTests =
     let ``ConvertToWords almost zero values`` () =
         assertText "zero reais" (ConvertToWords 0.001M)
         assertText "zero reais" (ConvertToWords 0.009M)
+
+    [<Fact>]
+    let ``ConvertToWords truncates negative values toward zero`` () =
+        assertText "zero reais" (ConvertToWords -0.009M)
+        assertText "menos um real" (ConvertToWords -1.009M)
+
+    [<Fact>]
+    let ``ConvertToWords accepts up to 999 trillion and ignores the cents of large values`` () =
+        assertText "cem trilhões de reais" (ConvertToWords 100000000000000.02M)
+        Assert.EndsWith("novecentos e noventa e nove reais", ConvertToWords 999999999999999.99M)
 
     [<Fact>]
     let ``ConvertToWords negative millions`` () =
