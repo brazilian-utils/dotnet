@@ -35,7 +35,7 @@ let GetInfo (value: string) : PixKeyInfo option =
                 Some { Type = "email"; Value = valorAparado.ToLowerInvariant() }
             else
                 None
-        elif apenasDigitos.Length = 14 && Cnpj.IsValid valorAparado then
+        elif apenasDigitos.Length = 14 && Cnpj.IsValidWithOptions valorAparado (Some 2) then
             Some { Type = "cnpj"; Value = apenasDigitos }
         elif apenasDigitos.Length = 11 && not pareceTelefoneEscrito && Cpf.IsValid valorAparado then
             Some { Type = "cpf"; Value = apenasDigitos }

@@ -6,11 +6,19 @@ open Xunit
 [<Theory>]
 [<InlineData("001", "00000000", "Banco do Brasil S.A.")>]
 [<InlineData("007", "33657248", "BANCO NACIONAL DE DESENVOLVIMENTO ECONOMICO E SOCIAL")>]
+[<InlineData("009", "00394460", "Secretaria do Tesouro Nacional - STN")>]
 [<InlineData("260", "18236120", "NU PAGAMENTOS S.A. - INSTITUIÇÃO DE PAGAMENTO")>]
 let shouldGetBank (code: string) (ispb: string) (name: string) =
     let esperado : Bank.BankInfo option = Some { Code = code; Ispb = ispb; Name = name }
     Assert.Equal(esperado, Bank.GetByCode code)
     Assert.Equal(esperado, Bank.GetByIspb ispb)
+
+// Saíram do STR em dezembro de 2026.
+[<Theory>]
+[<InlineData("088")>]
+[<InlineData("387")>]
+let shouldNotGetFormerBank (code: string) =
+    Assert.Equal(None, Bank.GetByCode code)
 
 [<Fact>]
 let shouldListBanksOnceInCodeOrder () =

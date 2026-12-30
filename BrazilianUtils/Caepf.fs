@@ -1,6 +1,5 @@
 module BrazilianUtils.Caepf
 
-open System.Text
 open Helpers
 
 let private pesosPrimeiroDigito = [ 5; 4; 3; 2; 9; 8; 7; 6; 5; 4; 3; 2 ]
@@ -27,14 +26,9 @@ let FormatWithOptions (value: obj) (pad: bool option) : string = formatarCodigo 
 ///
 /// Examples:
 ///     Format "29311861000184" = "293.118.610/001-84"
-let Format (value: string) : string =
-    let apenasDigitos = OnlyNumbers value
-    let sb = StringBuilder(apenasDigitos)
-    if sb.Length > 3 then sb.Insert(3, ".") |> ignore
-    if sb.Length > 7 then sb.Insert(7, ".") |> ignore
-    if sb.Length > 11 then sb.Insert(11, "/") |> ignore
-    if sb.Length > 15 then sb.Insert(15, "-") |> ignore
-    sb.ToString()
+let Format (value: obj) : string = FormatWithOptions value None
+
+let private formato = formatoDeDigitos [ 3; 3; 3; 3; 2 ]
 
 /// Valida um CAEPF (Cadastro de Atividade Econômica da Pessoa Física): 14
 /// dígitos, sendo os 12 primeiros a base (CPF do titular + 3 dígitos de
@@ -43,9 +37,10 @@ let Format (value: string) : string =
 ///
 /// Examples:
 ///     IsValid "29311861000184" = true
-let IsValid (value: string) : bool =
-    let digitos = stringToIntList value
-    if not (hasLength 14 digitos) || not (isNotRepdigit digitos.[0..11]) then
+let IsValid (value: obj) : bool =
+    let texto = (lerCodigo value).Trim()
+    let digitos = if formato.IsMatch texto then stringToIntList texto else []
+    if digitos.IsEmpty || not (isNotRepdigit digitos.[0..11]) then
         false
     else
         let baseNumero = digitos.[0..11]
@@ -56,6 +51,4 @@ let IsValid (value: string) : bool =
         digitos.[12] = parEsperado / 10 && digitos.[13] = parEsperado % 10
 
 /// Remove a formatação do CAEPF e mantém apenas dígitos, limitado a 14 dígitos.
-let Parse (value: string) : string =
-    let apenasDigitos = OnlyNumbers value
-    if apenasDigitos.Length > 14 then apenasDigitos.Substring(0, 14) else apenasDigitos
+let Parse (value: obj) : string = digitosDoCodigo 14 value

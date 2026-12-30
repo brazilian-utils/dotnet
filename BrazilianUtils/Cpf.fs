@@ -1,7 +1,6 @@
 ﻿module BrazilianUtils.Cpf
 
 open Helpers
-open System.Text
 
 let private cpfLength = 11
 let private firstCheckDigitWeights = [ 10..-1..2 ]
@@ -32,13 +31,16 @@ let private isValidSecondCheckDigit (value : int list) =
     let checkDigit = value.[checkDigitPos]
     validateCheckDigit value secondCheckDigitWeights checkDigit
 
-let private hasCpfLength = hasLength cpfLength
+let private formato = formatoDeDigitos [ 3; 3; 3; 2 ]
 
 //  Visible members
-let IsValid cpf =
-    let cpf' = stringToIntList cpf
-    [ hasValue; hasCpfLength; isNotRepdigit; isValidFirstCheckDigit; isValidSecondCheckDigit ]
-    |> Seq.forall (fun validator -> validator cpf')
+let IsValid (cpf: string) : bool =
+    if isNull cpf || not (formato.IsMatch(cpf.Trim())) then
+        false
+    else
+        let digitos = stringToIntList cpf
+        [ isNotRepdigit; isValidFirstCheckDigit; isValidSecondCheckDigit ]
+        |> List.forall (fun validator -> validator digitos)
 
 /// Formata um CPF no padrão `000.000.000-00`, aplicando a máscara até onde os
 /// dígitos alcançarem. Aceita texto ou número inteiro e não valida (use
@@ -51,13 +53,7 @@ let FormatWithOptions (value: obj) (pad: bool option) (obfuscate: bool option) :
     let mascara = if obfuscate = Some true then "***.000.000-**" else "000.000.000-00"
     formatarCodigo mascara pad value
 
-let Format cpf =
-    let clearValue = OnlyNumbers cpf
-    let sb = StringBuilder(clearValue)
-    if sb.Length >= 3 then sb.Insert(3, ".") |> ignore
-    if sb.Length >= 7 then sb.Insert(7, ".") |> ignore
-    if sb.Length >= 11 then sb.Insert(11, "-") |> ignore
-    sb.ToString()
+let Format (value: obj) : string = FormatWithOptions value None None
 
 /// Remove os símbolos de formatação (mantém o restante).
 ///
@@ -70,9 +66,7 @@ let RemoveSymbols (cpf: string) : string =
 ///
 /// Examples:
 ///     Parse "943.895.751-04" = "94389575104"
-let Parse (value: string) : string =
-    let apenasDigitos = OnlyNumbers value
-    if apenasDigitos.Length > 11 then apenasDigitos.Substring(0, 11) else apenasDigitos
+let Parse (value: obj) : string = digitosDoCodigo cpfLength value
 
 let Generate () =
     let baseCpf = generateRandomNumbers (cpfLength - 2)

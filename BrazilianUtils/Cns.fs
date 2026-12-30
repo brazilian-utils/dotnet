@@ -1,7 +1,5 @@
 module BrazilianUtils.Cns
 
-open System
-open System.Text
 open Helpers
 
 /// Valida um CNS definitivo (começa com 1 ou 2): módulo 11 sobre os 11
@@ -41,13 +39,9 @@ let FormatWithOptions (value: obj) (pad: bool option) : string = formatarCodigo 
 ///
 /// Examples:
 ///     Format "123456789010001" = "123 4567 8901 0001"
-let Format (value: string) : string =
-    let apenasDigitos = OnlyNumbers value
-    let sb = StringBuilder(apenasDigitos)
-    if sb.Length > 3 then sb.Insert(3, " ") |> ignore
-    if sb.Length > 8 then sb.Insert(8, " ") |> ignore
-    if sb.Length > 13 then sb.Insert(13, " ") |> ignore
-    sb.ToString()
+let Format (value: obj) : string = FormatWithOptions value None
+
+let private formato = formatoDeDigitos [ 3; 4; 4; 4 ]
 
 /// Valida um CNS (Cartão Nacional de Saúde): 15 dígitos. Cartões definitivos
 /// começam com 1 ou 2, provisórios com 7, 8 ou 9, cada um com sua própria
@@ -55,17 +49,16 @@ let Format (value: string) : string =
 ///
 /// Examples:
 ///     IsValid "123456789010000" = true
-let IsValid (value: string) : bool =
-    let digitos = stringToIntList value
-    if not (hasLength 15 digitos) then
+let IsValid (value: obj) : bool =
+    let texto = (lerCodigo value).Trim()
+    if not (formato.IsMatch texto) then
         false
     else
+        let digitos = stringToIntList texto
         match digitos.[0] with
         | 1 | 2 -> ehDefinitivoValido digitos
         | 7 | 8 | 9 -> ehProvisorioValido digitos
         | _ -> false
 
 /// Remove a formatação do CNS e mantém apenas dígitos, limitado a 15 dígitos.
-let Parse (value: string) : string =
-    let apenasDigitos = OnlyNumbers value
-    if apenasDigitos.Length > 15 then apenasDigitos.Substring(0, 15) else apenasDigitos
+let Parse (value: obj) : string = digitosDoCodigo 15 value

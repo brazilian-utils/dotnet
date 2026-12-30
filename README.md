@@ -134,12 +134,11 @@ using BrazilianUtils;
 Cnpj.IsValid("11.886.541/0001-85");  // true
 Cnpj.IsValid("11886541000185");      // true
 
-// CNPJ Alfanumérico (Instrução Normativa RFB nº 2.119)
-Cnpj.IsValid("AA.BBB.CCC/DDDD-01");  // true (se os dígitos verificadores forem válidos)
-
 Cnpj.IsValid("cnpj-invalido");       // false
 Cnpj.IsValid("");                    // false
 Cnpj.IsValid(null);                  // false
+
+// CNPJ Alfanumérico (Instrução Normativa RFB nº 2.119)
 Cnpj.IsValidWithOptions("12.ABC.345/01DE-35", Some 2);  // true (versão 2: aceita o alfanumérico)
 Cnpj.IsValidWithOptions("12.ABC.345/01DE-35", Some 1);  // false (versão 1: só dígitos)
 ```
@@ -148,6 +147,7 @@ Cnpj.IsValidWithOptions("12.ABC.345/01DE-35", Some 1);  // false (versão 1: só
 
 ```csharp
 Cnpj.Format("11886541000185");  // "11.886.541/0001-85"
+Cnpj.FormatWithOptions("12ABC34501DE35", None, Some 2, None);     // "12.ABC.345/01DE-35"
 Cnpj.FormatWithOptions("11886541000185", None, None, Some true);  // "**.886.541/0001-**"
 ```
 
@@ -883,6 +883,7 @@ Valida a matrícula de 32 dígitos de uma certidão de registro civil (art. 473 
 using BrazilianUtils;
 
 Certidao.IsValid("104539 01 55 2013 1 00012 021 0000123 21", None);  // true
+Certidao.IsValid("104539 01 55 2013 1 00012 021 0000123 21", Some ["death"]);  // false (é de nascimento)
 ```
 
 #### Formatar
@@ -957,6 +958,7 @@ Verifica apenas a estrutura de um registro/inscrição profissional (OAB, CRM, C
 using BrazilianUtils;
 
 RegistroProfissional.IsValid({ Value = "123456/SP"; Council = "OAB"; State = None });     // true
+RegistroProfissional.IsValid({ Value = "CRO-SP-TPD 1234"; Council = "CRO"; State = None });  // true
 RegistroProfissional.IsValid({ Value = "SP-123456/O-3"; Council = "CRC"; State = None }); // true
 ```
 

@@ -139,6 +139,26 @@
             "returns": "978-85-333-0227-3"
           },
           "note": "separators other than a hyphen are read, as in isbn.isValid"
+        },
+        {
+          "id": "isbn.format#new-brazilian-registrant",
+          "args": [
+            "9786597000005"
+          ],
+          "expect": {
+            "returns": "978-65-970000-0-5"
+          },
+          "note": "RangeMessage of 2026-12-28 (javascript#661) assigns 978-65-970000"
+        },
+        {
+          "id": "isbn.format#registrant-new-length",
+          "args": [
+            "9786076800003"
+          ],
+          "expect": {
+            "returns": "978-607-68-0000-3"
+          },
+          "note": "RangeMessage of 2026-12-28 (javascript#661) gives 978-607-68 a registrant of 2 digits"
         }
       ]
     },
@@ -376,6 +396,44 @@
             }
           },
           "note": "JavaScript's own test: should split a Brazilian ISBN of the group 65"
+        },
+        {
+          "id": "isbn.getInfo#new-brazilian-registrant",
+          "args": [
+            "9786597000005"
+          ],
+          "expect": {
+            "returns": {
+              "isbn": "9786597000005",
+              "prefix": "978",
+              "registrationGroup": "65",
+              "registrant": "970000",
+              "publication": "0",
+              "checkDigit": 5,
+              "agency": "Brazil",
+              "isBrazilian": true
+            }
+          },
+          "note": "RangeMessage of 2026-12-28 (javascript#661) assigns 978-65-970000"
+        },
+        {
+          "id": "isbn.getInfo#registrant-new-length",
+          "args": [
+            "9786076800003"
+          ],
+          "expect": {
+            "returns": {
+              "isbn": "9786076800003",
+              "prefix": "978",
+              "registrationGroup": "607",
+              "registrant": "68",
+              "publication": "0000",
+              "checkDigit": 3,
+              "agency": "Mexico",
+              "isBrazilian": false
+            }
+          },
+          "note": "RangeMessage of 2026-12-28 (javascript#661) gives 978-607-68 a registrant of 2 digits"
         }
       ]
     },
