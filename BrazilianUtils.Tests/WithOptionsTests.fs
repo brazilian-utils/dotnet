@@ -143,3 +143,34 @@ let shouldListHolidaysInOrderInEveryYearAndState () =
 let shouldNotInflectMillionsInTheFeminine () =
     Assert.Equal("dois milhões duzentas mil e duas", Number.ConvertToWordsWithOptions 2200002.0 (Some "feminine"))
     Assert.Equal("", Number.ConvertToWordsWithOptions 1e15 None)
+
+// A pontuação depois do último dígito não é o separador decimal.
+[<Theory>]
+[<InlineData("R$ 1.234,56.", 1234.56, "1.234,56")>]
+[<InlineData("R$ 10,00 (dez reais).", 10.0, "10,00")>]
+[<InlineData("R$ 10,00...", 10.0, "10,00")>]
+[<InlineData("-1.234,56.", -1234.56, "-1.234,56")>]
+[<InlineData("1234.", 1234.0, "1.234,00")>]
+[<InlineData("1.234,", 1234.0, "1.234,00")>]
+[<InlineData("12,", 12.0, "12,00")>]
+[<InlineData(",50", 0.5, "0,50")>]
+[<InlineData("R$ .", 0.0, "0,00")>]
+let shouldReadCurrencyEndingInPunctuation (texto: string) (valor: float) (formatado: string) =
+    Assert.Equal(valor, Currency.ParseWithOptions texto None)
+    Assert.Equal(formatado, Currency.FormatWithOptions texto None None)
+
+[<Theory>]
+[<InlineData("fulano ltda-me", "Fulano LTDA-ME")>]
+[<InlineData("fulano comércio ltda-me", "Fulano Comércio LTDA-ME")>]
+[<InlineData("fulano s/a-me", "Fulano S/A-ME")>]
+[<InlineData("fulano ltda-me epp", "Fulano LTDA-ME EPP")>]
+[<InlineData("fulano ltda-me centro", "Fulano LTDA-Me Centro")>]
+[<InlineData("-me", "-Me")>]
+[<InlineData("diga-me", "Diga-Me")>]
+[<InlineData("não-me-toque", "Não-Me-Toque")>]
+let shouldKeepMeAfterDesignation (texto: string) (esperado: string) =
+    Assert.Equal(esperado, Text.CapitalizeWithOptions texto None None)
+
+[<Fact>]
+let shouldKeepMeAfterDesignationOutOfTheList () =
+    Assert.Equal("Fulano Ltda-ME", Text.CapitalizeWithOptions "fulano ltda-me" None (Some [ "ME" ]))
