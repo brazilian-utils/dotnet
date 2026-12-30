@@ -159,3 +159,189 @@ let shouldReadFileInsideZip () =
 let shouldKeepLastRowOfRepeatedCode () =
     let itens = (tabela [ "1", "primeira"; "2", "b"; "1", "última" ]).Itens
     Assert.Equal<string list>([ "2|b"; "1|última" ], emTexto (manterUltimo itens))
+
+/// Monta um `.xlsx` com o nome e o XML das linhas de cada planilha.
+let private criarXlsx (textos: string list) (planilhas: (string * string) list) : byte[] =
+    use memoria = new MemoryStream()
+    using (new System.IO.Compression.ZipArchive(memoria, System.IO.Compression.ZipArchiveMode.Create, true)) (fun zip ->
+        let gravar (caminho: string) (xml: string) =
+            use escritor = new StreamWriter((zip.CreateEntry caminho).Open())
+            escritor.Write xml
+        let ns = "xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\""
+        let juntar (criar: int -> string * string -> string) = planilhas |> List.mapi criar |> String.concat ""
+        juntar (fun i (nome, _) -> sprintf "<sheet name=\"%s\" sheetId=\"%d\" r:id=\"rId%d\"/>" nome (i + 1) i)
+        |> sprintf
+            "<workbook %s xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"><sheets>%s</sheets></workbook>"
+            ns
+        |> gravar "xl/workbook.xml"
+        juntar (fun i _ -> sprintf "<Relationship Id=\"rId%d\" Target=\"worksheets/sheet%d.xml\"/>" i i)
+        |> sprintf "<Relationships>%s</Relationships>"
+        |> gravar "xl/_rels/workbook.xml.rels"
+        planilhas
+        |> List.iteri (fun i (_, linhas) ->
+            gravar
+                (sprintf "xl/worksheets/sheet%d.xml" i)
+                (sprintf "<worksheet %s><sheetData>%s</sheetData></worksheet>" ns linhas))
+        if not textos.IsEmpty then
+            textos
+            |> List.map (sprintf "<si>%s</si>")
+            |> String.concat ""
+            |> sprintf "<sst %s>%s</sst>" ns
+            |> gravar "xl/sharedStrings.xml")
+    memoria.ToArray()
+
+/// XML de uma linha com os textos nas próprias células, a partir da coluna A.
+let private criarLinha (numero: int) (celulas: string list) : string =
+    celulas
+    |> List.mapi (fun i texto ->
+        sprintf "<c r=\"%c%d\" t=\"inlineStr\"><is><t>%s</t></is></c>" (char (int 'A' + i)) numero texto)
+    |> String.concat ""
+    |> sprintf "<row r=\"%d\">%s</row>" numero
+
+let private criarLinhas (linhas: string list list) : string =
+    linhas |> List.mapi (fun i linha -> criarLinha (i + 1) linha) |> String.concat ""
+
+[<Fact>]
+let shouldReadXlsx () =
+    let xlsx =
+        criarXlsx
+            [ "<t>simples</t>"; "<r><t>com </t></r><r><t>formato</t></r><rPh><t>fonética</t></rPh>" ]
+            [ "Vazia", ""
+              "Dados &amp; textos",
+              "<row r=\"2\"><c r=\"A2\" t=\"s\"><v>1</v></c><c r=\"C2\"><v>45</v></c><c r=\"AA2\" t=\"s\"><v>0</v></c></row>" ]
+    match Xlsx.ler xlsx with
+    | [ "Vazia", []; "Dados & textos", [ []; linha ] ] ->
+        Assert.Equal(27, linha.Length)
+        Assert.Equal<string list>([ "com formato"; ""; "45" ], List.truncate 3 linha)
+        Assert.Equal("simples", linha.[26])
+    | planilhas -> failwithf "Planilhas inesperadas: %A" planilhas
+    deveFalhar (fun () -> Xlsx.ler [| 1uy; 2uy |])
+
+/// Um texto do convênio com os Anexos I a XXVI: o II com as linhas dadas e um
+/// item em cada um dos outros.
+let private criarConvenio (segmentos: string) (linhas: string) : string =
+    let romanos =
+        [ "III"; "IV"; "V"; "VI"; "VII"; "VIII"; "IX"; "X"; "XI"; "XII"; "XIII"; "XIV"; "XV"; "XVI"; "XVII"; "XVIII"
+          "XIX"; "XX"; "XXI"; "XXII"; "XXIII"; "XXIV"; "XXV"; "XXVI" ]
+    let anexo = sprintf "<p class=\"A6-1Subtitulo\">ANEXO %s</p><table>%s</table>"
+    let outros =
+        romanos
+        |> List.mapi (fun i numero ->
+            anexo numero (sprintf "<tr><td>1.0</td><td>%02d.001.00</td><td>1</td><td>Item</td></tr>" (i + 2)))
+    let demais =
+        [ for i in 2..25 -> sprintf "<tr><td>%02d</td><td>Segmento %d</td><td>%02d</td></tr>" i i i ] |> String.concat ""
+    anexo "I" (segmentos + demais) + anexo "II" linhas + String.concat "" outros
+
+[<Fact>]
+let shouldReadCest () =
+    let segmentos =
+        "<tr><td>ITEM</td><td>NOME</td><td>CÓDIGO</td></tr>"
+        + "<tr><td>01</td><td>Auto<!-- <b>x</b> -->pe&ccedil;as</td><td>01</td></tr>"
+        + "<tr><td class=\"A9-1verde\">01</td><td>Nome anterior</td><td>01</td></tr>"
+    let linhas =
+        [ "<tr><td>1.0</td><td><p>01.001.00</p></td><td>3815.12.10</td><td>Catalisadores  de\n<b>milho verde</b>; .</td></tr>"
+          "<tr><td class=\"A9-2verde\">1.0</td><td>01.001.00</td><td>1</td><td>Superada pela cor</td></tr>"
+          "<tr><td class=\"A9Remissao\">Redação anterior dada ao item 1.0, efeitos até 31.12.17.</td></tr>"
+          "<tr><td>1.0</td><td>01.001.00</td><td>1</td><td>Superada pela nota</td></tr>"
+          "<tr><td class=\"A9Remissao\">Nova redação, efeitos a partir de 1º.01.18.</td></tr>"
+          "<tr><td>2.0</td><td>01.002.00</td><td>1</td><td>Nova</td></tr>"
+          "<tr><td>3.0</td><td>01.003.00</td><td>1</td><td>REVOGADO</td></tr>" ]
+        |> String.concat "\n"
+    let ler = criarConvenio segmentos >> Cest.ler hoje >> emTexto
+    let itens = ler linhas
+    Assert.Equal<string list>(
+        [ "0100100|Catalisadores de milho verde|Autopeças"; "0100200|Nova|Autopeças"; "0200100|Item|Segmento 2" ],
+        List.truncate 3 itens
+    )
+    Assert.Equal(26, itens.Length)
+    // Redação que ainda não vale, segmentos misturados, sem descrição e anexo ausente.
+    deveFalhar (fun () -> ler (linhas + "<tr><td class=\"A9Remissao\">Nova redação, efeitos a partir de 30.09.26.</td></tr>"))
+    Assert.Equal(26, (ler (linhas + "<tr><td class=\"A9Remissao\">Nova redação, efeitos a partir de 29.09.26.</td></tr>")).Length)
+    deveFalhar (fun () -> ler (linhas + "<tr><td>4.0</td><td>02.004.00</td><td>1</td><td>X</td></tr>"))
+    deveFalhar (fun () -> ler (linhas + "<tr><td>4.0</td><td>01.004.00</td><td>1</td><td>.</td></tr>"))
+    deveFalhar (fun () -> Cest.ler hoje "<html></html>")
+
+[<Fact>]
+let shouldReadNbs () =
+    let cabecalho = "NBS 2.0;DESCRIÇÃO\r\n"
+    let itens =
+        Nbs.ler (
+            cabecalho
+            + "1.01;Serviços de construção\r\n"
+            + "1.0101.1;Subposição\r\n"
+            + "1.0101.11.00;\"Edificações \"\"residenciais\"\"\nde um pavimento\"\r\n"
+            + "1.0101.12.00;Um; dois\r\n"
+        )
+    Assert.Equal<string list>([ "101011100|Edificações \"residenciais\" de um pavimento"; "101011200|Um; dois" ], emTexto itens)
+    deveFalhar (fun () -> Nbs.ler "NBS 3.0;DESCRIÇÃO\r\n1.0101.11.00;X")
+
+[<Fact>]
+let shouldReadServiceItems () =
+    let cabecalho = [ "CÓDIGO DE TRIBUTAÇÃO NACIONAL"; "ITEM"; "SUBITEM"; "DESDOBRO NACIONAL"; "DESCRIÇÃO" ]
+    let linhas =
+        [ [ "010000"; "1"; "0"; "0"; "Serviços de informática" ]
+          [ "010100"; "1"; "1"; "0"; " Análise  de sistemas. " ]
+          [ "010101"; "1"; "1"; "1"; "Desdobramento" ]
+          [ "400100"; "40"; "01"; "0"; "Obras de arte" ]
+          [ "990100"; "99"; "1"; "0"; "Fora da lei" ]
+          [ "010200"; "1"; "2"; "0"; "" ]
+          [] ]
+    Assert.Equal<string list>([ "0101|Análise de sistemas."; "4001|Obras de arte" ], emTexto (ServiceItem.ler (cabecalho :: linhas)))
+    deveFalhar (fun () -> ServiceItem.ler linhas)
+    let xlsx = criarXlsx [] [ "Capa", ""; "LISTA.SERV.NAC.", criarLinhas (cabecalho :: linhas) ]
+    Assert.Equal(2, (ServiceItem.montar xlsx).Itens.Length)
+    deveFalhar (fun () -> ServiceItem.montar (criarXlsx [] [ "Capa", "" ]))
+
+[<Fact>]
+let shouldFindServiceItemsWorkbook () =
+    let anexo nome = @"{""url"":""https:\u002F\u002Fwww.gov.br\u002Fnfse\u002Fdocs\u002F" + nome + @"""}"
+    let html =
+        anexo "a.pdf"
+        + anexo "anexo_b-nbs2-lista_servico_nacional-snnfse-v1-01-20260122.xlsx"
+        + anexo "anexo-b-nbs2-lista-servico-nacional-snnfse-v1.02-20260601.xlsx"
+        + anexo "anexo-b-nbs2-lista-servico-nacional-snnfse-v1.01-20260122.xlsx"
+    Assert.Equal(
+        "https://www.gov.br/nfse/docs/anexo-b-nbs2-lista-servico-nacional-snnfse-v1.02-20260601.xlsx/@@download/file",
+        ServiceItem.lerEndereco html
+    )
+    deveFalhar (fun () -> ServiceItem.lerEndereco "<a href=\"/nfse/a.pdf\"></a>")
+
+[<Fact>]
+let shouldFindNewestClassTribWorkbook () =
+    let link conteudo titulo = sprintf "<a href=\"exibirArquivo.aspx?conteudo=%s\"><span>%s</span></a>\n" conteudo titulo
+    let html =
+        link "a=" "Tabela de Código de Classificação Tributária do IBS/CBS - Publicada em 30/12/2025"
+        + link "b c=" "Tabela de Classificação  Tributária do IBS e CBS - Publicada em 23/06/2026"
+        + link "d=" "Tabela de CFOP - Publicada em 01/07/2026"
+    Assert.Equal(
+        ("https://www.nfe.fazenda.gov.br/portal/exibirArquivo.aspx?conteudo=b+c=",
+         "Tabela de Classificação Tributária do IBS e CBS - Publicada em 23/06/2026"),
+        ClassTrib.lerVersaoMaisRecente html
+    )
+    deveFalhar (fun () -> ClassTrib.lerVersaoMaisRecente (link "d=" "Tabela de CFOP - Publicada em 01/07/2026"))
+
+[<Fact>]
+let shouldReadClassTrib () =
+    let cabecalho =
+        [ "CST-IBS/CBS"; "Descrição CST-IBS/CBS"; "cClassTrib"; "Nome cClassTrib"; "Descrição  cClassTrib"; "dIniVig"; "dFimVig" ]
+    let ler linhas =
+        let xlsx =
+            criarXlsx
+                []
+                [ "CST", criarLinhas [ [ "CST-IBS/CBS"; "Descrição CST-IBS/CBS" ]; [ "000"; "Tributação integral" ]; [ "200"; "Alíquota reduzida" ] ]
+                  "cClassTrib", criarLinhas (cabecalho :: linhas) ]
+        let csts, classificacoes = ClassTrib.ler hoje xlsx
+        emTexto csts, emTexto classificacoes
+    // 46294 é 29/09/2026.
+    let linhas =
+        [ [ "000"; "Tributação integral"; "000001"; "Nome"; "Descrição"; "45658"; "" ]
+          [ "200"; "Alíquota reduzida em 60%"; "200001"; "Último dia"; "D"; "45658"; "46294" ]
+          [ "200"; "Alíquota zero"; "200002"; "Encerrada"; "D"; "45658"; "46293" ]
+          [ "200"; "Alíquota zero"; "200003"; "Futura"; "D"; "46295"; "" ] ]
+    let csts, classificacoes = ler linhas
+    Assert.Equal<string list>([ "000|Tributação integral"; "200|Alíquota reduzida" ], csts)
+    Assert.Equal<string list>([ "000001|Nome|Descrição"; "200001|Último dia|D" ], classificacoes)
+    deveFalhar (fun () -> ler [ [ "000"; "X"; "200001"; "CST errado"; "D" ] ])
+    deveFalhar (fun () -> ler [ [ "999"; "X"; "999001"; "CST que não existe"; "D" ] ])
+    deveFalhar (fun () -> ler [ [ "000"; "X"; "000001"; ""; "Sem nome" ] ])
+    deveFalhar (fun () -> ler [ [ "000"; "X"; "000001"; "Nome"; "D"; "01/01/2026" ] ])
