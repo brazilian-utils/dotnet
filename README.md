@@ -339,7 +339,7 @@ using BrazilianUtils;
 Boleto.IsValid("00198.10001 00030.212237 00217.236553 1 35742800321323");  // true
 
 // Código de barras (44 dígitos)
-Boleto.IsValid("00193357428003213230001000302122700021723655");  // true
+Boleto.IsValid("00191357428003213238100000030212230021723655");  // true
 
 Boleto.IsValid("boleto-invalido");  // false
 ```
