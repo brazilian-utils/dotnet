@@ -11,7 +11,7 @@
       "id": "text.capitalize",
       "level": "extended",
       "summary": "Capitalizes a string the way a Brazilian name, company name or address is written.",
-      "description": "Capitalizes the first letter of each word the way a Brazilian name, company name or address is written.\n\nFor example, `\"jose da silva\"` becomes `\"Jose da Silva\"`, `\"empresa ltda\"` becomes `\"Empresa LTDA\"` and `\"santana/rs\"` becomes `\"Santana/RS\"`.\n\n- `options.lowerCaseWords` lists the words kept in lower case between two words. The default is the prepositions and the conjunction `e`: `a`, `ao`, `aos`, `à`, `às`, `ante`, `após`, `até`, `com`, `da`, `das`, `de`, `do`, `dos`, `e`, `em`, `na`, `nas`, `no`, `nos`, `num`, `numa`, `o`, `para`, `pela`, `pelas`, `pelo`, `pelos`, `perante`, `por`, `sem`, `sob`, `sobre`, plus the particles `del`, `della`, `den`, `der`, `di`, `du`, `van` and `von`. The articles are only `a` and `o`. Until 2.4.0 `ao`, `aos`, `à`, `às`, `para`, `pela(s)`, `pelo(s)`, `sob`, `sobre`, `até`, `num`, `numa`, `ante`, `após` and `perante` were capitalized.\n- `options.upperCaseWords` lists the words always in upper case. The default is the company designations (`CIA`, `EIRELI`, `EPP`, `LTDA`, `ME`, `MEI`, `S.A`, `S.A.`, `S.S.`, `S/A`, `S/S`, `SCP`), the document abbreviations (`CEP`, `CNPJ`, `CPF`, `RG`, `UF`) and the roman numerals. The match ignores case. `S/A` and `S/S` are matched across the slash even though a slash splits words (`\"casa de carnes s/a\"` becomes `\"Casa de Carnes S/A\"`). A list given replaces its default, so `{ upperCaseWords: [] }` turns `\"empresa ltda\"` into `\"Empresa Ltda\"`. A state code after a `/`, or ending the value after a spaced hyphen, a spaced en dash or a comma, stays upper case even with `upperCaseWords` given.\n- Words split at whitespace, `-`, `/`, apostrophes and adjoining punctuation. Runs of whitespace (spaces, tabs, newlines) collapse into one space, and the whitespace at the start and at the end is dropped.\n- A lower-case word keeps its capital when it is first, last or followed by punctuation. `ME` is upper-cased only as a designation (last word, or right before another company designation such as `EPP` or `S/A`), never when a hyphen or an apostrophe attaches it to the previous word (`\"diga-me\"` becomes `\"Diga-Me\"`). `S.A` typed without the final dot is a designation too (`\"empresa s.a\"` becomes `\"Empresa S.A\"`; until 2.4.0 it was `\"Empresa S.a\"`). `SA` without dots is left alone (the surname Sá).\n- The elided particle `d` is lower case wherever it appears, even as the first word, but only when an apostrophe and a word follow it (`\"santa bárbara d'oeste\"` becomes `\"Santa Bárbara d'Oeste\"`; `\"rua d\"` becomes `\"Rua D\"`). A single letter right after an apostrophe is the English possessive and stays lower case (`\"bob's\"` becomes `\"Bob's\"`).\n- Roman numerals from `II` to `XXXIX` are upper-cased (`\"rua xxiv de maio\"` becomes `\"Rua XXIV de Maio\"`). `VI` is left out because it is also the verb form \"vi\", and numerals from `XL` on are left out because letters such as L, C and D spell ordinary words. 2.4.0 stopped at `XXIII`.\n- A state code (UF) is upper-cased after a `/` (`\"santana/rs\"` becomes `\"Santana/RS\"`). As the last word, it is also upper-cased after a spaced hyphen, a spaced en dash or a comma, the \"Cidade - UF\" form of the Correios addressing guide: `\"brasília - df\"` becomes `\"Brasília - DF\"`. Anywhere else, or after an unspaced hyphen (`\"brasília-df\"`), the two letters are an ordinary word. 2.4.0 upper-cased a state code only after `/`.\n- Only a real state code counts: `\"santana/br\"` becomes `\"Santana/Br\"`.\n- A first letter whose upper case is two letters (`ß`) keeps its case: `\"straße\"` becomes `\"Straße\"` and `\"ßa\"` stays `\"ßa\"`. The letters after the first are lowered one by one, so `\"İSTANBUL\"` becomes `\"İstanbul\"`.\n- A `lowerCaseWords` or `upperCaseWords` that is not an array falls back to its default, and a member that is not a string is ignored. A `value` that is not a string returns an empty string.",
+      "description": "Capitalizes the first letter of each word the way a Brazilian name, company name or address is written.\n\nFor example, `\"jose da silva\"` becomes `\"Jose da Silva\"`, `\"empresa ltda\"` becomes `\"Empresa LTDA\"` and `\"santana/rs\"` becomes `\"Santana/RS\"`.\n\n- `options.lowerCaseWords` lists the words kept in lower case between two words. The default is the prepositions and the conjunction `e`: `a`, `ao`, `aos`, `à`, `às`, `ante`, `após`, `até`, `com`, `da`, `das`, `de`, `do`, `dos`, `e`, `em`, `na`, `nas`, `no`, `nos`, `num`, `numa`, `o`, `para`, `pela`, `pelas`, `pelo`, `pelos`, `perante`, `por`, `sem`, `sob`, `sobre`, plus the particles `del`, `della`, `den`, `der`, `di`, `du`, `van` and `von`. The articles are only `a` and `o`. Until 2.4.0 `ao`, `aos`, `à`, `às`, `para`, `pela(s)`, `pelo(s)`, `sob`, `sobre`, `até`, `num`, `numa`, `ante`, `após` and `perante` were capitalized.\n- `options.upperCaseWords` lists the words always in upper case. The default is the company designations (`CIA`, `EIRELI`, `EPP`, `LTDA`, `ME`, `MEI`, `S.A`, `S.A.`, `S.S.`, `S/A`, `S/S`, `SCP`), the document abbreviations (`CEP`, `CNPJ`, `CPF`, `RG`, `UF`) and the roman numerals. The match ignores case. `S/A` and `S/S` are matched across the slash even though a slash splits words (`\"casa de carnes s/a\"` becomes `\"Casa de Carnes S/A\"`). A list given replaces its default, so `{ upperCaseWords: [] }` turns `\"empresa ltda\"` into `\"Empresa Ltda\"`. A state code after a `/`, or ending the value after a spaced hyphen, a spaced en dash or a comma, stays upper case even with `upperCaseWords` given.\n- Words split at whitespace, `-`, `/`, apostrophes and adjoining punctuation. Runs of whitespace (spaces, tabs, newlines) collapse into one space, and the whitespace at the start and at the end is dropped.\n- A lower-case word keeps its capital when it is first, last or followed by punctuation. `ME` is upper-cased only as a designation (last word, or right before another company designation such as `EPP` or `S/A`), never when a hyphen or an apostrophe attaches it to the previous word (`\"diga-me\"` becomes `\"Diga-Me\"`), unless that word is a company designation too (`\"fulano ltda-me\"` becomes `\"Fulano LTDA-ME\"`). `S.A` typed without the final dot is a designation too (`\"empresa s.a\"` becomes `\"Empresa S.A\"`; until 2.4.0 it was `\"Empresa S.a\"`). `SA` without dots is left alone (the surname Sá).\n- The elided particle `d` is lower case wherever it appears, even as the first word, but only when an apostrophe and a word follow it (`\"santa bárbara d'oeste\"` becomes `\"Santa Bárbara d'Oeste\"`; `\"rua d\"` becomes `\"Rua D\"`). A single letter right after an apostrophe is the English possessive and stays lower case (`\"bob's\"` becomes `\"Bob's\"`).\n- Roman numerals from `II` to `XXXIX` are upper-cased (`\"rua xxiv de maio\"` becomes `\"Rua XXIV de Maio\"`). `VI` is left out because it is also the verb form \"vi\", and numerals from `XL` on are left out because letters such as L, C and D spell ordinary words. 2.4.0 stopped at `XXIII`.\n- A state code (UF) is upper-cased after a `/` (`\"santana/rs\"` becomes `\"Santana/RS\"`). As the last word, it is also upper-cased after a spaced hyphen, a spaced en dash or a comma, the \"Cidade - UF\" form of the Correios addressing guide: `\"brasília - df\"` becomes `\"Brasília - DF\"`. Anywhere else, or after an unspaced hyphen (`\"brasília-df\"`), the two letters are an ordinary word. 2.4.0 upper-cased a state code only after `/`.\n- Only a real state code counts: `\"santana/br\"` becomes `\"Santana/Br\"`.\n- A first letter whose upper case is two letters (`ß`) keeps its case: `\"straße\"` becomes `\"Straße\"` and `\"ßa\"` stays `\"ßa\"`. The letters after the first are lowered one by one, so `\"İSTANBUL\"` becomes `\"İstanbul\"`.\n- A `lowerCaseWords` or `upperCaseWords` that is not an array falls back to its default, and a member that is not a string is ignored. A `value` that is not a string returns an empty string.",
       "params": [
         {
           "name": "value",
@@ -1706,6 +1706,71 @@
             "returns": "José Maria"
           },
           "note": "JavaScript docs example: every run of whitespace collapses into one space"
+        },
+        {
+          "id": "text.capitalize#ltda-me",
+          "args": [
+            "fulano comércio ltda-me"
+          ],
+          "expect": {
+            "returns": "Fulano Comércio LTDA-ME"
+          },
+          "note": "JavaScript's own test (#664): when a hyphen attaches ME to another designation"
+        },
+        {
+          "id": "text.capitalize#s-a-me",
+          "args": [
+            "fulano s/a-me"
+          ],
+          "expect": {
+            "returns": "Fulano S/A-ME"
+          },
+          "note": "JavaScript's own test (#664): when a hyphen attaches ME to another designation"
+        },
+        {
+          "id": "text.capitalize#ltda-me-epp",
+          "args": [
+            "fulano ltda-me epp"
+          ],
+          "expect": {
+            "returns": "Fulano LTDA-ME EPP"
+          },
+          "note": "JavaScript's own test (#664): when a hyphen attaches ME to another designation"
+        },
+        {
+          "id": "text.capitalize#ltda-me-not-last",
+          "args": [
+            "fulano ltda-me centro"
+          ],
+          "expect": {
+            "returns": "Fulano LTDA-Me Centro"
+          },
+          "note": "JavaScript's own test (#664): when a hyphen attaches ME to another designation"
+        },
+        {
+          "id": "text.capitalize#ltda-me-own-list",
+          "args": [
+            "fulano ltda-me",
+            {
+              "upperCaseWords": [
+                "ME"
+              ]
+            }
+          ],
+          "expect": {
+            "returns": "Fulano Ltda-ME"
+          },
+          "note": "JavaScript's own test (#664): when a hyphen attaches ME to another designation"
+        },
+        {
+          "id": "text.capitalize#hyphen-me-alone",
+          "args": [
+            "-me"
+          ],
+          "expect": {
+            "returns": "-Me"
+          },
+          "note": "JavaScript's own test (#664): when a hyphen attaches ME to another designation"
         }
       ]
     },
