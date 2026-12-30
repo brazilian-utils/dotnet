@@ -22,6 +22,12 @@ jobs:
     
     - name: Build
       run: dotnet build --no-restore
+
+    # O padrão das imagens Alpine do .NET, sem a cultura pt-BR.
+    - name: Test without ICU
+      env:
+        DOTNET_SYSTEM_GLOBALIZATION_INVARIANT: 1
+      run: dotnet test BrazilianUtils.Tests --no-build
     
     - name: Test
       run: dotnet test BrazilianUtils.Tests --no-build --verbosity normal

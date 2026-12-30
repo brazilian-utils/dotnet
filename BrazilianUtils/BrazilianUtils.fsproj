@@ -14,7 +14,6 @@
         <Compile Include="Cbo.fs" />
         <Compile Include="Cnae.fs" />
         <Compile Include="Ncm.fs" />
-        <Compile Include="Municipality.fs" />
         <Compile Include="Bank.fs" />
         <Compile Include="BankAccount.fs" />
         <Compile Include="Cfop.fs" />
@@ -33,7 +32,6 @@
         <Compile Include="Cpf.fs" />
         <Compile Include="Cnpj.fs" />
         <Compile Include="Phone.fs" />
-        <Compile Include="Cep.fs" />
         <Compile Include="Email.fs" />
         <Compile Include="LegalNature.fs" />
         <Compile Include="Text.fs" />
@@ -45,8 +43,10 @@
         <Compile Include="Cno.fs" />
         <Compile Include="Cei.fs" />
         <Compile Include="Cns.fs" />
-        <Compile Include="State.fs" />
         <Compile Include="AreaCode.fs" />
+        <Compile Include="Municipality.fs" />
+        <Compile Include="State.fs" />
+        <Compile Include="Cep.fs" />
         <Compile Include="Csosn.fs" />
         <Compile Include="Date.fs" />
         <Compile Include="NfeKey.fs" />
@@ -69,6 +69,9 @@
         </EmbeddedResource>
         <EmbeddedResource Include="Data\municipalities.json">
             <LogicalName>municipalities.json</LogicalName>
+        </EmbeddedResource>
+        <EmbeddedResource Include="Data\municipality-area-codes.json">
+            <LogicalName>municipality-area-codes.json</LogicalName>
         </EmbeddedResource>
         <EmbeddedResource Include="Data\cfop.json">
             <LogicalName>cfop.json</LogicalName>

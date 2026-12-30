@@ -9,6 +9,7 @@
 
   <ItemGroup>
     <Compile Include="Common.fs" />
+    <Compile Include="AreaCode.fs" />
     <Compile Include="Bank.fs" />
     <Compile Include="Cbo.fs" />
     <Compile Include="Ncm.fs" />
