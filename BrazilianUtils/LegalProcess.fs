@@ -322,3 +322,61 @@ let generate (options: GenerateLegalProcessOptions option) : string option =
     | ex ->
         eprintfn "Error generating legal process: %s" ex.Message
         None
+
+/// Campos da numeração única de um processo judicial (Resolução CNJ 65/2008).
+type LegalProcessInfo =
+    { SequentialNumber: string
+      CheckDigits: string
+      Year: int
+      Segment: string
+      SegmentCode: string
+      TribunalCode: string
+      OriginUnit: string }
+
+/// Segmento do Poder Judiciário de cada dígito "J" e os tribunais ("TR") dele.
+let private segmentos =
+    [ "1", ("supreme-federal-court", [ 0 ])
+      "2", ("national-council-of-justice", [ 0 ])
+      "3", ("superior-court-of-justice", [ 0 ])
+      "4", ("federal", [ 1..6 ] @ [ 90 ])
+      "5", ("labor", [ 0..24 ] @ [ 90 ])
+      "6", ("electoral", [ 0..27 ])
+      "7", ("military", [ 0..12 ])
+      "8", ("state", [ 1..27 ])
+      "9", ("state-military", [ 13; 21; 26 ]) ]
+    |> Map.ofList
+
+/// Extrai os campos de um número de processo judicial: número sequencial,
+/// dígitos verificadores, ano de ajuizamento, segmento do Judiciário (nome e
+/// código), tribunal e unidade de origem.
+///
+/// Confere os dígitos verificadores, o segmento e o tribunal. A unidade de
+/// origem é devolvida como está escrita, sem conferir se existe: neste ponto é
+/// menos restrita que `isValid`, que só aceita as unidades da sua lista.
+///
+/// Examples:
+///     (getInfo "0002080-25.2012.5.15.0049").Value.Segment = "labor"
+let getInfo (value: string) : LegalProcessInfo option =
+    let s = @"[\s.\-/]*"
+    let padrao = $@"\A[0-9]{{7}}{s}[0-9]{{2}}{s}[0-9]{{4}}{s}[0-9]{s}[0-9]{{2}}{s}[0-9]{{4}}\z"
+    if isNull value || not (Regex.IsMatch(value.Trim(), padrao)) then
+        None
+    else
+        let digitos = value |> String.filter Char.IsAsciiDigit
+        let sequencial = digitos.Substring(0, 7)
+        let verificadores = digitos.Substring(7, 2)
+        let codigoSegmento = digitos.Substring(13, 1)
+        let tribunal = digitos.Substring(14, 2)
+        match Map.tryFind codigoSegmento segmentos with
+        | Some (segmento, tribunais) when
+            List.contains (int tribunal) tribunais
+            && checksum (int64 (sequencial + digitos.Substring(9))) = verificadores ->
+            Some
+                { SequentialNumber = sequencial
+                  CheckDigits = verificadores
+                  Year = int (digitos.Substring(9, 4))
+                  Segment = segmento
+                  SegmentCode = codigoSegmento
+                  TribunalCode = tribunal
+                  OriginUnit = digitos.Substring(16) }
+        | _ -> None
