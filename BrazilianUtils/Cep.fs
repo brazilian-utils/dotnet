@@ -14,6 +14,15 @@ let IsValid cep =
     let valorLimpo = Helpers.stringToIntList cep
     temTamanhoCep valorLimpo
 
+/// Formata um CEP no padrão `00000-000`, aplicando a máscara até onde os
+/// dígitos alcançarem. Aceita texto ou número inteiro e não valida (use
+/// `IsValid`). `pad` preenche com zeros à esquerda.
+///
+/// Examples:
+///     FormatWithOptions "1310100" (Some true) = "01310-100"
+let FormatWithOptions (value: obj) (pad: bool option) : string =
+    Helpers.formatarCodigo "00000-000" pad value
+
 let Format cep =
     let valorLimpo = Helpers.OnlyNumbers cep
     let sb = StringBuilder(valorLimpo)

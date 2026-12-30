@@ -1,6 +1,7 @@
 module BrazilianUtils.Renavam
 
 open System
+open Helpers
 
 // CONSTANTS
 let private renavamDvWeights = [| 2; 3; 4; 5; 6; 7; 8; 9; 2; 3 |]
@@ -43,6 +44,23 @@ let private calculateRenavamDv (renavam: string) : int =
 // PUBLIC FUNCTIONS
 // ================
 
+/// Verifica se um RENAVAM é válido: 9 ou 11 dígitos, escritos juntos ou
+/// separados por espaço, `.`, `-` ou `/`, e o dígito verificador correto. O de 9
+/// dígitos é o formato antigo, completado com zeros à esquerda.
+///
+/// Examples:
+///     IsValid "86769597308" = true
+///     IsValid "8676959730-8" = true
+let IsValid (value: obj) : bool =
+    let digitos = lerCodigo value |> removerSeparadores
+    if digitos.Length <> 9 && digitos.Length <> 11 then
+        false
+    else
+        let renavam = digitos.PadLeft(11, '0')
+        renavam |> Seq.forall Char.IsAsciiDigit
+        && renavam |> Seq.exists ((<>) renavam.[0])
+        && calculateRenavamDv renavam = charToInt renavam.[10]
+
 /// Validates the Brazilian vehicle registration number (RENAVAM).
 ///
 /// This function takes a RENAVAM string and checks if it is valid.
@@ -56,6 +74,7 @@ let private calculateRenavamDv (renavam: string) : int =
 ///     isValidRenavam "12345678 901" = false
 ///     isValidRenavam "12345678" = false
 ///     isValidRenavam "" = false
+[<System.Obsolete("Use `IsValid`.")>]
 let isValidRenavam (renavam: string) : bool =
     if not (validateRenavamFormat renavam) then
         false
@@ -65,7 +84,7 @@ let isValidRenavam (renavam: string) : bool =
         expectedDv = actualDv
 
 /// Gera um RENAVAM aleatório e válido (11 dígitos, sem formatação),
-/// construído para satisfazer `isValidRenavam` por construção.
+/// construído para satisfazer `IsValid` por construção.
 let Generate () : string =
     let random = Random()
     let rec gerarBase () =

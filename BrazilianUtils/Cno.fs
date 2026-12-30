@@ -17,6 +17,14 @@ let private calcularDigitoVerificador (baseNumero: int list) : int =
     let digitoUnidades = somaParcial % 10
     (10 - digitoUnidades) % 10
 
+/// Formata um CNO no padrão `00.000.00000/00`, aplicando a máscara até onde os
+/// dígitos alcançarem. Aceita texto ou número inteiro e não valida (use
+/// `IsValid`). `pad` preenche com zeros à esquerda.
+///
+/// Examples:
+///     FormatWithOptions "11583002498" (Some true) = "01.158.30024/98"
+let FormatWithOptions (value: obj) (pad: bool option) : string = formatarCodigo "00.000.00000/00" pad value
+
 /// Formata um CNO no padrão `00.000.00000/00` (a numeração do CEI),
 /// aplicando a máscara até onde os dígitos alcançarem.
 ///

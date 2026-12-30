@@ -40,6 +40,17 @@ let IsValid cpf =
     [ hasValue; hasCpfLength; isNotRepdigit; isValidFirstCheckDigit; isValidSecondCheckDigit ]
     |> Seq.forall (fun validator -> validator cpf')
 
+/// Formata um CPF no padrão `000.000.000-00`, aplicando a máscara até onde os
+/// dígitos alcançarem. Aceita texto ou número inteiro e não valida (use
+/// `IsValid`). `pad` preenche com zeros à esquerda e `obfuscate` esconde parte
+/// dos dígitos (`***.000.000-**`).
+///
+/// Examples:
+///     FormatWithOptions "12345678909" None (Some true) = "***.456.789-**"
+let FormatWithOptions (value: obj) (pad: bool option) (obfuscate: bool option) : string =
+    let mascara = if obfuscate = Some true then "***.000.000-**" else "000.000.000-00"
+    formatarCodigo mascara pad value
+
 let Format cpf =
     let clearValue = OnlyNumbers cpf
     let sb = StringBuilder(clearValue)
@@ -70,6 +81,33 @@ let Generate () =
     baseCpf @ [firstCheckDigit] @ [secondCheckDigit]
     |> List.map (fun x -> x.ToString())
     |> String.concat ""
+
+let private regiaoFiscalPorEstado =
+    Map.ofList
+        [ "RS", "0"; "DF", "1"; "GO", "1"; "MT", "1"; "MS", "1"; "TO", "1"; "AC", "2"; "AP", "2"; "AM", "2"
+          "PA", "2"; "RO", "2"; "RR", "2"; "CE", "3"; "MA", "3"; "PI", "3"; "AL", "4"; "PB", "4"; "PE", "4"
+          "RN", "4"; "BA", "5"; "SE", "5"; "MG", "6"; "ES", "7"; "RJ", "7"; "SP", "8"; "PR", "9"; "SC", "9" ]
+
+/// Gera um CPF aleatório e válido (11 dígitos, sem formatação). `state` fixa a
+/// região fiscal (9º dígito) da UF; sem ela, ou com uma UF desconhecida, a
+/// região é sorteada.
+///
+/// Examples:
+///     GenerateWithOptions (Some "SP") // o 9º dígito é 8
+let GenerateWithOptions (state: string option) : string =
+    let regiao () =
+        state
+        |> Option.bind (fun uf -> if isNull uf then None else Map.tryFind (uf.Trim().ToUpperInvariant()) regiaoFiscalPorEstado)
+        |> Option.defaultWith (fun () -> sortearDigitos 1)
+
+    let rec sortearBase () =
+        let baseCpf = stringToIntList (sortearDigitos 8 + regiao ())
+        if isNotRepdigit baseCpf then baseCpf else sortearBase ()
+
+    let baseCpf = sortearBase ()
+    let primeiro = calculateDigit firstCheckDigitWeights baseCpf
+    let segundo = calculateDigit secondCheckDigitWeights (baseCpf @ [ primeiro ])
+    baseCpf @ [ primeiro; segundo ] |> List.map string |> String.concat ""
 
 /// Dados que os dígitos de um CPF informam.
 type CpfInfo =

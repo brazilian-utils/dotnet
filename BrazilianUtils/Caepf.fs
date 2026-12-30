@@ -14,6 +14,14 @@ let private regraDigito digito =
 let private calcularDigito pesos valor =
     valor |> calculateModulus11 pesos |> regraDigito
 
+/// Formata um CAEPF no padrão `000.000.000/000-00`, aplicando a máscara até onde os
+/// dígitos alcançarem. Aceita texto ou número inteiro e não valida (use
+/// `IsValid`). `pad` preenche com zeros à esquerda.
+///
+/// Examples:
+///     FormatWithOptions "29311861000184" (Some true) = "293.118.610/001-84"
+let FormatWithOptions (value: obj) (pad: bool option) : string = formatarCodigo "000.000.000/000-00" pad value
+
 /// Formata um CAEPF no padrão `000.000.000/000-00`, aplicando a máscara até
 /// onde os dígitos alcançarem.
 ///

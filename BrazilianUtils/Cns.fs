@@ -29,6 +29,14 @@ let private ehProvisorioValido (digitos: int list) : bool =
     let soma = List.zip digitos pesos |> List.sumBy (fun (d, p) -> d * p)
     soma % 11 = 0
 
+/// Formata um CNS no padrão `000 0000 0000 0000`, aplicando a máscara até onde os
+/// dígitos alcançarem. Aceita texto ou número inteiro e não valida (use
+/// `IsValid`). `pad` preenche com zeros à esquerda.
+///
+/// Examples:
+///     FormatWithOptions "12345678901234" (Some true) = "012 3456 7890 1234"
+let FormatWithOptions (value: obj) (pad: bool option) : string = formatarCodigo "000 0000 0000 0000" pad value
+
 /// Formata um CNS em grupos de 3-4-4-4 dígitos separados por espaço.
 ///
 /// Examples:

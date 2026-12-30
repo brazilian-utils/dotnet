@@ -95,6 +95,8 @@ Cpf.IsValid(null);              // false
 
 ```csharp
 Cpf.Format("52945557789");  // "529.455.577-89"
+Cpf.FormatWithOptions("52945557789", None, Some true);  // "***.455.577-**" (hides part of the digits)
+Cpf.FormatWithOptions("123456789", Some true, None);    // "001.234.567-89" (pads with zeros)
 ```
 
 #### Remove Formatting
@@ -108,6 +110,7 @@ Cpf.Parse("943.895.751-04");          // "94389575104"
 
 ```csharp
 Cpf.Generate();  // "38041016588"
+Cpf.GenerateWithOptions(Some "SP");  // "26051553827" (fiscal region digit of SP)
 ```
 
 #### Query
@@ -137,12 +140,15 @@ Cnpj.IsValid("AA.BBB.CCC/DDDD-01");  // true (if check digits are valid)
 Cnpj.IsValid("invalid-cnpj");        // false
 Cnpj.IsValid("");                    // false
 Cnpj.IsValid(null);                  // false
+Cnpj.IsValidWithOptions("12.ABC.345/01DE-35", Some 2);  // true (version 2: accepts the alphanumeric one)
+Cnpj.IsValidWithOptions("12.ABC.345/01DE-35", Some 1);  // false (version 1: digits only)
 ```
 
 #### Format
 
 ```csharp
 Cnpj.Format("11886541000185");  // "11.886.541/0001-85"
+Cnpj.FormatWithOptions("11886541000185", None, None, Some true);  // "**.886.541/0001-**"
 ```
 
 #### Remove Formatting
@@ -160,6 +166,7 @@ Cnpj.Generate();             // "13401551551768"
 
 // Generate alphanumeric CNPJ
 Cnpj.GenerateAlphanumeric(); // "AB12CD34EF5601"
+Cnpj.GenerateWithOptions(Some 1, Some 2);  // "04136013000224" (branch 0002)
 ```
 
 #### Query
@@ -348,6 +355,7 @@ Boleto.Format("03694928065284362782017695692230200005860034350");
 
 ```csharp
 Boleto.Generate();  // "03694928065284362782017695692230200005860034350"
+Boleto.GenerateWithOptions(Some "arrecadacao");  // 48 digits (utility bills and taxes)
 ```
 
 #### Query
@@ -510,6 +518,7 @@ Phone.IsValid("1234567");          // false (wrong length)
 // Type-specific validation
 Phone.IsValidMobile("(51) 99922-3344");    // true
 Phone.IsValidLandline("(11) 3344-5566");   // true
+Phone.IsValidWithOptions("0800 123 4567", None, Some ["service"]);  // true
 ```
 
 #### Remove Formatting
@@ -524,6 +533,9 @@ Phone.Parse("+55 11 98888-7777");       // "11988887777"
 ```csharp
 Phone.Format("988887777");   // "98888-7777"
 Phone.Format("1130000000");  // "11300-0000"
+Phone.FormatWithOptions("11987654321", Some "nanp", None);           // "(11) 98765-4321"
+Phone.FormatWithOptions("11987654321", Some "international", None);  // "+55 11 98765-4321"
+Phone.FormatWithOptions("11987654321", Some "nanp", Some true);      // "(11) *****-**21"
 ```
 
 #### Generate
@@ -560,24 +572,24 @@ The CNH (Carteira Nacional de Habilitação) is the Brazilian driver's license. 
 ```csharp
 using BrazilianUtils;
 
-Cnh.isValidCnh("98765432100");   // true
-Cnh.isValidCnh("987654321-00");  // true (symbols are ignored)
+Cnh.IsValid("73918433737");   // true
+Cnh.IsValid("739184337-37");  // true (symbols are ignored)
 
-Cnh.isValidCnh("12345678901");   // false (invalid check digits)
-Cnh.isValidCnh("00000000000");   // false (repdigit)
-Cnh.isValidCnh("A2C45678901");   // false (non-numeric)
+Cnh.IsValid("12345678901");   // false (invalid check digits)
+Cnh.IsValid("00000000000");   // false (repdigit)
+Cnh.IsValid("A2C45678901");   // false (non-numeric)
 ```
 
 #### Format
 
 ```csharp
-Cnh.Format("98765432100");  // "987654321-00"
+Cnh.Format("73918433737");  // "739184337-37"
 ```
 
 #### Remove Formatting
 
 ```csharp
-Cnh.Parse("987654321-00");  // "98765432100"
+Cnh.Parse("739184337-37");  // "73918433737"
 ```
 
 #### Generate
@@ -601,6 +613,8 @@ Vin.IsValid("1HGCM82633A004352");  // true
 
 Vin.IsValid("IO1CM82633A004352");     // false (letters I/O/Q are not allowed)
 Vin.IsValid("11111111111111111");    // false (repeated characters)
+Vin.IsValidWithOptions("9BWZZZ377VT004251", None);       // true (does not check the check digit)
+Vin.IsValidWithOptions("9BWZZZ377VT004251", Some true);  // false
 ```
 
 ---
@@ -614,29 +628,29 @@ The PIS (Programa de Integração Social) is the Brazilian social integration pr
 ```csharp
 using BrazilianUtils;
 
-Pis.isValid("82178537464");  // true
-Pis.isValid("55550207753");  // true
+Pis.IsValid("55984775363");  // true
+Pis.IsValid("36365790380");  // true
 
-Pis.isValid("12345678901");  // false (invalid check digit)
-Pis.isValid("1234567");      // false (wrong length)
+Pis.IsValid("12345678901");  // false (invalid check digit)
+Pis.IsValid("1234567");      // false (wrong length)
 ```
 
 #### Format
 
 ```csharp
-Pis.formatPis("12345678909");  // Some "123.45678.90-9"
+Pis.Format("12345678909");  // "123.45678.90-9"
 ```
 
 #### Remove Formatting
 
 ```csharp
-Pis.parse("123.45678.90-1");  // "12345678901"
+Pis.Parse("123.45678.90-1");  // "12345678901"
 ```
 
 #### Generate
 
 ```csharp
-Pis.generate();  // "82178537464"
+Pis.Generate();  // "55984775363"
 ```
 
 ---
@@ -650,11 +664,11 @@ The RENAVAM (Registro Nacional de Veículos Automotores) is the Brazilian vehicl
 ```csharp
 using BrazilianUtils;
 
-Renavam.isValidRenavam("86769597308");  // true
+Renavam.IsValid("86769597308");  // true
 
-Renavam.isValidRenavam("12345678901");  // false (invalid check digit)
-Renavam.isValidRenavam("11111111111");  // false (repdigit)
-Renavam.isValidRenavam("1234567");      // false (wrong length)
+Renavam.IsValid("12345678901");  // false (invalid check digit)
+Renavam.IsValid("11111111111");  // false (repdigit)
+Renavam.IsValid("1234567");      // false (wrong length)
 ```
 
 #### Generate
@@ -714,17 +728,17 @@ The Voter ID (Título de Eleitor) is the Brazilian voter registration document.
 ```csharp
 using BrazilianUtils;
 
-VoterId.isValid("690847092828");  // true
-VoterId.isValid("163204010922");  // true
+VoterId.IsValid("690847092828");  // true
+VoterId.IsValid("163204010922");  // true
 
-VoterId.isValid("123456789012");  // false (invalid check digits)
-VoterId.isValid("12345");         // false (wrong length)
+VoterId.IsValid("123456789012");  // false (invalid check digits)
+VoterId.IsValid("12345");         // false (wrong length)
 ```
 
 #### Format
 
 ```csharp
-VoterId.formatVoterId("690847092828");  // Some "6908 4709 28 28"
+VoterId.Format("690847092828");  // "6908 4709 28 28"
 ```
 
 #### Remove Formatting
@@ -737,9 +751,9 @@ VoterId.RemoveSymbols("6908 4709 28 28"); // "690847092828"
 #### Generate
 
 ```csharp
-VoterId.generate("SP");  // Some "123456780101" (São Paulo)
-VoterId.generate("RJ");  // Some "987654320352" (Rio de Janeiro)
-VoterId.generate("ZZ");  // Some "112233440028" (Foreigners)
+VoterId.Generate(Some "SP");  // "382468120116" (São Paulo)
+VoterId.Generate(Some "RJ");  // "897770050361" (Rio de Janeiro)
+VoterId.Generate(None);       // "054120452844" (Foreigners)
 ```
 
 #### Query
@@ -768,30 +782,30 @@ Format: `NNNNNNN-DD.AAAA.J.TR.OOOO`
 ```csharp
 using BrazilianUtils;
 
-LegalProcess.isValid("6847650-61.2023.3.03.0000");  // true
-LegalProcess.isValid("68476506120233030000");       // true
+LegalProcess.IsValid("0002080-25.2012.5.15.0049");  // true
+LegalProcess.IsValid("00020802520125150049");       // true
 
-LegalProcess.isValid("68476506020233030000");       // false (wrong check digit)
-LegalProcess.isValid("123");                         // false (wrong length)
+LegalProcess.IsValid("00020802620125150049");       // false (wrong check digit)
+LegalProcess.IsValid("123");                         // false (wrong length)
 ```
 
 #### Format
 
 ```csharp
-LegalProcess.formatLegalProcess("68476506120233030000");  // Some "6847650-61.2023.3.03.0000"
+LegalProcess.Format("00020802520125150049");  // "0002080-25.2012.5.15.0049"
 ```
 
 #### Remove Formatting
 
 ```csharp
-LegalProcess.parse("0002080-25.2012.5.15.0049");  // "00020802520125150049"
+LegalProcess.Parse("0002080-25.2012.5.15.0049");  // "00020802520125150049"
 ```
 
 #### Generate
 
 ```csharp
-LegalProcess.generate(Some 2024, Some 5);  // Some "12345678720245050000"
-LegalProcess.generate(None, None);          // Random valid legal process ID
+LegalProcess.Generate(Some { Year = Some 2030; Court = Some 5 });  // Some "85516947520305059513"
+LegalProcess.Generate(None);  // Random valid legal process ID
 ```
 
 #### Query
@@ -799,8 +813,8 @@ LegalProcess.generate(None, None);          // Random valid legal process ID
 The unit of origin (`OOOO`) is returned without checking whether it exists.
 
 ```csharp
-LegalProcess.getInfo("0002080-25.2012.5.15.0049").Value.Segment;  // "labor"
-LegalProcess.getInfo("0002080-25.2012.5.15.0049").Value.Year;     // 2012
+LegalProcess.GetInfo("0002080-25.2012.5.15.0049").Value.Segment;  // "labor"
+LegalProcess.GetInfo("0002080-25.2012.5.15.0049").Value.Year;     // 2012
 ```
 
 ---
@@ -1006,42 +1020,42 @@ Validates and formats Brazilian vehicle license plates in both old format (LLLNN
 using BrazilianUtils;
 
 // Old format (LLLNNNN)
-LicensePlate.isValid("ABC1234", Some "old_format");  // true
-LicensePlate.isValid("ABC1234", None);               // true
+LicensePlate.IsValidWithOptions("ABC1234", Some "LLLNNNN");  // true
+LicensePlate.IsValid("ABC1234");               // true
 
 // Mercosul format (LLLNLNN)
-LicensePlate.isValid("ABC1D23", Some "mercosul");    // true
-LicensePlate.isValid("ABC1D23", None);               // true
+LicensePlate.IsValidWithOptions("ABC1D23", Some "LLLNLNN");    // true
+LicensePlate.IsValid("ABC1D23");               // true
 
-LicensePlate.isValid("ABCD123", None);               // false
+LicensePlate.IsValid("ABCD123");               // false
 ```
 
 #### Format
 
 ```csharp
-LicensePlate.formatLicensePlate("ABC1234");  // Some "ABC-1234" (old format)
-LicensePlate.formatLicensePlate("abc1e34");  // Some "ABC1E34"  (Mercosul)
+LicensePlate.Format("ABC1234");  // "ABC-1234" (old format)
+LicensePlate.Format("abc1e34");  // "ABC1E34"  (Mercosul)
 ```
 
 #### Convert to Mercosul
 
 ```csharp
-LicensePlate.convertToMercosul("ABC4567");  // Some "ABC4F67"
+LicensePlate.ConvertToMercosul("ABC4567");  // "ABC4F67"
 ```
 
 #### Get Format
 
 ```csharp
-LicensePlate.getFormat("ABC1234");  // Some "LLLNNNN"
-LicensePlate.getFormat("ABC1D23");  // Some "LLLNLNN"
+LicensePlate.GetFormat("ABC1234");  // Some "LLLNNNN"
+LicensePlate.GetFormat("ABC1D23");  // Some "LLLNLNN"
 ```
 
 #### Generate
 
 ```csharp
-LicensePlate.generate(None);                // Some "ABC1D23" (Mercosul by default)
-LicensePlate.generate(Some "LLLNLNN");      // Some "XYZ2E45" (Mercosul)
-LicensePlate.generate(Some "LLLNNNN");      // Some "ABC1234" (Old format)
+LicensePlate.Generate(None);                // "ABC1D23" (Mercosul by default)
+LicensePlate.Generate(Some "LLLNLNN");      // "XYZ2E45" (Mercosul)
+LicensePlate.Generate(Some "LLLNNNN");      // "ABC1234" (Old format)
 ```
 
 ---
@@ -1324,6 +1338,8 @@ using BrazilianUtils;
 Currency.formatCurrency(1234.56M);   // Some "R$ 1.234,56"
 Currency.formatCurrency(-1234.56M);  // Some "R$ -1.234,56"
 Currency.formatCurrency(0M);         // Some "R$ 0,00"
+Currency.FormatWithOptions(1234.56M, Some true, None);     // "R$ 1.234,56"
+Currency.FormatWithOptions(-1234.56M, None, Some 3);       // "-1.234,560"
 ```
 
 #### Convert to Text
@@ -1361,6 +1377,7 @@ using BrazilianUtils;
 
 Number.ConvertToWords(1235.0);  // "mil duzentos e trinta e cinco"
 Number.ConvertToWords(-3.0);    // "menos três"
+Number.ConvertToWordsWithOptions(2.0, Some "feminine");  // "duas"
 ```
 
 ---
@@ -1376,6 +1393,7 @@ using BrazilianUtils;
 
 Date.IsBusinessDay(DateTime(2026, 9, 29), None);  // true
 Date.IsHoliday(Some { Date = DateTime(2026, 1, 1); State = None });  // true
+Date.GetHolidaysWithOptions(2026, Some "SP");  // the national holidays and the ones of São Paulo
 ```
 
 #### Add and Subtract Business Days
@@ -1392,6 +1410,7 @@ Date.DifferenceInBusinessDays(DateTime(2026, 10, 10), DateTime(2026, 9, 29), Non
 
 ```csharp
 Date.ConvertToWords("01/01/2024");  // "primeiro de janeiro de dois mil e vinte e quatro"
+Date.ConvertToWordsWithOptions("01/03/2024", Some "month", Some true);  // "sexta-feira, 1º de março de 2024"
 ```
 
 ---
@@ -1423,6 +1442,7 @@ using BrazilianUtils;
 
 Text.Capitalize("jose da silva");  // "Jose da Silva"
 Text.Capitalize("empresa ltda");   // "Empresa LTDA"
+Text.CapitalizeWithOptions("ana dos santos", Some [], None);  // "Ana Dos Santos"
 ```
 
 #### Remove Accents
