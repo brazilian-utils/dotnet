@@ -37,7 +37,7 @@ let private compararNomes : string -> string -> int =
 let GetByCode (code: obj) : MunicipalityInfo option =
     let texto =
         match code with
-        | :? string as s -> OnlyNumbers s
+        | :? string as s -> apenasDigitos s
         | :? int as i -> string i
         | :? int64 as i -> string i
         | _ -> ""
@@ -91,13 +91,7 @@ let GetCodeByName (municipalityName: string) (stateCode: string) : string option
 /// Examples:
 ///     ListByAreaCode "(61)" = [ Brasília (DF); Águas Lindas de Goiás (GO); ... ]
 let ListByAreaCode (areaCode: obj) : MunicipalityInfo list =
-    let ddd =
-        match areaCode with
-        | :? string as s -> OnlyNumbers s
-        | :? int as i -> string i
-        | :? int64 as i -> string i
-        | _ -> ""
-    match AreaCode.GetInfo ddd with
+    match AreaCode.GetInfo areaCode with
     | None -> []
     | Some info ->
         let municipios =
@@ -109,12 +103,11 @@ let ListByAreaCode (areaCode: obj) : MunicipalityInfo list =
             |> List.sortWith (fun a b -> compararNomes a.Name b.Name))
 
 /// Retorna os municípios brasileiros publicados pelo IBGE, ordenados pelo
-/// nome: todos, ou apenas os de um estado (comparação sensível a maiúsculas,
-/// como no contrato).
+/// nome: todos, ou apenas os de um estado, ignorando maiúsculas/minúsculas e
+/// espaços nas pontas da sigla.
 let List (stateCode: string option) : MunicipalityInfo list =
     let filtrados =
-        match stateCode with
+        match stateCode |> Option.map (fun uf -> if isNull uf then "" else uf.Trim().ToUpperInvariant()) with
         | None -> todos.Value
-        | Some uf when uf = "" -> []
         | Some uf -> todos.Value |> List.filter (fun m -> m.StateCode = uf)
     filtrados |> List.sortWith (fun a b -> compararNomes a.Name b.Name)

@@ -62,3 +62,10 @@ let shouldListByAreaCode (areaCode: obj) (codigos: string) =
 [<InlineData(1.1)>]
 let shouldListByAreaCodeBeEmpty (areaCode: obj) =
     Assert.Empty(Municipality.ListByAreaCode areaCode)
+
+// O algarismo árabe não é lido.
+[<Theory>]
+[<InlineData("3550308")>]
+[<InlineData("3550308\u0663 SP")>]
+let shouldGetByCode (code: string) =
+    Assert.Equal(Some "São Paulo", Municipality.GetByCode code |> Option.map (fun m -> m.Name))

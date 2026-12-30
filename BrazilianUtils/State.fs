@@ -2,6 +2,7 @@ module BrazilianUtils.State
 
 open System
 open System.Text.RegularExpressions
+open Helpers
 
 /// Uma das cinco Grandes Regiões do IBGE.
 type RegionInfo =
@@ -14,38 +15,37 @@ type StateInfo =
       Name: string
       RegionCode: string
       RegionName: string
-      IbgeCode: int
-      Timezone: string }
+      IbgeCode: int }
 
 /// As 27 unidades federativas brasileiras, na ordem alfabética pelo nome.
 let private estados : StateInfo list =
-    [ { Code = "AC"; Name = "Acre"; RegionCode = "N"; RegionName = "Norte"; IbgeCode = 12; Timezone = "America/Rio_Branco" }
-      { Code = "AL"; Name = "Alagoas"; RegionCode = "NE"; RegionName = "Nordeste"; IbgeCode = 27; Timezone = "America/Maceio" }
-      { Code = "AP"; Name = "Amapá"; RegionCode = "N"; RegionName = "Norte"; IbgeCode = 16; Timezone = "America/Belem" }
-      { Code = "AM"; Name = "Amazonas"; RegionCode = "N"; RegionName = "Norte"; IbgeCode = 13; Timezone = "America/Manaus" }
-      { Code = "BA"; Name = "Bahia"; RegionCode = "NE"; RegionName = "Nordeste"; IbgeCode = 29; Timezone = "America/Bahia" }
-      { Code = "CE"; Name = "Ceará"; RegionCode = "NE"; RegionName = "Nordeste"; IbgeCode = 23; Timezone = "America/Fortaleza" }
-      { Code = "DF"; Name = "Distrito Federal"; RegionCode = "CO"; RegionName = "Centro-Oeste"; IbgeCode = 53; Timezone = "America/Sao_Paulo" }
-      { Code = "ES"; Name = "Espírito Santo"; RegionCode = "SE"; RegionName = "Sudeste"; IbgeCode = 32; Timezone = "America/Sao_Paulo" }
-      { Code = "GO"; Name = "Goiás"; RegionCode = "CO"; RegionName = "Centro-Oeste"; IbgeCode = 52; Timezone = "America/Sao_Paulo" }
-      { Code = "MA"; Name = "Maranhão"; RegionCode = "NE"; RegionName = "Nordeste"; IbgeCode = 21; Timezone = "America/Fortaleza" }
-      { Code = "MT"; Name = "Mato Grosso"; RegionCode = "CO"; RegionName = "Centro-Oeste"; IbgeCode = 51; Timezone = "America/Cuiaba" }
-      { Code = "MS"; Name = "Mato Grosso do Sul"; RegionCode = "CO"; RegionName = "Centro-Oeste"; IbgeCode = 50; Timezone = "America/Campo_Grande" }
-      { Code = "MG"; Name = "Minas Gerais"; RegionCode = "SE"; RegionName = "Sudeste"; IbgeCode = 31; Timezone = "America/Sao_Paulo" }
-      { Code = "PA"; Name = "Pará"; RegionCode = "N"; RegionName = "Norte"; IbgeCode = 15; Timezone = "America/Belem" }
-      { Code = "PB"; Name = "Paraíba"; RegionCode = "NE"; RegionName = "Nordeste"; IbgeCode = 25; Timezone = "America/Fortaleza" }
-      { Code = "PR"; Name = "Paraná"; RegionCode = "S"; RegionName = "Sul"; IbgeCode = 41; Timezone = "America/Sao_Paulo" }
-      { Code = "PE"; Name = "Pernambuco"; RegionCode = "NE"; RegionName = "Nordeste"; IbgeCode = 26; Timezone = "America/Recife" }
-      { Code = "PI"; Name = "Piauí"; RegionCode = "NE"; RegionName = "Nordeste"; IbgeCode = 22; Timezone = "America/Fortaleza" }
-      { Code = "RJ"; Name = "Rio de Janeiro"; RegionCode = "SE"; RegionName = "Sudeste"; IbgeCode = 33; Timezone = "America/Sao_Paulo" }
-      { Code = "RN"; Name = "Rio Grande do Norte"; RegionCode = "NE"; RegionName = "Nordeste"; IbgeCode = 24; Timezone = "America/Fortaleza" }
-      { Code = "RS"; Name = "Rio Grande do Sul"; RegionCode = "S"; RegionName = "Sul"; IbgeCode = 43; Timezone = "America/Sao_Paulo" }
-      { Code = "RO"; Name = "Rondônia"; RegionCode = "N"; RegionName = "Norte"; IbgeCode = 11; Timezone = "America/Porto_Velho" }
-      { Code = "RR"; Name = "Roraima"; RegionCode = "N"; RegionName = "Norte"; IbgeCode = 14; Timezone = "America/Boa_Vista" }
-      { Code = "SC"; Name = "Santa Catarina"; RegionCode = "S"; RegionName = "Sul"; IbgeCode = 42; Timezone = "America/Sao_Paulo" }
-      { Code = "SP"; Name = "São Paulo"; RegionCode = "SE"; RegionName = "Sudeste"; IbgeCode = 35; Timezone = "America/Sao_Paulo" }
-      { Code = "SE"; Name = "Sergipe"; RegionCode = "NE"; RegionName = "Nordeste"; IbgeCode = 28; Timezone = "America/Maceio" }
-      { Code = "TO"; Name = "Tocantins"; RegionCode = "N"; RegionName = "Norte"; IbgeCode = 17; Timezone = "America/Araguaina" } ]
+    [ { Code = "AC"; Name = "Acre"; RegionCode = "N"; RegionName = "Norte"; IbgeCode = 12 }
+      { Code = "AL"; Name = "Alagoas"; RegionCode = "NE"; RegionName = "Nordeste"; IbgeCode = 27 }
+      { Code = "AP"; Name = "Amapá"; RegionCode = "N"; RegionName = "Norte"; IbgeCode = 16 }
+      { Code = "AM"; Name = "Amazonas"; RegionCode = "N"; RegionName = "Norte"; IbgeCode = 13 }
+      { Code = "BA"; Name = "Bahia"; RegionCode = "NE"; RegionName = "Nordeste"; IbgeCode = 29 }
+      { Code = "CE"; Name = "Ceará"; RegionCode = "NE"; RegionName = "Nordeste"; IbgeCode = 23 }
+      { Code = "DF"; Name = "Distrito Federal"; RegionCode = "CO"; RegionName = "Centro-Oeste"; IbgeCode = 53 }
+      { Code = "ES"; Name = "Espírito Santo"; RegionCode = "SE"; RegionName = "Sudeste"; IbgeCode = 32 }
+      { Code = "GO"; Name = "Goiás"; RegionCode = "CO"; RegionName = "Centro-Oeste"; IbgeCode = 52 }
+      { Code = "MA"; Name = "Maranhão"; RegionCode = "NE"; RegionName = "Nordeste"; IbgeCode = 21 }
+      { Code = "MT"; Name = "Mato Grosso"; RegionCode = "CO"; RegionName = "Centro-Oeste"; IbgeCode = 51 }
+      { Code = "MS"; Name = "Mato Grosso do Sul"; RegionCode = "CO"; RegionName = "Centro-Oeste"; IbgeCode = 50 }
+      { Code = "MG"; Name = "Minas Gerais"; RegionCode = "SE"; RegionName = "Sudeste"; IbgeCode = 31 }
+      { Code = "PA"; Name = "Pará"; RegionCode = "N"; RegionName = "Norte"; IbgeCode = 15 }
+      { Code = "PB"; Name = "Paraíba"; RegionCode = "NE"; RegionName = "Nordeste"; IbgeCode = 25 }
+      { Code = "PR"; Name = "Paraná"; RegionCode = "S"; RegionName = "Sul"; IbgeCode = 41 }
+      { Code = "PE"; Name = "Pernambuco"; RegionCode = "NE"; RegionName = "Nordeste"; IbgeCode = 26 }
+      { Code = "PI"; Name = "Piauí"; RegionCode = "NE"; RegionName = "Nordeste"; IbgeCode = 22 }
+      { Code = "RJ"; Name = "Rio de Janeiro"; RegionCode = "SE"; RegionName = "Sudeste"; IbgeCode = 33 }
+      { Code = "RN"; Name = "Rio Grande do Norte"; RegionCode = "NE"; RegionName = "Nordeste"; IbgeCode = 24 }
+      { Code = "RS"; Name = "Rio Grande do Sul"; RegionCode = "S"; RegionName = "Sul"; IbgeCode = 43 }
+      { Code = "RO"; Name = "Rondônia"; RegionCode = "N"; RegionName = "Norte"; IbgeCode = 11 }
+      { Code = "RR"; Name = "Roraima"; RegionCode = "N"; RegionName = "Norte"; IbgeCode = 14 }
+      { Code = "SC"; Name = "Santa Catarina"; RegionCode = "S"; RegionName = "Sul"; IbgeCode = 42 }
+      { Code = "SP"; Name = "São Paulo"; RegionCode = "SE"; RegionName = "Sudeste"; IbgeCode = 35 }
+      { Code = "SE"; Name = "Sergipe"; RegionCode = "NE"; RegionName = "Nordeste"; IbgeCode = 28 }
+      { Code = "TO"; Name = "Tocantins"; RegionCode = "N"; RegionName = "Norte"; IbgeCode = 17 } ]
 
 let private normalizarNome (nome: string) : string =
     if isNull nome then
@@ -57,19 +57,14 @@ let private normalizarNome (nome: string) : string =
         |> fun s -> s.ToUpperInvariant()
 
 /// Retorna o estado cujo código IBGE de 2 dígitos (cUF) corresponde ao valor
-/// informado, ou None quando nenhum corresponder.
+/// informado, ou None quando nenhum corresponder. De uma string são lidos
+/// apenas os dígitos.
+///
+/// Examples:
+///     (GetByIbgeCode "35").Value.Code = "SP"
 let GetByIbgeCode (code: obj) : StateInfo option =
-    let codigo =
-        match code with
-        | :? string as s ->
-            match Int32.TryParse(s.Trim()) with
-            | true, n -> Some n
-            | false, _ -> None
-        | :? int as i -> Some i
-        | _ -> None
-    match codigo with
-    | None -> None
-    | Some n -> estados |> List.tryFind (fun e -> e.IbgeCode = n)
+    lerNumeroParaConsulta code
+    |> Option.bind (fun codigo -> estados |> List.tryFind (fun e -> e.IbgeCode = codigo))
 
 /// Retorna a sigla de um estado a partir do nome completo, ignorando
 /// acentos, maiúsculas/minúsculas e espaços nas pontas.
@@ -93,16 +88,41 @@ let GetNameByCode (code: string) : string option =
         |> List.tryFind (fun e -> e.Code = alvo)
         |> Option.map (fun e -> e.Name)
 
+/// Fuso horário da capital de cada estado, no banco de dados IANA (tzdata).
+let private fusosHorarios =
+    [ "AC", "America/Rio_Branco"
+      "AL", "America/Maceio"
+      "AP", "America/Belem"
+      "AM", "America/Manaus"
+      "BA", "America/Bahia"
+      "CE", "America/Fortaleza"
+      "DF", "America/Sao_Paulo"
+      "ES", "America/Sao_Paulo"
+      "GO", "America/Sao_Paulo"
+      "MA", "America/Fortaleza"
+      "MT", "America/Cuiaba"
+      "MS", "America/Campo_Grande"
+      "MG", "America/Sao_Paulo"
+      "PA", "America/Belem"
+      "PB", "America/Fortaleza"
+      "PR", "America/Sao_Paulo"
+      "PE", "America/Recife"
+      "PI", "America/Fortaleza"
+      "RJ", "America/Sao_Paulo"
+      "RN", "America/Fortaleza"
+      "RS", "America/Sao_Paulo"
+      "RO", "America/Porto_Velho"
+      "RR", "America/Boa_Vista"
+      "SC", "America/Sao_Paulo"
+      "SP", "America/Sao_Paulo"
+      "SE", "America/Maceio"
+      "TO", "America/Araguaina" ]
+    |> Map.ofList
+
 /// Retorna o fuso horário IANA (tzdata) da capital de um estado, a partir da
 /// sigla, ignorando maiúsculas/minúsculas e espaços nas pontas.
 let GetTimezone (stateCode: string) : string option =
-    if String.IsNullOrWhiteSpace stateCode then
-        None
-    else
-        let alvo = stateCode.Trim().ToUpperInvariant()
-        estados
-        |> List.tryFind (fun e -> e.Code = alvo)
-        |> Option.map (fun e -> e.Timezone)
+    if isNull stateCode then None else Map.tryFind (stateCode.Trim().ToUpperInvariant()) fusosHorarios
 
 /// As cinco Grandes Regiões, na ordem do identificador do IBGE.
 let private regioes : RegionInfo list =
