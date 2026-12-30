@@ -80,6 +80,7 @@ The functions that already existed now follow the contract shared by every brazi
 |---|---|---|
 | `Currency.Format` | `"abc"` and `null` returned `""`; `"R$ 1.234"` returned `""` | They return `0,00`; `1.234,00` |
 | `Currency.Parse` | The last separator was always the decimal one: `"R$ 1.234"`, `"1,00-"` and `"(R$ 1,00)"` returned 0 | It is a thousands separator when 3 or more digits follow it: `1234`. Other characters are ignored: `1` |
+| `Currency.Parse`, `Currency.Format` | Punctuation after the last digit made the value unreadable: `Currency.Parse "R$ 1.234,56."` returned 0 | Ignored: `1234.56` |
 | `Currency.ConvertToWords` | A negative value was rounded down: `-0.001` was `menos um centavo` | Truncated toward zero: `zero reais` |
 | `Currency.ConvertToWords` | Up to 999 trillion; read the cents of any value | Up to 999,999,999,999,999; ignores the cents above 90 trillion |
 | `Number.ConvertToWords`, `Currency.ConvertToWords`, `Date.ConvertToWords` | `mil duzentos`, `mil cem` | `mil e duzentos`, `mil e cem`: "e" also before a round hundred at the end |
@@ -91,6 +92,7 @@ The functions that already existed now follow the contract shared by every brazi
 | `Date.BusinessDayOptions` | Two fields | Also `IncludeSaturday`. Add `IncludeSaturday = None` where the record is built |
 | `Email.IsValid` | Rejected `xn--` top-level domains; had no length limit | Accepts them; at most 254 characters, with 64 before the `@`, which cannot follow `'` |
 | `Text.Capitalize` | Knew 6 prepositions and 7 abbreviations; read only spaces as separators; any word with only roman numeral letters was uppercase (`MC`) | The full lists; hyphens, slashes, apostrophes and punctuation start a word (`Mogi-Guaçu`, `Dias d'Ávila`, `Recife/PE`); roman numerals up to XXXIX |
+| `Text.Capitalize` | `Fulano Ltda-me` | `Fulano LTDA-ME` |
 | `Vin.IsValid` | Required the check digit; rejected spaces around the value | Does not check it, as Brazilian rules do not require it. Use `Vin.IsValidWithOptions value (Some true)` |
 
 # 2.2.0
