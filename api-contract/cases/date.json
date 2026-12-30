@@ -1226,7 +1226,7 @@
       "params": [
         {
           "name": "options",
-          "type": "GetHolidaysParams"
+          "type": "integer | GetHolidaysParams"
         }
       ],
       "returns": "Holiday[]",
