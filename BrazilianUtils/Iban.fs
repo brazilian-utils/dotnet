@@ -1,7 +1,8 @@
 module BrazilianUtils.Iban
 
 open System
-open System.Text
+open System.Text.RegularExpressions
+open Helpers
 
 type IbanInfo =
     { CountryCode: string
@@ -14,15 +15,9 @@ type IbanInfo =
 
 let private tamanho = 29
 
-/// Remove a formatação do IBAN, mantém letras e dígitos em maiúsculo,
-/// limitado a 29 caracteres.
-let Parse (value: string) : string =
-    if isNull value then
-        ""
-    else
-        let apenasAlfanumerico =
-            value.ToUpperInvariant() |> String.filter Char.IsLetterOrDigit
-        if apenasAlfanumerico.Length > tamanho then apenasAlfanumerico.Substring(0, tamanho) else apenasAlfanumerico
+/// Remove a formatação do IBAN e mantém letras e dígitos, em maiúsculas, limitado
+/// a 29 caracteres.
+let Parse (value: obj) : string = lerCodigo value |> apenasAlfanumericos |> cortar tamanho
 
 /// Formata um IBAN no agrupamento de impressão ISO 13616: blocos de 4
 /// caracteres separados por espaço, em maiúsculo. Não valida (use `IsValid`).
@@ -34,60 +29,28 @@ let Format (value: string) : string =
         [ for i in 0 .. 4 .. compacto.Length - 1 -> compacto.Substring(i, min 4 (compacto.Length - i)) ]
         |> String.concat " "
 
-/// Interpreta um IBAN aceitando a forma compacta ou agrupada em blocos de 4
-/// por um único separador (espaço, '.', '-' ou '/'); um separador dentro de
-/// um grupo invalida o valor.
-let private normalizarAgrupado (value: string) : string option =
-    if isNull value || value = "" then
-        None
-    else
-        let temSeparador = value |> Seq.exists (fun c -> c = ' ' || c = '.' || c = '-' || c = '/')
-        if not temSeparador then
-            if value |> Seq.forall Char.IsLetterOrDigit then Some value else None
-        else
-            let partes = value.Split([| ' '; '.'; '-'; '/' |], StringSplitOptions.RemoveEmptyEntries)
-            if partes.Length = 0 then
-                None
+/// Resto da divisão por 97 (ISO 7064 MOD 97-10) do IBAN com os 4 primeiros
+/// caracteres no fim e cada letra trocada por um número, de A = 10 a Z = 35.
+let private calcularResto (iban: string) : int =
+    iban.Substring 4 + iban.Substring(0, 4)
+    |> Seq.fold
+        (fun resto c ->
+            if Char.IsAsciiDigit c then
+                (resto * 10 + int c - int '0') % 97
             else
-                let todasAlfanumericas = partes |> Array.forall (fun p -> p |> Seq.forall Char.IsLetterOrDigit)
-                let gruposValidos = partes.[0 .. partes.Length - 2] |> Array.forall (fun p -> p.Length = 4)
-                let ultima = partes.[partes.Length - 1]
-                let ultimaValida = ultima.Length >= 1 && ultima.Length <= 4
-                if todasAlfanumericas && gruposValidos && ultimaValida then
-                    Some (String.Concat(partes))
-                else
-                    None
+                (resto * 100 + int c - int 'A' + 10) % 97)
+        0
 
-/// Verifica o dígito de controle ISO 7064 MOD 97-10 de um IBAN já
-/// normalizado (compacto, maiúsculo, 29 caracteres, começando com "BR").
-let private modulo97Valido (compactoMaiusculo: string) : bool =
-    let rearranjado = compactoMaiusculo.Substring(4) + compactoMaiusculo.Substring(0, 4)
-    let numerico = StringBuilder()
-    let mutable valido = true
-    for c in rearranjado do
-        if Char.IsDigit c then
-            numerico.Append(c) |> ignore
-        elif c >= 'A' && c <= 'Z' then
-            numerico.Append(string (int c - int 'A' + 10)) |> ignore
-        else
-            valido <- false
-    if not valido then
-        false
-    else
-        let mutable resto = 0
-        for c in numerico.ToString() do
-            resto <- (resto * 10 + (int c - int '0')) % 97
-        resto = 1
-
-/// Valida um IBAN brasileiro: `BR` + 2 dígitos verificadores (ISO 7064 MOD
-/// 97-10) + ISPB de 8 dígitos + agência de 5 dígitos + conta de 10 dígitos +
-/// 1 letra de tipo de conta + 1 indicador de titular.
+/// Valida um IBAN brasileiro: `BR`, 2 dígitos verificadores (ISO 7064 MOD
+/// 97-10), ISPB de 8 letras ou dígitos, agência de 5 dígitos, conta de 10
+/// dígitos, 1 letra do tipo de conta e 1 letra ou dígito, menos 0, do titular.
+/// Aceita a forma impressa, em grupos de 4 caracteres.
 let IsValid (value: string) : bool =
-    match normalizarAgrupado value with
-    | None -> false
-    | Some compacto ->
-        let maiusculo = compacto.ToUpperInvariant()
-        maiusculo.Length = tamanho && maiusculo.StartsWith("BR") && modulo97Valido maiusculo
+    let texto = (lerCodigo value).Trim()
+    let iban = apenasAlfanumericos texto
+    Regex.IsMatch(texto, @"\A[A-Za-z0-9]{4}(?:[\s.\-/]*[A-Za-z0-9]{4})*(?:[\s.\-/]*[A-Za-z0-9]{1,3})?\z")
+    && Regex.IsMatch(iban, @"\ABR[0-9]{2}[0-9A-Z]{8}[0-9]{15}[A-Z][A-Z1-9]\z")
+    && calcularResto iban = 1
 
 /// Interpreta um IBAN brasileiro em seus campos; devolve None sempre que
 /// `IsValid` devolveria falso.
@@ -95,15 +58,12 @@ let GetInfo (value: string) : IbanInfo option =
     if not (IsValid value) then
         None
     else
-        match normalizarAgrupado value with
-        | None -> None
-        | Some compacto ->
-            let maiusculo = compacto.ToUpperInvariant()
-            Some
-                { CountryCode = maiusculo.Substring(0, 2)
-                  CheckDigits = maiusculo.Substring(2, 2)
-                  BankIspb = maiusculo.Substring(4, 8)
-                  Branch = maiusculo.Substring(12, 5)
-                  Account = maiusculo.Substring(17, 10)
-                  AccountType = maiusculo.Substring(27, 1)
-                  Owner = maiusculo.Substring(28, 1) }
+        let iban = Parse value
+        Some
+            { CountryCode = iban.Substring(0, 2)
+              CheckDigits = iban.Substring(2, 2)
+              BankIspb = iban.Substring(4, 8)
+              Branch = iban.Substring(12, 5)
+              Account = iban.Substring(17, 10)
+              AccountType = iban.Substring(27, 1)
+              Owner = iban.Substring(28, 1) }

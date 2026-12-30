@@ -1,6 +1,7 @@
 module BrazilianUtils.CreditCard
 
-open System
+open System.Text.RegularExpressions
+open Helpers
 
 /// Aplica o algoritmo de Luhn sobre a lista de dígitos (da esquerda para a
 /// direita) e devolve se o total é múltiplo de 10.
@@ -22,31 +23,12 @@ let private algoritmoLuhn (digitos: int list) : bool =
 /// Não faz detecção de bandeira, faixa de emissor, validade ou CVV. Um
 /// número cujos dígitos são todos iguais é rejeitado mesmo passando no Luhn.
 ///
-/// Aceita string ou número, com espaço, '.', '-' e '/' entre os dígitos;
-/// letras tornam o valor inválido.
+/// Aceita string ou número inteiro, com espaço, `.`, `-` e `/` entre os dígitos.
 let IsValid (value: obj) : bool =
-    let texto =
-        match value with
-        | null -> ""
-        | :? string as s -> s
-        | v -> Convert.ToString(v, Globalization.CultureInfo.InvariantCulture)
-
-    if String.IsNullOrEmpty texto then
-        false
-    else
-        let temCaractereInvalido =
-            texto |> Seq.exists (fun c -> not (Char.IsDigit c) && not (" .-/".Contains(c)))
-
-        if temCaractereInvalido then
-            false
-        else
-            let apenasDigitos = texto |> Seq.filter Char.IsDigit |> Seq.toArray |> String
-            if apenasDigitos.Length < 12 || apenasDigitos.Length > 19 then
-                false
-            elif apenasDigitos |> Seq.distinct |> Seq.length = 1 then
-                false
-            else
-                apenasDigitos
-                |> Seq.map (fun c -> int c - int '0')
-                |> Seq.toList
-                |> algoritmoLuhn
+    let texto = (lerCodigo value).Trim()
+    let digitos = stringToIntList texto
+    Regex.IsMatch(texto, @"\A[0-9]+(?:[\s.\-/]+[0-9]+)*\z")
+    && digitos.Length >= 12
+    && digitos.Length <= 19
+    && isNotRepdigit digitos
+    && algoritmoLuhn digitos

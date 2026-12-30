@@ -1,6 +1,7 @@
 module BrazilianUtils.Boleto
 
 open System
+open System.Text.RegularExpressions
 open Helpers
 
 type private PartialPosition(startPos: int, endPos: int, checkDigitPos: int) =
@@ -78,30 +79,12 @@ let private validateDigitableLine dl  =
     let boleto = convertDigitableLineToBoleto dl
     validateDigitableLinePartials dl && validateBoleto boleto
 
-//  Visible members
-let IsValid value =
-    let clearValue = stringToIntList value
-    let digitableLineLength = 47
-    let boletoLength = 44
-    match clearValue.Length with
-    | x when x = digitableLineLength -> clearValue |> validateDigitableLine
-    | x when x = boletoLength -> clearValue |> validateBoleto
-    | _ -> false
-
-let private paraTexto (value: obj) : string =
-    match value with
-    | :? string as s -> s
-    | :? int as i -> string i
-    | :? int64 as i -> string i
-    | _ -> ""
-
 /// Remove a formatação do boleto e mantém apenas dígitos, limitado a 47
 /// dígitos (48 para um boleto de arrecadação, reconhecido pelo primeiro
 /// dígito "8").
 let Parse (value: obj) : string =
-    let apenasDigitos = OnlyNumbers (paraTexto value)
-    let limite = if apenasDigitos.Length > 0 && apenasDigitos.[0] = '8' then 48 else 47
-    if apenasDigitos.Length > limite then apenasDigitos.Substring(0, limite) else apenasDigitos
+    let digitos = lerCodigo value |> apenasDigitos
+    cortar (if digitos.StartsWith '8' then 48 else 47) digitos
 
 /// Formata a linha digitável de um boleto bancário
 /// (`00000.00000 00000.000000 00000.000000 0 00000000000000`) ou, quando são 48
@@ -121,30 +104,10 @@ let FormatWithOptions (value: obj) (pad: bool option) : string =
             "00000.00000 00000.000000 00000.000000 0 00000000000000"
     aplicarMascara mascara pad digitos
 
-/// Formata um boleto com sua máscara impressa. Não valida (use `IsValid`).
-///
-/// - Linha digitável de cobrança bancária (47 dígitos): agrupada como
-///   `00000.00000 00000.000000 00000.000000 0 00000000000000`.
-/// - Linha digitável de arrecadação (48 dígitos, começa com "8"): quatro
-///   blocos de 11 dígitos, cada um seguido de seu dígito verificador.
-let Format (value: obj) : string =
-    let digitos = Parse value
-    if digitos = "" then
-        ""
-    else
-        let mutable resultado = digitos
-        let aplicar posicoes separadores =
-            List.iter2
-                (fun posicao separador ->
-                    if resultado.Length > posicao then
-                        resultado <- resultado.Substring(0, posicao) + separador + resultado.Substring(posicao))
-                posicoes
-                separadores
-        if digitos.[0] = '8' then
-            aplicar [ 11; 13; 25; 27; 39; 41; 53 ] [ "-"; " "; "-"; " "; "-"; " "; "-" ]
-        else
-            aplicar [ 5; 11; 17; 24; 30; 37; 39 ] [ "."; " "; "."; " "; "."; " "; " " ]
-        resultado
+/// Formata um boleto com a máscara impressa, até onde os dígitos alcançarem: 47
+/// dígitos de um boleto bancário ou, quando são 48 começados por 8, os 4 blocos
+/// de um boleto de arrecadação. Não valida (use `IsValid`).
+let Format (value: obj) : string = FormatWithOptions value None
 
 /// Gera uma linha digitável de cobrança bancária (47 dígitos) aleatória e
 /// válida, construída para satisfazer `IsValid` por construção (não apenas
@@ -244,18 +207,16 @@ let private calcularVencimento (fator: int) (referencia: DateTime) : DateTime op
 /// o valor é efetivo. Devolve None quando o boleto é inválido.
 ///
 /// `referenceDate` (padrão: hoje) resolve o vencimento, porque o fator de
-/// vencimento se repete a cada 9000 dias. Diferente de `IsValid`, reconhece o
-/// boleto de arrecadação, exige o código de moeda 9 (real) e rejeita letras em
-/// volta dos dígitos.
+/// vencimento se repete a cada 9000 dias.
 ///
 /// Examples:
 ///     (GetInfo "00190000090114971860168524522114675860000102656" None).Value.Amount = 102656L
 let GetInfo (value: string) (referenceDate: DateTime option) : BoletoInfo option =
-    let padrao = @"\A[0-9]+(?:[\s.\-/]+[0-9]+)*\z"
-    if isNull value || not (System.Text.RegularExpressions.Regex.IsMatch(value.Trim(), padrao)) then
+    let texto = (lerCodigo value).Trim()
+    if not (Regex.IsMatch(texto, @"\A[0-9]+(?:[\s.\-/]+[0-9]+)*\z")) then
         None
     else
-        let digitos = stringToIntList value
+        let digitos = stringToIntList texto
         let paraNumero (parte: int list) = parte |> List.fold (fun total digito -> total * 10L + int64 digito) 0L
         match lerArrecadacao digitos with
         | Some codigo ->
@@ -285,17 +246,23 @@ let GetInfo (value: string) (referenceDate: DateTime option) : BoletoInfo option
                 if not usaIspb && codigo.[3] <> 9 then
                     None
                 else
-                    let texto (parte: int list) = parte |> List.map string |> String.concat ""
+                    let paraTexto (parte: int list) = parte |> List.map string |> String.concat ""
                     Some
                         { Amount = if usaIspb then 0L else paraNumero codigo.[9..18]
                           ExpirationDate =
                             calcularVencimento (int (paraNumero codigo.[5..8])) (defaultArg referenceDate DateTime.Today)
-                          BankCode = texto codigo.[0..2]
-                          Ispb = if usaIspb then Some (texto codigo.[11..18]) else None
+                          BankCode = paraTexto codigo.[0..2]
+                          Ispb = if usaIspb then Some (paraTexto codigo.[11..18]) else None
                           Type = None
                           Segment = None
                           Value = None
                           HasEffectiveValue = None }
+
+/// Valida um boleto pela linha digitável ou pelo código de barras: um boleto
+/// bancário (47 ou 44 dígitos) ou de arrecadação (48 ou 44, começados por 8).
+/// Confere os dígitos verificadores e o código de moeda 9 (real), que só um
+/// boleto identificado pelo ISPB não tem.
+let IsValid (value: string) : bool = (GetInfo value None).IsSome
 
 /// Gera a linha digitável de um boleto aleatório e válido, sem formatação.
 /// `tipo` é "bancario" (o padrão, 47 dígitos) ou "arrecadacao" (48 dígitos).
